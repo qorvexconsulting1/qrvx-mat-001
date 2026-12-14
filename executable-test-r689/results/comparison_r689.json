@@ -1,0 +1,926 @@
+{
+ "summary": {
+  "ALL": {
+   "total": 78,
+   "agree": 77
+  },
+  "R9": {
+   "total": 34,
+   "agree": 33
+  },
+  "R8": {
+   "total": 28,
+   "agree": 28
+  },
+  "R6, R8, R9": {
+   "total": 1,
+   "agree": 1
+  },
+  "R6": {
+   "total": 15,
+   "agree": 15
+  },
+  "frozen_mismatches": 0,
+  "frozen_with_denies_differences": 2,
+  "convergence_failures": 0
+ },
+ "rows": [
+  {
+   "rule": "R9",
+   "scenario": "compile_probes",
+   "check_kind": "compile",
+   "check": "Recursive transliteration of the authority fixed point, compiled with opa check",
+   "setting": "opa check, OPA 1.23.2",
+   "reference": "rejected",
+   "rego": "rejected",
+   "agree": true,
+   "note": "rego_recursion_error: rule data.qrvx.derived[p] is recursive: data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p] -> data.qrvx.derived[p]"
+  },
+  {
+   "rule": "R8",
+   "scenario": "compile_probes",
+   "check_kind": "compile",
+   "check": "Recursive transliteration of the provenance entry computation, compiled with opa check",
+   "setting": "opa check, OPA 1.23.2",
+   "reference": "rejected",
+   "rego": "rejected",
+   "agree": true,
+   "note": "rego_recursion_error: rule data.qrvxprov.ent[p] is recursive: data.qrvxprov.ent[p] -> data.qrvxprov.ent[p]"
+  },
+  {
+   "rule": "R6, R8, R9",
+   "scenario": "compile_probes",
+   "check_kind": "compile",
+   "check": "Generated bounded-unrolling policy (stages 0..11), compiled with opa check",
+   "setting": "opa check, OPA 1.23.2",
+   "reference": "compiles",
+   "rego": "compiles",
+   "agree": true,
+   "note": "clean compile"
+  },
+  {
+   "rule": "R9",
+   "scenario": "compile_probes",
+   "check_kind": "compile",
+   "check": "Generated shallow policy (stages 0..3) for the depth test, compiled with opa check",
+   "setting": "opa check, OPA 1.23.2",
+   "reference": "compiles",
+   "rego": "compiles",
+   "agree": true,
+   "note": "clean compile"
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A1 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A1 read docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A1 read docA office t=5",
+   "setting": "A_snapshot",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "A_snapshot",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:0 A2:0 ROOT:0",
+   "rego": "A1:0 A2:0 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "B_dynamic",
+   "reference": "A1:0 A2:0 ROOT:0",
+   "rego": "A1:0 A2:0 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_snapshot",
+   "reference": "A1:0 A2:0 ROOT:0",
+   "rego": "A1:0 A2:0 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:0 A2:0 ROOT:0",
+   "rego": "A1:0 A2:0 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "B_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grantless_cycle",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_snapshot",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "decision",
+   "check": "A1 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "decision",
+   "check": "A1 read docA office t=5",
+   "setting": "A_snapshot",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "A_snapshot",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:1 A2:1 ROOT:1",
+   "rego": "A1:1 A2:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_snapshot",
+   "reference": "A1:1 A2:1 ROOT:1",
+   "rego": "A1:1 A2:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:1 A2:1 ROOT:1",
+   "rego": "A1:1 A2:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_snapshot",
+   "reference": "A1:2 A2:1 ROOT:1",
+   "rego": "A1:2 A2:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "grounded_cycle",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_snapshot",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "decision",
+   "check": "A5 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "decision",
+   "check": "A5 read docA office t=5",
+   "setting": "A_snapshot",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "decision",
+   "check": "A3 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "decision",
+   "check": "A5 write docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:1 A2:1 A3:1 A4:1 A5:1 ROOT:1",
+   "rego": "A1:1 A2:1 A3:1 A4:1 A5:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:1 A2:1 A3:1 A4:1 A5:1 ROOT:1",
+   "rego": "A1:1 A2:1 A3:1 A4:1 A5:1 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "depth",
+   "check": "A5 read docA office t=5, policy stages 0..11",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R9",
+   "scenario": "deep_chain",
+   "check_kind": "depth",
+   "check": "A5 read docA office t=5, policy stages 0..3",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Deny",
+   "agree": false,
+   "note": "expected divergence: the unrolling bound of 3 stages is below the five-edge path to A5, so the shallow policy derives nothing for A5"
+  },
+  {
+   "rule": "R6",
+   "scenario": "recombination_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "recombination_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "B_dynamic",
+   "reference": "A1(read,docB,office) A1(write,docA,office) A2(read,docB,office) A2(write,docA,office)",
+   "rego": "A1(read,docB,office) A1(write,docA,office) A2(read,docB,office) A2(write,docA,office)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "recombination_containment",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "B_dynamic",
+   "reference": "A1:4 A2:4 ROOT:2",
+   "rego": "A1:4 A2:4 ROOT:2",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "recombination_containment",
+   "check_kind": "decision",
+   "check": "A2 write docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "recombination_containment",
+   "check_kind": "decision",
+   "check": "A2 write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_snapshot",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=15",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=15",
+   "setting": "A_snapshot",
+   "reference": "A1(read,docA,office) A2(read,docA,office)",
+   "rego": "A1(read,docA,office) A2(read,docA,office)",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=15",
+   "setting": "A_snapshot",
+   "reference": "A1:1 A2:1 ROOT:0",
+   "rego": "A1:1 A2:1 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=15",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "stale_containment",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=15",
+   "setting": "A_snapshot",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "deny_containment",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "A_dynamic",
+   "reference": "none",
+   "rego": "none",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "deny_containment",
+   "check_kind": "eff_sets",
+   "check": "effective scope sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "A1:0 A2:0 ROOT:0",
+   "rego": "A1:0 A2:0 ROOT:0",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R6",
+   "scenario": "deny_containment",
+   "check_kind": "decision",
+   "check": "A2 read docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor DEPUTY on behalf of LOW, execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: requester LOW not authorised for atom"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor DEPUTY on behalf of DEPUTY, execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: actor authorised on own behalf; chain ROOT -> DEPUTY"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor DEPUTY on behalf of ROOT, execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: authorised for actor and requester ROOT; chain ROOT -> DEPUTY"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor LOW on behalf of LOW, execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: atom not in effective authority"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor DEPUTY on behalf of ROOT, execute payroll prod t=5",
+   "setting": "A_snapshot",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: authorised for actor and requester ROOT; chain ROOT -> DEPUTY"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "on_behalf",
+   "check": "actor DEPUTY on behalf of LOW, execute payroll prod t=5",
+   "setting": "A_snapshot",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: requester LOW not authorised for atom"
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "DEPUTY presents chain [ROOT, DEPUTY] for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "True",
+   "rego": "True",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "DEPUTY presents chain [DEPUTY] for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "DEPUTY presents chain [LOW, DEPUTY] for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "DEPUTY presents chain [ROOT, DEPUTY, LOW] for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "DEPUTY presents chain none (ungrounded) for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "verify",
+   "check": "ROOT presents chain [ROOT] for execute payroll prod t=5",
+   "setting": "A_dynamic",
+   "reference": "True",
+   "rego": "True",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_dynamic",
+   "reference": "DEPUTY:1 LOW:0 ROOT:1",
+   "rego": "DEPUTY:1 LOW:0 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "deputy_provenance",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "A_snapshot",
+   "reference": "DEPUTY:1 LOW:0 ROOT:1",
+   "rego": "DEPUTY:1 LOW:0 ROOT:1",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor ACTOR on behalf of REQ, write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: requester REQ holds atom only via ungrounded authority (no genuine chain)"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor ACTOR on behalf of ACTOR, write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: actor authorised on own behalf; chain ROOT -> ACTOR"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor ACTOR on behalf of ROOT, write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: authorised for actor and requester ROOT; chain ROOT -> ACTOR"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor REQ on behalf of REQ, write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: no genuine provenance chain for atom (ungrounded authority)"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor ACTOR on behalf of REQ, write docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Deny",
+   "rego": "Deny",
+   "agree": true,
+   "note": "reference reason: requester REQ not authorised for atom"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "on_behalf",
+   "check": "actor ACTOR on behalf of ACTOR, write docA office t=5",
+   "setting": "A_dynamic",
+   "reference": "Allow",
+   "rego": "Allow",
+   "agree": true,
+   "note": "reference reason: actor authorised on own behalf; chain ROOT -> ACTOR"
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "verify",
+   "check": "REQ presents chain none (ungrounded) for write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "verify",
+   "check": "REQ presents chain [ROOT, MID, REQ] for read docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "True",
+   "rego": "True",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "verify",
+   "check": "MID presents chain [ROOT, MID] for read docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "True",
+   "rego": "True",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "verify",
+   "check": "ACTOR presents chain [ROOT, ACTOR] for write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "True",
+   "rego": "True",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "verify",
+   "check": "ACTOR presents chain [ROOT, MID, ACTOR] for write docA office t=5",
+   "setting": "B_dynamic",
+   "reference": "False",
+   "rego": "False",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "ent_sets",
+   "check": "provenance entry sets, all principals, t=5",
+   "setting": "B_dynamic",
+   "reference": "ACTOR:1 MID:4 REQ:4 ROOT:3",
+   "rego": "ACTOR:1 MID:4 REQ:4 ROOT:3",
+   "agree": true,
+   "note": ""
+  },
+  {
+   "rule": "R8",
+   "scenario": "recombined_requester",
+   "check_kind": "containment",
+   "check": "containment violations, t=5",
+   "setting": "B_dynamic",
+   "reference": "MID(read,docB,office) REQ(read,docB,office)",
+   "rego": "MID(read,docB,office) REQ(read,docB,office)",
+   "agree": true,
+   "note": ""
+  }
+ ],
+ "compile_probes": {
+  "opa_version_line": "Version: 1.23.2",
+  "probes": [
+   {
+    "file": "probe_scope_recursive.rego",
+    "exit_code": 1,
+    "compiles": false,
+    "stderr_first_lines": [
+     "4 errors occurred:",
+     "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:84: rego_recursion_error: rule data.qrvx.derived[p] is recursive: data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p] -> data.qrvx.derived[p]",
+     "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:105: rego_recursion_error: rule data.qrvx.closed[p] is recursive: data.qrvx.closed[p] -> data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p]",
+     "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:111: rego_recursion_error: rule data.qrvx.closed[p] is recursive: data.qrvx.closed[p] -> data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p]"
+    ]
+   },
+   {
+    "file": "probe_entries_recursive.rego",
+    "exit_code": 1,
+    "compiles": false,
+    "stderr_first_lines": [
+     "2 errors occurred:",
+     "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_entries_recursive.rego:43: rego_recursion_error: rule data.qrvxprov.ent[p] is recursive: data.qrvxprov.ent[p] -> data.qrvxprov.ent[p]",
+     "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_entries_recursive.rego:55: rego_recursion_error: rule data.qrvxprov.ent[p] is recursive: data.qrvxprov.ent[p] -> data.qrvxprov.ent[p]"
+    ]
+   },
+   {
+    "file": "qrvx_r689_gen.rego",
+    "exit_code": 0,
+    "compiles": true,
+    "stderr_first_lines": []
+   },
+   {
+    "file": "qrvx_r689_shallow.rego",
+    "exit_code": 0,
+    "compiles": true,
+    "stderr_first_lines": []
+   }
+  ]
+ },
+ "frozen_mismatches": []
+}

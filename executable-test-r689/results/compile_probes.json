@@ -1,0 +1,38 @@
+{
+ "opa_version_line": "Version: 1.23.2",
+ "probes": [
+  {
+   "file": "probe_scope_recursive.rego",
+   "exit_code": 1,
+   "compiles": false,
+   "stderr_first_lines": [
+    "4 errors occurred:",
+    "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:84: rego_recursion_error: rule data.qrvx.derived[p] is recursive: data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p] -> data.qrvx.derived[p]",
+    "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:105: rego_recursion_error: rule data.qrvx.closed[p] is recursive: data.qrvx.closed[p] -> data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p]",
+    "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_scope_recursive.rego:111: rego_recursion_error: rule data.qrvx.closed[p] is recursive: data.qrvx.closed[p] -> data.qrvx.derived[p] -> data.qrvx.eff[p] -> data.qrvx.closed[p]"
+   ]
+  },
+  {
+   "file": "probe_entries_recursive.rego",
+   "exit_code": 1,
+   "compiles": false,
+   "stderr_first_lines": [
+    "2 errors occurred:",
+    "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_entries_recursive.rego:43: rego_recursion_error: rule data.qrvxprov.ent[p] is recursive: data.qrvxprov.ent[p] -> data.qrvxprov.ent[p]",
+    "/home/hatch/workspace/goals/qrvx-mat-001-paper-1-submission/hidden_files/executable-test-r689/probe_entries_recursive.rego:55: rego_recursion_error: rule data.qrvxprov.ent[p] is recursive: data.qrvxprov.ent[p] -> data.qrvxprov.ent[p]"
+   ]
+  },
+  {
+   "file": "qrvx_r689_gen.rego",
+   "exit_code": 0,
+   "compiles": true,
+   "stderr_first_lines": []
+  },
+  {
+   "file": "qrvx_r689_shallow.rego",
+   "exit_code": 0,
+   "compiles": true,
+   "stderr_first_lines": []
+  }
+ ]
+}

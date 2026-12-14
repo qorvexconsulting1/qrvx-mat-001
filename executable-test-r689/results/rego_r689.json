@@ -1,0 +1,1454 @@
+{
+ "scenarios": [
+  {
+   "name": "grantless_cycle",
+   "rule": "R9",
+   "results": [
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A1",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": false,
+      "B_dynamic": false,
+      "A_snapshot": false
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A2",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": false,
+      "B_dynamic": false,
+      "A_snapshot": false
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [],
+       "A1": [],
+       "A2": []
+      },
+      "B_dynamic": {
+       "ROOT": [],
+       "A1": [],
+       "A2": []
+      },
+      "A_snapshot": {
+       "ROOT": [],
+       "A1": [],
+       "A2": []
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "ent_sets",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [],
+       "A1": [],
+       "A2": []
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": [],
+      "B_dynamic": [],
+      "A_snapshot": []
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "grounded_cycle",
+   "rule": "R9",
+   "results": [
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A1",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": true,
+      "A_snapshot": true
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A2",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": true,
+      "A_snapshot": true
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ]
+      },
+      "A_snapshot": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "ent_sets",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1"
+         ]
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2"
+         ]
+        ]
+       ]
+      },
+      "A_snapshot": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1"
+         ]
+        ],
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2",
+          "A1"
+         ]
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2"
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": [],
+      "A_snapshot": []
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "deep_chain",
+   "rule": "R9",
+   "results": [
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A5",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": true,
+      "A_snapshot": true
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A3",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A5",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": false
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A3": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A4": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A5": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "ent_sets",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1"
+         ]
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2"
+         ]
+        ]
+       ],
+       "A3": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2",
+          "A3"
+         ]
+        ]
+       ],
+       "A4": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+         ]
+        ]
+       ],
+       "A5": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": []
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "depth",
+      "principal": "A5",
+      "resource": "docA",
+      "shallow_last_stage": 3,
+      "t": 5
+     },
+     "rego": {
+      "allowed": true,
+      "eff_for_principal": [
+       [
+        "read",
+        "docA",
+        "office"
+       ]
+      ],
+      "shallow_allowed": false,
+      "shallow_eff_for_principal": []
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "recombination_containment",
+   "rule": "R6",
+   "results": [
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": [],
+      "B_dynamic": [
+       [
+        "A1",
+        "read",
+        "docB",
+        "office"
+       ],
+       [
+        "A1",
+        "write",
+        "docA",
+        "office"
+       ],
+       [
+        "A2",
+        "read",
+        "docB",
+        "office"
+       ],
+       [
+        "A2",
+        "write",
+        "docA",
+        "office"
+       ]
+      ]
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "B_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "B_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office"
+        ],
+        [
+         "write",
+         "docB",
+         "office"
+        ]
+       ],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office"
+        ],
+        [
+         "read",
+         "docB",
+         "office"
+        ],
+        [
+         "write",
+         "docA",
+         "office"
+        ],
+        [
+         "write",
+         "docB",
+         "office"
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office"
+        ],
+        [
+         "read",
+         "docB",
+         "office"
+        ],
+        [
+         "write",
+         "docA",
+         "office"
+        ],
+        [
+         "write",
+         "docB",
+         "office"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A2",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "B_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": false,
+      "B_dynamic": true
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "stale_containment",
+   "rule": "R6",
+   "results": [
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": [],
+      "A_snapshot": []
+     }
+    },
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 15
+     },
+     "rego": {
+      "A_dynamic": [],
+      "A_snapshot": [
+       [
+        "A1",
+        "read",
+        "docA",
+        "office"
+       ],
+       [
+        "A2",
+        "read",
+        "docA",
+        "office"
+       ]
+      ]
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "A_snapshot"
+      ],
+      "t": 15
+     },
+     "rego": {
+      "A_snapshot": {
+       "ROOT": [],
+       "A1": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ],
+       "A2": [
+        [
+         "read",
+         "docA",
+         "office"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A2",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 15
+     },
+     "rego": {
+      "A_dynamic": false,
+      "A_snapshot": true
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "deny_containment",
+   "rule": "R6",
+   "results": [
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": []
+     }
+    },
+    {
+     "test": {
+      "kind": "eff_sets",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [],
+       "A1": [],
+       "A2": []
+      }
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "context": "office",
+      "kind": "decision",
+      "principal": "A2",
+      "resource": "docA",
+      "settings": [
+       "A_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": false
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "deputy_provenance",
+   "rule": "R8",
+   "results": [
+    {
+     "test": {
+      "action": "execute",
+      "actor": "DEPUTY",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "LOW",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "actor": "DEPUTY",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "DEPUTY",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "actor": "DEPUTY",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "ROOT",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "actor": "LOW",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "LOW",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "actor": "DEPUTY",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "snapshot",
+      "requester": "ROOT",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "actor": "DEPUTY",
+      "context": "prod",
+      "kind": "on_behalf",
+      "mode": "snapshot",
+      "requester": "LOW",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": [
+       "ROOT",
+       "DEPUTY"
+      ],
+      "context": "prod",
+      "holder": "DEPUTY",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": true
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": [
+       "DEPUTY"
+      ],
+      "context": "prod",
+      "holder": "DEPUTY",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": [
+       "LOW",
+       "DEPUTY"
+      ],
+      "context": "prod",
+      "holder": "DEPUTY",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": [
+       "ROOT",
+       "DEPUTY",
+       "LOW"
+      ],
+      "context": "prod",
+      "holder": "DEPUTY",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": null,
+      "context": "prod",
+      "holder": "DEPUTY",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "action": "execute",
+      "chain": [
+       "ROOT"
+      ],
+      "context": "prod",
+      "holder": "ROOT",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "payroll",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "verified": true
+     }
+    },
+    {
+     "test": {
+      "kind": "ent_sets",
+      "settings": [
+       "A_dynamic",
+       "A_snapshot"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "A_dynamic": {
+       "ROOT": [
+        [
+         "execute",
+         "payroll",
+         "prod",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "DEPUTY": [
+        [
+         "execute",
+         "payroll",
+         "prod",
+         [
+          "ROOT",
+          "DEPUTY"
+         ]
+        ]
+       ],
+       "LOW": []
+      },
+      "A_snapshot": {
+       "ROOT": [
+        [
+         "execute",
+         "payroll",
+         "prod",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "DEPUTY": [
+        [
+         "execute",
+         "payroll",
+         "prod",
+         [
+          "ROOT",
+          "DEPUTY"
+         ]
+        ]
+       ],
+       "LOW": []
+      }
+     }
+    }
+   ],
+   "convergence_failures": []
+  },
+  {
+   "name": "recombined_requester",
+   "rule": "R8",
+   "results": [
+    {
+     "test": {
+      "action": "write",
+      "actor": "ACTOR",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "REQ",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "actor": "ACTOR",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "ACTOR",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "actor": "ACTOR",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "ROOT",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "actor": "REQ",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "REQ",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "actor": "ACTOR",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "REQ",
+      "resource": "docA",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": false
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "actor": "ACTOR",
+      "context": "office",
+      "kind": "on_behalf",
+      "mode": "dynamic",
+      "requester": "ACTOR",
+      "resource": "docA",
+      "t": 5,
+      "variant": "A"
+     },
+     "rego": {
+      "allowed": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "chain": null,
+      "context": "office",
+      "holder": "REQ",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "chain": [
+       "ROOT",
+       "MID",
+       "REQ"
+      ],
+      "context": "office",
+      "holder": "REQ",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "verified": true
+     }
+    },
+    {
+     "test": {
+      "action": "read",
+      "chain": [
+       "ROOT",
+       "MID"
+      ],
+      "context": "office",
+      "holder": "MID",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "verified": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "chain": [
+       "ROOT",
+       "ACTOR"
+      ],
+      "context": "office",
+      "holder": "ACTOR",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "verified": true
+     }
+    },
+    {
+     "test": {
+      "action": "write",
+      "chain": [
+       "ROOT",
+       "MID",
+       "ACTOR"
+      ],
+      "context": "office",
+      "holder": "ACTOR",
+      "kind": "verify",
+      "mode": "dynamic",
+      "resource": "docA",
+      "t": 5,
+      "variant": "B"
+     },
+     "rego": {
+      "verified": false
+     }
+    },
+    {
+     "test": {
+      "kind": "ent_sets",
+      "settings": [
+       "B_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "B_dynamic": {
+       "ROOT": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT"
+         ]
+        ],
+        [
+         "write",
+         "docA",
+         "office",
+         [
+          "ROOT"
+         ]
+        ],
+        [
+         "write",
+         "docB",
+         "office",
+         [
+          "ROOT"
+         ]
+        ]
+       ],
+       "MID": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "MID"
+         ]
+        ],
+        [
+         "read",
+         "docB",
+         "office",
+         null
+        ],
+        [
+         "write",
+         "docA",
+         "office",
+         null
+        ],
+        [
+         "write",
+         "docB",
+         "office",
+         [
+          "ROOT",
+          "MID"
+         ]
+        ]
+       ],
+       "REQ": [
+        [
+         "read",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "MID",
+          "REQ"
+         ]
+        ],
+        [
+         "read",
+         "docB",
+         "office",
+         null
+        ],
+        [
+         "write",
+         "docA",
+         "office",
+         null
+        ],
+        [
+         "write",
+         "docB",
+         "office",
+         [
+          "ROOT",
+          "MID",
+          "REQ"
+         ]
+        ]
+       ],
+       "ACTOR": [
+        [
+         "write",
+         "docA",
+         "office",
+         [
+          "ROOT",
+          "ACTOR"
+         ]
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "test": {
+      "kind": "containment",
+      "settings": [
+       "B_dynamic"
+      ],
+      "t": 5
+     },
+     "rego": {
+      "B_dynamic": [
+       [
+        "MID",
+        "read",
+        "docB",
+        "office"
+       ],
+       [
+        "REQ",
+        "read",
+        "docB",
+        "office"
+       ]
+      ]
+     }
+    }
+   ],
+   "convergence_failures": []
+  }
+ ],
+ "frozen_mismatches": [],
+ "frozen_with_denies_differences": [
+  {
+   "scenario": "deny_containment",
+   "edge": "E1"
+  },
+  {
+   "scenario": "deny_containment",
+   "edge": "E2"
+  }
+ ]
+}
