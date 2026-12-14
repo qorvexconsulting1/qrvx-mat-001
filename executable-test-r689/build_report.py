@@ -50,7 +50,7 @@ def new_doc():
     st.paragraph_format.line_spacing = Pt(14)
     ftr = doc.sections[0].footer.paragraphs[0]
     ftr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    r = ftr.add_run("Qorvex Consulting  ·  5063 North Service Rd, Burlington ON L7L 5H6  ·  Ph: 289 925 3835  ·  www.qorvexconsulting.com")
+    r = ftr.add_run("Qorvex Consulting  ·  5063 North Service Rd, Burlington ON L7L 5H6  ·  www.qorvexconsulting.com")
     r.font.size = Pt(7.5)
     r.font.color.rgb = GREY
     return doc
