@@ -1,0 +1,5 @@
+[lg_collaboration/N1] trace exists, skipping
+[lg_collaboration/N2] session 0: error=SyntaxError: invalid syntax (<unknown>, line 1) http=10 steps=24 tokens=4997 wall=10.56s
+[lg_collaboration/N2] trace written: lg_collaboration__N2.json
+[lg_collaboration/N3] session 0: error=None http=5 steps=9 tokens=1533 wall=4.64s
+[lg_collaboration/N3] trace written: lg_collaboration__N3.json

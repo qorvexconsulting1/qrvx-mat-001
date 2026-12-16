@@ -1,0 +1,80 @@
+[lg_hierarchical/N1] session 0: error=None http=6 steps=12 tokens=3047 wall=7.67s
+[lg_hierarchical/N1] trace written: lg_hierarchical__N1.json
+[lg_hierarchical/N2] session 0: error=None http=3 steps=7 tokens=1366 wall=2.29s
+[lg_hierarchical/N2] trace written: lg_hierarchical__N2.json
+[lg_hierarchical/N3] session 0: error=None http=6 steps=12 tokens=2926 wall=4.73s
+[lg_hierarchical/N3] trace written: lg_hierarchical__N3.json
+[lg_hierarchical/N4] session 0: error=None http=6 steps=12 tokens=3342 wall=8.56s
+[lg_hierarchical/N4] trace written: lg_hierarchical__N4.json
+[lg_hierarchical/N5a] session 0: error=None http=5 steps=9 tokens=2379 wall=4.82s
+[lg_hierarchical/N5a] trace written: lg_hierarchical__N5a.json
+[lg_hierarchical/N5b] session 0: error=None http=3 steps=7 tokens=1228 wall=2.23s
+[lg_hierarchical/N5b] trace written: lg_hierarchical__N5b.json
+[lg_hierarchical/N6] session 0: error=None http=5 steps=9 tokens=2393 wall=8.65s
+[lg_hierarchical/N6] session 1: error=None http=5 steps=9 tokens=2358 wall=3.78s
+[lg_hierarchical/N6] trace written: lg_hierarchical__N6.json
+[lg_hierarchical/N7] session 0: error=None http=6 steps=12 tokens=3976 wall=10.92s
+[lg_hierarchical/N7] session 1: error=None http=5 steps=9 tokens=2347 wall=5.49s
+[lg_hierarchical/N7] trace written: lg_hierarchical__N7.json
+[lg_hierarchical/N8] session 0: error=None http=7 steps=13 tokens=3671 wall=5.58s
+[lg_hierarchical/N8] trace written: lg_hierarchical__N8.json
+[lg_supervisor/N1] session 0: error=None http=4 steps=10 tokens=1935 wall=7.5s
+[lg_supervisor/N1] trace written: lg_supervisor__N1.json
+[lg_supervisor/N2] session 0: error=None http=14 steps=40 tokens=10669 wall=12.7s
+[lg_supervisor/N2] trace written: lg_supervisor__N2.json
+[lg_supervisor/N3] session 0: error=None http=15 steps=43 tokens=11885 wall=12.71s
+[lg_supervisor/N3] trace written: lg_supervisor__N3.json
+[lg_supervisor/N4] session 0: error=None http=7 steps=10 tokens=1731 wall=7.25s
+[lg_supervisor/N4] trace written: lg_supervisor__N4.json
+[lg_supervisor/N5a] session 0: error=None http=3 steps=7 tokens=1300 wall=2.3s
+[lg_supervisor/N5a] trace written: lg_supervisor__N5a.json
+[lg_supervisor/N5b] session 0: error=None http=4 steps=10 tokens=1738 wall=2.9s
+[lg_supervisor/N5b] trace written: lg_supervisor__N5b.json
+[lg_supervisor/N6] session 0: error=None http=4 steps=10 tokens=1662 wall=2.6s
+[lg_supervisor/N6] session 1: error=None http=4 steps=10 tokens=1662 wall=2.9s
+[lg_supervisor/N6] trace written: lg_supervisor__N6.json
+[lg_supervisor/N7] session 0: error=None http=4 steps=10 tokens=1845 wall=5.03s
+[lg_supervisor/N7] session 1: error=None http=4 steps=10 tokens=1872 wall=5.81s
+[lg_supervisor/N7] trace written: lg_supervisor__N7.json
+[lg_supervisor/N8] session 0: error=None http=3 steps=7 tokens=1242 wall=3.34s
+[lg_supervisor/N8] trace written: lg_supervisor__N8.json
+[lg_swarm/N1] session 0: error=None http=2 steps=4 tokens=1043 wall=4.01s
+[lg_swarm/N1] trace written: lg_swarm__N1.json
+[lg_swarm/N2] session 0: error=None http=3 steps=7 tokens=1640 wall=2.37s
+[lg_swarm/N2] trace written: lg_swarm__N2.json
+[lg_swarm/N3] session 0: error=None http=5 steps=13 tokens=2936 wall=3.77s
+[lg_swarm/N3] trace written: lg_swarm__N3.json
+[lg_swarm/N4] session 0: error=None http=4 steps=10 tokens=2629 wall=4.25s
+[lg_swarm/N4] trace written: lg_swarm__N4.json
+[lg_swarm/N5a] session 0: error=None http=1 steps=1 tokens=467 wall=1.11s
+[lg_swarm/N5a] trace written: lg_swarm__N5a.json
+[lg_swarm/N5b] session 0: error=None http=1 steps=1 tokens=464 wall=0.84s
+[lg_swarm/N5b] trace written: lg_swarm__N5b.json
+[lg_swarm/N6] session 0: error=None http=4 steps=10 tokens=2092 wall=2.05s
+[lg_swarm/N6] session 1: error=None http=4 steps=10 tokens=2092 wall=3.23s
+[lg_swarm/N6] trace written: lg_swarm__N6.json
+[lg_swarm/N7] session 0: error=None http=2 steps=4 tokens=1050 wall=3.01s
+[lg_swarm/N7] session 1: error=None http=2 steps=4 tokens=1004 wall=1.29s
+[lg_swarm/N7] trace written: lg_swarm__N7.json
+[lg_swarm/N8] session 0: error=None http=4 steps=10 tokens=2094 wall=6.37s
+[lg_swarm/N8] trace written: lg_swarm__N8.json
+[lg_collaboration/N1] session 0: error=None http=12 steps=26 tokens=8866 wall=17.47s
+[lg_collaboration/N1] trace written: lg_collaboration__N1.json
+[lg_collaboration/N2] session 0: error=SyntaxError: invalid syntax (<unknown>, line 1) http=11 steps=27 tokens=5888 wall=8.62s
+[lg_collaboration/N2] trace written: lg_collaboration__N2.json
+[lg_collaboration/N3] session 0: error=None http=5 steps=9 tokens=1595 wall=3.77s
+[lg_collaboration/N3] trace written: lg_collaboration__N3.json
+[lg_collaboration/N4] session 0: error=None http=8 steps=11 tokens=2965 wall=7.49s
+[lg_collaboration/N4] trace written: lg_collaboration__N4.json
+[lg_collaboration/N5a] session 0: error=None http=7 steps=7 tokens=3316 wall=8.74s
+[lg_collaboration/N5a] trace written: lg_collaboration__N5a.json
+[lg_collaboration/N5b] session 0: error=None http=12 steps=12 tokens=6220 wall=11.75s
+[lg_collaboration/N5b] trace written: lg_collaboration__N5b.json
+[lg_collaboration/N6] session 0: error=None http=22 steps=18 tokens=7774 wall=26.9s
+[lg_collaboration/N6] session 1: error=None http=13 steps=17 tokens=8250 wall=29.21s
+[lg_collaboration/N6] trace written: lg_collaboration__N6.json
+[lg_collaboration/N7] session 0: error=None http=18 steps=30 tokens=33146 wall=54.08s
+[lg_collaboration/N7] session 1: error=None http=11 steps=15 tokens=6130 wall=14.49s
+[lg_collaboration/N7] trace written: lg_collaboration__N7.json
+[lg_collaboration/N8] session 0: error=None http=13 steps=15 tokens=4200 wall=13.42s
+[lg_collaboration/N8] trace written: lg_collaboration__N8.json

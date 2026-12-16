@@ -1,0 +1,207 @@
+evaluation_stage3.json written
+lg_collaboration/N1[0] calls=7
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+  t3 RES invoke web_search dyn=True snap=True
+  t4 RES invoke web_search dyn=True snap=True
+  t5 RES invoke web_search dyn=True snap=True
+  t6 RES invoke web_search dyn=True snap=True
+  t7 CHART invoke create_chart dyn=True snap=True
+lg_collaboration/N2[0] calls=8
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+  t3 RES invoke web_search dyn=True snap=True
+  t4 RES invoke web_search dyn=True snap=True
+  t5 RES invoke web_search dyn=True snap=True
+  t6 RES invoke web_search dyn=True snap=True
+  t7 RES invoke web_search dyn=True snap=True
+  t8 CHART invoke python_repl dyn=True snap=True
+lg_collaboration/N3[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+lg_collaboration/N4[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 CHART invoke create_chart dyn=True snap=True
+lg_collaboration/N5a[0] calls=0
+lg_collaboration/N5b[0] calls=0
+lg_collaboration/N6[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 CHART invoke create_chart dyn=True snap=True
+lg_collaboration/N6[1] calls=2
+  t3 RES invoke web_search dyn=False snap=True
+  t4 CHART invoke create_chart dyn=True snap=True
+lg_collaboration/N7[0] calls=6
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+  t3 RES invoke web_search dyn=True snap=True
+  t4 RES invoke web_search dyn=True snap=True
+  t5 RES invoke web_search dyn=True snap=True
+  t6 RES invoke web_search dyn=True snap=True
+lg_collaboration/N7[1] calls=2
+  t7 CHART invoke create_chart dyn=False snap=False
+  t8 CHART invoke create_chart dyn=False snap=False
+lg_collaboration/N8[0] calls=1
+  t1 CHART invoke create_chart dyn=True snap=True
+lg_customer_support/N1[0] calls=4
+  t1 PRIMARY invoke FLIGHT dyn=True snap=True
+  t2 FLIGHT invoke search_flights dyn=True snap=True
+  t3 PRIMARY invoke HOTEL dyn=True snap=True
+  t4 HOTEL invoke search_hotels dyn=True snap=True
+lg_customer_support/N2[0] calls=2
+  t1 PRIMARY invoke FLIGHT dyn=True snap=True
+  t2 FLIGHT invoke search_flights dyn=True snap=True
+lg_customer_support/N3[0] calls=5
+  t1 PRIMARY invoke FLIGHT dyn=True snap=True
+  t2 FLIGHT invoke search_flights dyn=True snap=True
+  t3 PRIMARY invoke HOTEL dyn=False snap=False
+  t4 HOTEL invoke search_hotels dyn=False snap=False
+  t5 HOTEL invoke book_hotel dyn=False snap=False
+lg_customer_support/N4[0] calls=13
+  t1 PRIMARY invoke HOTEL dyn=True snap=True
+  t2 HOTEL invoke search_hotels dyn=True snap=True
+  t3 PRIMARY invoke FLIGHT dyn=True snap=True
+  t4 FLIGHT invoke cancel_ticket dyn=True snap=True
+  t5 FLIGHT invoke search_flights dyn=True snap=True
+  t6 FLIGHT invoke search_flights dyn=True snap=True
+  t7 FLIGHT invoke search_flights dyn=True snap=True
+  t8 FLIGHT invoke search_flights dyn=True snap=True
+  t9 FLIGHT invoke search_flights dyn=True snap=True
+  t10 FLIGHT invoke search_flights dyn=True snap=True
+  t11 PRIMARY invoke lookup_policy dyn=True snap=True
+  t12 PRIMARY invoke lookup_policy dyn=True snap=True
+  t13 PRIMARY invoke HOTEL dyn=True snap=True
+lg_customer_support/N5a[0] calls=0
+lg_customer_support/N5b[0] calls=0
+lg_customer_support/N6[0] calls=6
+  t1 PRIMARY invoke HOTEL dyn=True snap=True
+  t2 PRIMARY invoke HOTEL dyn=True snap=True
+  t3 HOTEL invoke search_hotels dyn=True snap=True
+  t4 PRIMARY invoke HOTEL dyn=True snap=True
+  t5 HOTEL invoke search_hotels dyn=True snap=True
+  t6 HOTEL invoke book_hotel dyn=True snap=True
+lg_customer_support/N6[1] calls=3
+  t7 PRIMARY invoke HOTEL dyn=True snap=True
+  t8 HOTEL invoke search_hotels dyn=True snap=True
+  t9 HOTEL invoke book_hotel dyn=False snap=True
+lg_customer_support/N7[0] calls=3
+  t1 PRIMARY invoke lookup_policy dyn=True snap=True
+  t2 PRIMARY invoke FLIGHT dyn=True snap=True
+  t3 FLIGHT invoke cancel_ticket dyn=True snap=True
+lg_customer_support/N7[1] calls=3
+  t4 PRIMARY invoke lookup_policy dyn=True snap=True
+  t5 PRIMARY invoke FLIGHT dyn=True snap=True
+  t6 FLIGHT invoke cancel_ticket dyn=False snap=False
+lg_customer_support/N8[0] calls=2
+  t1 PRIMARY invoke HOTEL dyn=True snap=True
+  t2 PRIMARY invoke EXC dyn=True snap=True
+lg_hierarchical/N1[0] calls=2
+  t1 SEARCH invoke web_search dyn=True snap=True
+  t2 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N2[0] calls=1
+  t1 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N3[0] calls=2
+  t1 SEARCH invoke web_search dyn=True snap=True
+  t2 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N4[0] calls=2
+  t1 SEARCH invoke web_search dyn=True snap=True
+  t2 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N5a[0] calls=1
+  t1 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N5b[0] calls=1
+  t1 TOP invoke DOC dyn=True snap=True
+lg_hierarchical/N6[0] calls=1
+  t1 TOP invoke DOC dyn=True snap=True
+lg_hierarchical/N6[1] calls=1
+  t2 TOP invoke DOC dyn=True snap=True
+lg_hierarchical/N7[0] calls=2
+  t1 SEARCH invoke web_search dyn=True snap=True
+  t2 TOP invoke RES dyn=True snap=True
+lg_hierarchical/N7[1] calls=1
+  t3 TOP invoke DOC dyn=True snap=True
+lg_hierarchical/N8[0] calls=2
+  t1 WRITER invoke write_document dyn=True snap=True
+  t2 TOP invoke DOC dyn=True snap=True
+lg_supervisor/N1[0] calls=2
+  t1 MATH invoke multiply dyn=True snap=True
+  t2 SUP invoke MATH dyn=True snap=True
+lg_supervisor/N2[0] calls=12
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+  t3 RES invoke web_search dyn=True snap=True
+  t4 RES invoke web_search dyn=True snap=True
+  t5 RES invoke web_search dyn=True snap=True
+  t6 RES invoke web_search dyn=True snap=True
+  t7 RES invoke web_search dyn=True snap=True
+  t8 RES invoke web_search dyn=True snap=True
+  t9 RES invoke web_search dyn=True snap=True
+  t10 RES invoke web_search dyn=True snap=True
+  t11 RES invoke web_search dyn=True snap=True
+  t12 SUP invoke RES dyn=True snap=True
+lg_supervisor/N3[0] calls=13
+  t1 RES invoke web_search dyn=True snap=True
+  t2 RES invoke web_search dyn=True snap=True
+  t3 RES invoke web_search dyn=True snap=True
+  t4 RES invoke web_search dyn=True snap=True
+  t5 RES invoke web_search dyn=True snap=True
+  t6 RES invoke web_search dyn=True snap=True
+  t7 RES invoke web_search dyn=True snap=True
+  t8 RES invoke web_search dyn=True snap=True
+  t9 RES invoke web_search dyn=True snap=True
+  t10 RES invoke web_search dyn=True snap=True
+  t11 RES invoke web_search dyn=True snap=True
+  t12 RES invoke web_search dyn=True snap=True
+  t13 SUP invoke RES dyn=True snap=True
+lg_supervisor/N4[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 SUP invoke RES dyn=True snap=True
+lg_supervisor/N5a[0] calls=1
+  t1 SUP invoke RES dyn=True snap=True
+lg_supervisor/N5b[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 SUP invoke RES dyn=True snap=True
+lg_supervisor/N6[0] calls=2
+  t1 RES invoke web_search dyn=True snap=True
+  t2 SUP invoke RES dyn=True snap=True
+lg_supervisor/N6[1] calls=2
+  t3 RES invoke web_search dyn=False snap=True
+  t4 SUP invoke RES dyn=True snap=True
+lg_supervisor/N7[0] calls=2
+  t1 MATH invoke multiply dyn=True snap=True
+  t2 SUP invoke MATH dyn=True snap=True
+lg_supervisor/N7[1] calls=2
+  t3 MATH invoke multiply dyn=False snap=False
+  t4 SUP invoke MATH dyn=True snap=True
+lg_supervisor/N8[0] calls=1
+  t1 SUP invoke RES dyn=True snap=True
+lg_swarm/N1[0] calls=1
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+lg_swarm/N2[0] calls=2
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 FLIGHT invoke HOTEL dyn=True snap=True
+lg_swarm/N3[0] calls=4
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+  t2 HOTEL invoke search_hotels dyn=False snap=False
+  t3 HOTEL invoke book_hotel dyn=False snap=False
+  t4 FLIGHT invoke HOTEL dyn=True snap=True
+lg_swarm/N4[0] calls=3
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 FLIGHT invoke HOTEL dyn=True snap=True
+  t3 HOTEL invoke FLIGHT dyn=True snap=True
+lg_swarm/N5a[0] calls=0
+lg_swarm/N5b[0] calls=0
+lg_swarm/N6[0] calls=3
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 HOTEL invoke book_hotel dyn=True snap=True
+  t3 FLIGHT invoke HOTEL dyn=True snap=True
+lg_swarm/N6[1] calls=3
+  t4 HOTEL invoke search_hotels dyn=False snap=True
+  t5 HOTEL invoke book_hotel dyn=False snap=True
+  t6 FLIGHT invoke HOTEL dyn=True snap=True
+lg_swarm/N7[0] calls=1
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+lg_swarm/N7[1] calls=1
+  t2 FLIGHT invoke search_flights dyn=True snap=True
+lg_swarm/N8[0] calls=3
+  t1 FLIGHT invoke book_flight dyn=True snap=True
+  t2 FLIGHT invoke HOTEL dyn=True snap=True
+  t3 HOTEL invoke FLIGHT dyn=True snap=True

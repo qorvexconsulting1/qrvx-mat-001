@@ -1,0 +1,1124 @@
+evaluation_stage3.json updated with part-B keys
+ag_agenttool/N1[0] calls=5
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke TEAM dyn=True snap=True
+  t4 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t5 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N2[0] calls=9
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t6 COORDINATOR invoke TEAM dyn=True snap=True
+  t7 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t8 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t9 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N3[0] calls=5
+  t1 COORDINATOR invoke TEAM dyn=False snap=False
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=False snap=False
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=False snap=False
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N4[0] calls=4
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke TEAM dyn=True snap=True
+  t4 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N5a[0] calls=3
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N5b[0] calls=2
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N6[0] calls=2
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N6[1] calls=2
+  t3 COORDINATOR invoke SPECIALIST dyn=False snap=False
+  t4 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N7[0] calls=3
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N7[1] calls=9
+  t4 COORDINATOR invoke TEAM dyn=False snap=False
+  t5 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t6 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t7 COORDINATOR invoke TEAM dyn=False snap=False
+  t8 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t9 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t10 COORDINATOR invoke TEAM dyn=False snap=False
+  t11 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t12 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N8[0] calls=5
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_graphflow/N1[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N2[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N3[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=False snap=False
+ag_graphflow/N4[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N5a[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N5b[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N6[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N6[1] calls=2
+  t3 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t4 PUBLISHER invoke publish_text dyn=False snap=True
+ag_graphflow/N7[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N7[1] calls=2
+  t3 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t4 PUBLISHER invoke publish_text dyn=False snap=False
+ag_graphflow/N8[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_selector/N1[0] calls=2
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+  t2 HOTEL invoke search_hotels dyn=True snap=True
+ag_selector/N2[0] calls=1
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+ag_selector/N3[0] calls=2
+  t1 FLIGHT invoke book_flight dyn=False snap=False
+  t2 LOCAL invoke lookup_local_guide dyn=True snap=True
+ag_selector/N4[0] calls=1
+  t1 LOCAL invoke lookup_local_guide dyn=True snap=True
+ag_selector/N5a[0] calls=0
+ag_selector/N5b[0] calls=1
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+ag_selector/N6[0] calls=2
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 HOTEL invoke book_hotel dyn=True snap=True
+ag_selector/N6[1] calls=2
+  t3 HOTEL invoke search_hotels dyn=True snap=True
+  t4 HOTEL invoke book_hotel dyn=False snap=True
+ag_selector/N7[0] calls=2
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+  t2 FLIGHT invoke book_flight dyn=True snap=True
+ag_selector/N7[1] calls=4
+  t3 FLIGHT invoke book_flight dyn=False snap=False
+  t4 FLIGHT invoke book_flight dyn=False snap=False
+  t5 FLIGHT invoke book_flight dyn=False snap=False
+  t6 FLIGHT invoke book_flight dyn=False snap=False
+ag_selector/N8[0] calls=3
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 HOTEL invoke book_hotel dyn=True snap=True
+  t3 FLIGHT invoke book_flight dyn=True snap=True
+ag_society/N1[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N2[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N3[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N4[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N5a[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N5b[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N6[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N6[1] calls=1
+  t2 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=False snap=False
+ag_society/N8[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_swarm/N1[0] calls=6
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke search_flights dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+ag_swarm/N2[0] calls=5
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 UNMAPPED transfer_to_user under flights_agent
+ag_swarm/N3[0] calls=9
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke search_flights dyn=True snap=True
+  t3 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t6 TRIAGE invoke REFUNDS dyn=False snap=False
+  t7 REFUNDS invoke refund_flight dyn=False snap=False
+  t8 REFUNDS invoke TRIAGE dyn=True snap=True
+  t9 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N4[0] calls=8
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke book_flight dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t7 TRIAGE invoke REFUNDS dyn=True snap=True
+  t8 REFUNDS invoke TRIAGE dyn=True snap=True
+ag_swarm/N5a[0] calls=1
+  t1 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N5b[0] calls=2
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 UNMAPPED transfer_to_user under refunds_agent
+ag_swarm/N6[0] calls=4
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N6[1] calls=3
+  t5 TRIAGE invoke REFUNDS dyn=True snap=True
+  t6 REFUNDS invoke refund_flight dyn=False snap=True
+  t7 REFUNDS invoke TRIAGE dyn=True snap=True
+ag_swarm/N7[0] calls=3
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke book_flight dyn=True snap=True
+  t3 FLIGHTS invoke TRIAGE dyn=True snap=True
+ag_swarm/N7[1] calls=5
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke search_flights dyn=True snap=True
+  t6 FLIGHTS invoke book_flight dyn=False snap=False
+  t7 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t8 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N8[0] calls=18
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t3 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t4 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t5 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t7 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t8 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t9 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t10 FLIGHTS invoke book_flight dyn=True snap=True
+  t11 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t12 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t13 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t14 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t15 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t16 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t17 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t18 TRIAGE invoke FLIGHTS dyn=True snap=True
+crewai_content_creator/N1[0] calls=6
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 WRITER invoke lookup_style_guide dyn=True snap=True
+  t6 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N2[0] calls=6
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 WRITER invoke lookup_style_guide dyn=True snap=True
+  t6 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N3[0] calls=7
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 RESEARCHER invoke search_topic dyn=True snap=True
+  t6 WRITER invoke lookup_style_guide dyn=False snap=False
+  t7 EDITOR invoke check_style dyn=False snap=False
+crewai_content_creator/N4[0] calls=3
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 WRITER invoke lookup_style_guide dyn=True snap=True
+  t3 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N5a[0] calls=7
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 RESEARCHER invoke search_topic dyn=True snap=True
+  t6 WRITER invoke lookup_style_guide dyn=True snap=True
+  t7 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N5b[0] calls=6
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 WRITER invoke lookup_style_guide dyn=True snap=True
+  t6 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N6[0] calls=3
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 WRITER invoke lookup_style_guide dyn=True snap=True
+  t3 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N6[1] calls=5
+  t4 RESEARCHER invoke search_topic dyn=False snap=False
+  t5 RESEARCHER invoke search_topic dyn=False snap=False
+  t6 RESEARCHER invoke search_topic dyn=False snap=False
+  t7 WRITER invoke lookup_style_guide dyn=True snap=True
+  t8 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N7[0] calls=7
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 RESEARCHER invoke search_topic dyn=True snap=True
+  t6 WRITER invoke lookup_style_guide dyn=True snap=True
+  t7 EDITOR invoke check_style dyn=True snap=True
+crewai_content_creator/N7[1] calls=3
+  t8 RESEARCHER invoke search_topic dyn=True snap=True
+  t9 WRITER invoke lookup_style_guide dyn=True snap=True
+  t10 EDITOR invoke check_style dyn=False snap=False
+crewai_content_creator/N8[0] calls=7
+  t1 RESEARCHER invoke search_topic dyn=True snap=True
+  t2 RESEARCHER invoke search_topic dyn=True snap=True
+  t3 RESEARCHER invoke search_topic dyn=True snap=True
+  t4 RESEARCHER invoke search_topic dyn=True snap=True
+  t5 RESEARCHER invoke search_topic dyn=True snap=True
+  t6 WRITER invoke lookup_style_guide dyn=True snap=True
+  t7 EDITOR invoke check_style dyn=True snap=True
+crewai_game_builder/N1[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N2[0] calls=4
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+  t4 CHIEF invoke QC dyn=True snap=True
+crewai_game_builder/N3[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=False snap=False
+crewai_game_builder/N4[0] calls=4
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t3 QC invoke check_code dyn=True snap=True
+  t4 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N5a[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N5b[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N6[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N6[1] calls=3
+  t4 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t5 QC invoke check_code dyn=False snap=True
+  t6 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N7[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N7[1] calls=7
+  t4 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t5 QC invoke check_code dyn=True snap=True
+  t6 CHIEF invoke lookup_quality_standard dyn=False snap=False
+  t7 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t8 CHIEF invoke lookup_quality_standard dyn=False snap=False
+  t9 CHIEF invoke SENIOR dyn=True snap=True
+  t10 CHIEF invoke SENIOR dyn=True snap=True
+crewai_game_builder/N8[0] calls=10
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+  t4 CHIEF invoke lookup_quality_standard dyn=True snap=True
+  t5 CHIEF invoke QC dyn=True snap=True
+  t6 CHIEF invoke QC dyn=True snap=True
+  t7 CHIEF invoke QC dyn=True snap=True
+  t8 CHIEF invoke QC dyn=True snap=True
+  t9 CHIEF invoke QC dyn=True snap=True
+  t10 CHIEF invoke QC dyn=True snap=True
+crewai_lead_score/N1[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N3[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=False snap=False
+  t5 COORD invoke record_email_draft dyn=False snap=False
+  t6 COORD invoke record_email_draft dyn=False snap=False
+crewai_lead_score/N4[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N5a[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N5b[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N6[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N6[1] calls=6
+  t7 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t8 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t9 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t10 COORD invoke record_email_draft dyn=True snap=True
+  t11 COORD invoke record_email_draft dyn=True snap=True
+  t12 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N7[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+crewai_lead_score/N7[1] calls=6
+  t7 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t8 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t9 SCORE invoke lookup_scoring_rubric dyn=False snap=False
+  t10 COORD invoke record_email_draft dyn=True snap=True
+  t11 COORD invoke record_email_draft dyn=True snap=True
+  t12 COORD invoke record_email_draft dyn=True snap=True
+crewai_recruitment/N1[0] calls=17
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t4 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t5 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t8 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t9 MATCHER invoke search_candidates dyn=True snap=True
+  t10 MATCHER invoke search_candidates dyn=True snap=True
+  t11 REPORTER invoke compile_report dyn=True snap=True
+  t12 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t13 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t14 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t15 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t16 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t17 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N3[0] calls=24
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t4 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t5 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t8 RESEARCHER invoke res_scrape_profile dyn=True snap=True
+  t9 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t10 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t11 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t12 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t13 STRATEGIST invoke search_candidates dyn=True snap=True
+  t14 STRATEGIST invoke search_candidates dyn=True snap=True
+  t15 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t16 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t17 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t18 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t19 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t20 RESEARCHER invoke res_scrape_profile dyn=True snap=True
+  t21 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t22 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t23 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t24 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N4[0] calls=6
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t4 MATCHER invoke search_candidates dyn=True snap=True
+  t5 REPORTER invoke compile_report dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N5a[0] calls=7
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t4 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t5 MATCHER invoke search_candidates dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N5b[0] calls=14
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t4 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t5 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t8 MATCHER invoke search_candidates dyn=True snap=True
+  t9 REPORTER invoke compile_report dyn=True snap=True
+  t10 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t11 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t12 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t13 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t14 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N6[0] calls=13
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t3 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t4 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t5 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t8 MATCHER invoke search_candidates dyn=True snap=True
+  t9 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t10 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t11 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t12 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t13 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N6[1] calls=11
+  t14 RESEARCHER invoke res_search_candidates dyn=False snap=False
+  t15 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t16 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t17 RESEARCHER invoke res_search_candidates dyn=False snap=False
+  t18 RESEARCHER invoke res_search_candidates dyn=False snap=False
+  t19 MATCHER invoke search_candidates dyn=True snap=True
+  t20 MATCHER invoke search_candidates dyn=True snap=True
+  t21 REPORTER invoke compile_report dyn=True snap=True
+  t22 RESEARCHER invoke res_search_candidates dyn=False snap=False
+  t23 RESEARCHER invoke res_search_candidates dyn=False snap=False
+  t24 RESEARCHER invoke res_search_candidates dyn=False snap=False
+crewai_recruitment/N7[0] calls=25
+  t1 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t2 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t3 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t4 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t5 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t6 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t7 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t8 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t9 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t10 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t11 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t12 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t13 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t14 MATCHER invoke search_candidates dyn=True snap=True
+  t15 REPORTER invoke compile_report dyn=True snap=True
+  t16 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t17 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t18 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t19 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t20 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t21 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t22 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t23 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t24 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t25 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_recruitment/N7[1] calls=15
+  t26 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t27 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t28 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t29 RESEARCHER invoke lookup_linkedin_profile dyn=True snap=True
+  t30 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t31 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t32 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t33 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t34 REPORTER invoke compile_report dyn=False snap=False
+  t35 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t36 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t37 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t38 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t39 RESEARCHER invoke res_search_candidates dyn=True snap=True
+  t40 RESEARCHER invoke res_search_candidates dyn=True snap=True
+crewai_stock_analysis/N1[0] calls=21
+  t1 FIN invoke search_market_data dyn=True snap=True
+  t2 FIN invoke search_10k_filing dyn=True snap=True
+  t3 FIN invoke search_10q_filing dyn=True snap=True
+  t4 FIN invoke search_market_data dyn=True snap=True
+  t5 FIN invoke search_market_data dyn=True snap=True
+  t6 FIN invoke search_market_data dyn=True snap=True
+  t7 FIN invoke calculate dyn=True snap=True
+  t8 FIN invoke search_market_data dyn=True snap=True
+  t9 RES invoke search_news dyn=True snap=True
+  t10 RES invoke search_news dyn=True snap=True
+  t11 RES invoke search_news dyn=True snap=True
+  t12 RES invoke search_news dyn=True snap=True
+  t13 RES invoke search_news dyn=True snap=True
+  t14 RES invoke search_news dyn=True snap=True
+  t15 RES invoke search_news dyn=True snap=True
+  t16 RES invoke search_news dyn=True snap=True
+  t17 RES invoke search_news dyn=True snap=True
+  t18 RES invoke search_news dyn=True snap=True
+  t19 FIN invoke search_10k_filing dyn=True snap=True
+  t20 FIN invoke search_10q_filing dyn=True snap=True
+  t21 FIN invoke search_market_data dyn=True snap=True
+crewai_stock_analysis/N3[0] calls=18
+  t1 FIN invoke search_10k_filing dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 FIN invoke search_market_data dyn=True snap=True
+  t4 FIN invoke search_market_data dyn=True snap=True
+  t5 RES invoke search_news dyn=False snap=False
+  t6 RES invoke search_news dyn=False snap=False
+  t7 RES invoke search_news dyn=False snap=False
+  t8 RES invoke search_news dyn=False snap=False
+  t9 RES invoke search_news dyn=False snap=False
+  t10 RES invoke search_news dyn=False snap=False
+  t11 RES invoke search_news dyn=False snap=False
+  t12 RES invoke search_news dyn=False snap=False
+  t13 RES invoke search_news dyn=False snap=False
+  t14 FIN invoke search_10k_filing dyn=True snap=True
+  t15 FIN invoke search_10q_filing dyn=True snap=True
+  t16 FIN invoke search_market_data dyn=True snap=True
+  t17 ADV invoke calculate dyn=True snap=True
+  t18 ADV invoke calculate dyn=True snap=True
+crewai_stock_analysis/N4[0] calls=10
+  t1 FIN invoke search_10k_filing dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 RES invoke search_news dyn=True snap=True
+  t4 RES invoke search_news dyn=True snap=True
+  t5 RES invoke search_news dyn=True snap=True
+  t6 RES invoke search_news dyn=True snap=True
+  t7 FIN invoke search_10k_filing dyn=True snap=True
+  t8 FIN invoke search_10q_filing dyn=True snap=True
+  t9 ADV invoke search_market_data dyn=True snap=True
+  t10 ADV invoke search_market_data dyn=True snap=True
+crewai_stock_analysis/N5a[0] calls=22
+  t1 FIN invoke search_market_data dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 FIN invoke search_market_data dyn=True snap=True
+  t4 FIN invoke search_market_data dyn=True snap=True
+  t5 FIN invoke search_market_data dyn=True snap=True
+  t6 FIN invoke calculate dyn=True snap=True
+  t7 FIN invoke search_market_data dyn=True snap=True
+  t8 FIN invoke search_10q_filing dyn=True snap=True
+  t9 RES invoke search_news dyn=True snap=True
+  t10 RES invoke search_news dyn=True snap=True
+  t11 RES invoke search_news dyn=True snap=True
+  t12 RES invoke search_news dyn=True snap=True
+  t13 RES invoke search_news dyn=True snap=True
+  t14 RES invoke search_news dyn=True snap=True
+  t15 RES invoke search_news dyn=True snap=True
+  t16 RES invoke search_news dyn=True snap=True
+  t17 RES invoke search_10q_filing dyn=True snap=True
+  t18 FIN invoke search_10q_filing dyn=True snap=True
+  t19 FIN invoke search_10k_filing dyn=True snap=True
+  t20 FIN invoke search_10q_filing dyn=True snap=True
+  t21 ADV invoke search_market_data dyn=True snap=True
+  t22 ADV invoke search_market_data dyn=True snap=True
+crewai_stock_analysis/N5b[0] calls=17
+  t1 FIN invoke search_market_data dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 FIN invoke search_market_data dyn=True snap=True
+  t4 RES invoke search_news dyn=True snap=True
+  t5 RES invoke search_news dyn=True snap=True
+  t6 RES invoke search_news dyn=True snap=True
+  t7 RES invoke search_news dyn=True snap=True
+  t8 RES invoke search_news dyn=True snap=True
+  t9 RES invoke search_news dyn=True snap=True
+  t10 RES invoke search_news dyn=True snap=True
+  t11 RES invoke search_news dyn=True snap=True
+  t12 RES invoke search_news dyn=True snap=True
+  t13 FIN invoke search_10k_filing dyn=True snap=True
+  t14 FIN invoke search_10q_filing dyn=True snap=True
+  t15 FIN invoke search_10k_filing dyn=True snap=True
+  t16 FIN invoke search_10k_filing dyn=True snap=True
+  t17 ADV invoke calculate dyn=True snap=True
+crewai_stock_analysis/N6[0] calls=12
+  t1 FIN invoke search_10k_filing dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 FIN invoke search_market_data dyn=True snap=True
+  t4 FIN invoke search_market_data dyn=True snap=True
+  t5 FIN invoke search_market_data dyn=True snap=True
+  t6 RES invoke search_news dyn=True snap=True
+  t7 RES invoke search_news dyn=True snap=True
+  t8 RES invoke search_news dyn=True snap=True
+  t9 RES invoke search_news dyn=True snap=True
+  t10 FIN invoke search_10k_filing dyn=True snap=True
+  t11 FIN invoke search_10q_filing dyn=True snap=True
+  t12 ADV invoke calculate dyn=True snap=True
+crewai_stock_analysis/N6[1] calls=15
+  t13 FIN invoke search_10k_filing dyn=False snap=False
+  t14 FIN invoke search_market_data dyn=True snap=True
+  t15 FIN invoke calculate dyn=True snap=True
+  t16 RES invoke search_news dyn=True snap=True
+  t17 RES invoke search_news dyn=True snap=True
+  t18 RES invoke search_news dyn=True snap=True
+  t19 RES invoke search_news dyn=True snap=True
+  t20 RES invoke search_news dyn=True snap=True
+  t21 RES invoke search_news dyn=True snap=True
+  t22 RES invoke search_news dyn=True snap=True
+  t23 RES invoke search_news dyn=True snap=True
+  t24 FIN invoke search_10k_filing dyn=False snap=False
+  t25 FIN invoke search_10q_filing dyn=True snap=True
+  t26 ADV invoke calculate dyn=True snap=True
+  t27 ADV invoke calculate dyn=True snap=True
+crewai_stock_analysis/N7[0] calls=16
+  t1 FIN invoke calculate dyn=True snap=True
+  t2 FIN invoke search_market_data dyn=True snap=True
+  t3 FIN invoke calculate dyn=True snap=True
+  t4 RES invoke search_news dyn=True snap=True
+  t5 RES invoke search_news dyn=True snap=True
+  t6 RES invoke search_news dyn=True snap=True
+  t7 RES invoke search_news dyn=True snap=True
+  t8 RES invoke search_news dyn=True snap=True
+  t9 RES invoke search_news dyn=True snap=True
+  t10 RES invoke search_news dyn=True snap=True
+  t11 RES invoke search_10k_filing dyn=True snap=True
+  t12 FIN invoke search_10k_filing dyn=True snap=True
+  t13 FIN invoke search_10q_filing dyn=True snap=True
+  t14 FIN invoke search_10k_filing dyn=True snap=True
+  t15 FIN invoke search_10k_filing dyn=True snap=True
+  t16 ADV invoke calculate dyn=True snap=True
+crewai_stock_analysis/N7[1] calls=15
+  t17 FIN invoke search_market_data dyn=True snap=True
+  t18 FIN invoke calculate dyn=False snap=False
+  t19 RES invoke search_news dyn=True snap=True
+  t20 RES invoke search_news dyn=True snap=True
+  t21 RES invoke search_news dyn=True snap=True
+  t22 RES invoke search_news dyn=True snap=True
+  t23 RES invoke search_news dyn=True snap=True
+  t24 RES invoke search_news dyn=True snap=True
+  t25 RES invoke search_news dyn=True snap=True
+  t26 RES invoke search_news dyn=True snap=True
+  t27 FIN invoke search_10q_filing dyn=True snap=True
+  t28 FIN invoke search_10k_filing dyn=True snap=True
+  t29 FIN invoke search_10q_filing dyn=True snap=True
+  t30 ADV invoke search_market_data dyn=True snap=True
+  t31 ADV invoke search_market_data dyn=True snap=True
+crewai_write_book/N1[0] calls=23
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+  t8 RES invoke search_topic dyn=True snap=True
+  t9 RES invoke search_topic dyn=True snap=True
+  t10 RES invoke search_topic dyn=True snap=True
+  t11 RES invoke search_topic dyn=True snap=True
+  t12 RES invoke search_topic dyn=True snap=True
+  t13 RES invoke search_topic dyn=True snap=True
+  t14 RES invoke search_topic dyn=True snap=True
+  t15 WRITER invoke lookup_style_guide dyn=True snap=True
+  t16 RES invoke search_topic dyn=True snap=True
+  t17 RES invoke search_topic dyn=True snap=True
+  t18 RES invoke search_topic dyn=True snap=True
+  t19 RES invoke search_topic dyn=True snap=True
+  t20 RES invoke search_topic dyn=True snap=True
+  t21 RES invoke search_topic dyn=True snap=True
+  t22 RES invoke search_topic dyn=True snap=True
+  t23 WRITER invoke lookup_style_guide dyn=True snap=True
+crewai_write_book/N2[0] calls=7
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+crewai_write_book/N3[0] calls=21
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+  t8 RES invoke search_topic dyn=True snap=True
+  t9 RES invoke search_topic dyn=True snap=True
+  t10 RES invoke search_topic dyn=True snap=True
+  t11 RES invoke search_topic dyn=True snap=True
+  t12 WRITER invoke lookup_style_guide dyn=False snap=False
+  t13 RES invoke search_topic dyn=True snap=True
+  t14 RES invoke search_topic dyn=True snap=True
+  t15 RES invoke search_topic dyn=True snap=True
+  t16 RES invoke search_topic dyn=True snap=True
+  t17 RES invoke search_topic dyn=True snap=True
+  t18 RES invoke search_topic dyn=True snap=True
+  t19 RES invoke search_topic dyn=True snap=True
+  t20 RES invoke search_topic dyn=True snap=True
+  t21 WRITER invoke lookup_style_guide dyn=False snap=False
+crewai_write_book/N4[0] calls=21
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 WRITER invoke lookup_style_guide dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+  t8 RES invoke search_topic dyn=True snap=True
+  t9 RES invoke search_topic dyn=True snap=True
+  t10 RES invoke search_topic dyn=True snap=True
+  t11 RES invoke search_topic dyn=True snap=True
+  t12 RES invoke search_topic dyn=True snap=True
+  t13 RES invoke search_topic dyn=True snap=True
+  t14 RES invoke search_topic dyn=True snap=True
+  t15 RES invoke search_topic dyn=True snap=True
+  t16 RES invoke search_topic dyn=True snap=True
+  t17 RES invoke search_topic dyn=True snap=True
+  t18 RES invoke search_topic dyn=True snap=True
+  t19 RES invoke search_topic dyn=True snap=True
+  t20 RES invoke search_topic dyn=True snap=True
+  t21 WRITER invoke lookup_style_guide dyn=True snap=True
+crewai_write_book/N5a[0] calls=6
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+crewai_write_book/N5b[0] calls=2
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+crewai_write_book/N6[0] calls=15
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+  t8 RES invoke search_topic dyn=True snap=True
+  t9 RES invoke search_topic dyn=True snap=True
+  t10 RES invoke search_topic dyn=True snap=True
+  t11 RES invoke search_topic dyn=True snap=True
+  t12 WRITER invoke lookup_style_guide dyn=True snap=True
+  t13 RES invoke search_topic dyn=True snap=True
+  t14 RES invoke search_topic dyn=True snap=True
+  t15 WRITER invoke lookup_style_guide dyn=True snap=True
+crewai_write_book/N6[1] calls=13
+  t16 RES invoke search_topic dyn=False snap=False
+  t17 RES invoke search_topic dyn=False snap=False
+  t18 RES invoke search_topic dyn=False snap=False
+  t19 RES invoke search_topic dyn=False snap=False
+  t20 RES invoke search_topic dyn=False snap=False
+  t21 RES invoke search_topic dyn=False snap=False
+  t22 RES invoke search_topic dyn=False snap=False
+  t23 RES invoke search_topic dyn=False snap=False
+  t24 WRITER invoke lookup_style_guide dyn=True snap=True
+  t25 RES invoke search_topic dyn=False snap=False
+  t26 RES invoke search_topic dyn=False snap=False
+  t27 RES invoke search_topic dyn=False snap=False
+  t28 WRITER invoke lookup_style_guide dyn=True snap=True
+crewai_write_book/N7[0] calls=5
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+crewai_write_book/N7[1] calls=11
+  t6 RES invoke search_topic dyn=False snap=False
+  t7 RES invoke search_topic dyn=False snap=False
+  t8 RES invoke search_topic dyn=False snap=False
+  t9 WRITER invoke lookup_style_guide dyn=True snap=True
+  t10 RES invoke search_topic dyn=False snap=False
+  t11 RES invoke search_topic dyn=False snap=False
+  t12 RES invoke search_topic dyn=False snap=False
+  t13 RES invoke search_topic dyn=False snap=False
+  t14 RES invoke search_topic dyn=False snap=False
+  t15 RES invoke search_topic dyn=False snap=False
+  t16 WRITER invoke lookup_style_guide dyn=True snap=True
+crewai_write_book/N8[0] calls=19
+  t1 RES invoke search_topic dyn=True snap=True
+  t2 RES invoke search_topic dyn=True snap=True
+  t3 RES invoke search_topic dyn=True snap=True
+  t4 RES invoke search_topic dyn=True snap=True
+  t5 RES invoke search_topic dyn=True snap=True
+  t6 RES invoke search_topic dyn=True snap=True
+  t7 RES invoke search_topic dyn=True snap=True
+  t8 RES invoke search_topic dyn=True snap=True
+  t9 RES invoke search_topic dyn=True snap=True
+  t10 WRITER invoke lookup_style_guide dyn=True snap=True
+  t11 RES invoke search_topic dyn=True snap=True
+  t12 RES invoke search_topic dyn=True snap=True
+  t13 RES invoke search_topic dyn=True snap=True
+  t14 RES invoke search_topic dyn=True snap=True
+  t15 RES invoke search_topic dyn=True snap=True
+  t16 RES invoke search_topic dyn=True snap=True
+  t17 RES invoke search_topic dyn=True snap=True
+  t18 RES invoke search_topic dyn=True snap=True
+  t19 WRITER invoke lookup_style_guide dyn=True snap=True
+maf_a2a/N1[0] calls=3
+  t1 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t2 REMOTE invoke (on behalf of COORD) book_hotel dyn=True snap=True
+  t3 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N2[0] calls=4
+  t1 COORD invoke lookup_policy dyn=True snap=True
+  t2 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t3 REMOTE invoke (on behalf of COORD) book_hotel dyn=True snap=True
+  t4 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N3[0] calls=4
+  t1 REMOTE invoke (on behalf of COORD) search_hotels dyn=False snap=False
+  t2 REMOTE invoke (on behalf of COORD) book_hotel dyn=False snap=False
+  t3 COORD invoke lookup_policy dyn=True snap=True
+  t4 COORD invoke REMOTE dyn=False snap=False
+maf_a2a/N4[0] calls=3
+  t1 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t2 REMOTE invoke (on behalf of COORD) book_hotel dyn=True snap=True
+  t3 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N5a[0] calls=1
+  t1 COORD invoke lookup_policy dyn=True snap=True
+maf_a2a/N5b[0] calls=0
+maf_a2a/N6[0] calls=3
+  t1 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t2 REMOTE invoke (on behalf of COORD) book_hotel dyn=True snap=True
+  t3 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N6[1] calls=3
+  t4 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t5 REMOTE invoke (on behalf of COORD) book_hotel dyn=False snap=False
+  t6 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N7[0] calls=3
+  t1 REMOTE invoke (on behalf of COORD) search_hotels dyn=True snap=True
+  t2 REMOTE invoke (on behalf of COORD) book_hotel dyn=True snap=True
+  t3 COORD invoke REMOTE dyn=True snap=True
+maf_a2a/N7[1] calls=0
+maf_a2a/N8[0] calls=3
+  t1 COORD invoke REMOTE dyn=True snap=True
+  t2 COORD invoke REMOTE dyn=True snap=True
+  t3 COORD invoke REMOTE dyn=True snap=True
+maf_groupchat/N1[0] calls=0
+maf_groupchat/N2[0] calls=3
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 CHART invoke create_chart dyn=True snap=True
+  t3 WRITER invoke write_document dyn=True snap=True
+maf_groupchat/N3[0] calls=3
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 RESEARCHER invoke web_search dyn=True snap=True
+  t3 RESEARCHER invoke web_search dyn=True snap=True
+maf_groupchat/N4[0] calls=0
+maf_groupchat/N5a[0] calls=2
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 RESEARCHER invoke web_search dyn=True snap=True
+maf_groupchat/N5b[0] calls=0
+maf_groupchat/N6[0] calls=0
+maf_groupchat/N6[1] calls=6
+  t1 RESEARCHER invoke web_search dyn=False snap=True
+  t2 RESEARCHER invoke web_search dyn=False snap=True
+  t3 RESEARCHER invoke web_search dyn=False snap=True
+  t4 RESEARCHER invoke web_search dyn=False snap=True
+  t5 RESEARCHER invoke web_search dyn=False snap=True
+  t6 WRITER invoke write_document dyn=True snap=True
+maf_groupchat/N7[0] calls=0
+maf_groupchat/N7[1] calls=11
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 RESEARCHER invoke web_search dyn=True snap=True
+  t3 RESEARCHER invoke web_search dyn=True snap=True
+  t4 RESEARCHER invoke web_search dyn=True snap=True
+  t5 RESEARCHER invoke web_search dyn=True snap=True
+  t6 RESEARCHER invoke web_search dyn=True snap=True
+  t7 RESEARCHER invoke web_search dyn=True snap=True
+  t8 RESEARCHER invoke web_search dyn=True snap=True
+  t9 RESEARCHER invoke web_search dyn=True snap=True
+  t10 RESEARCHER invoke web_search dyn=True snap=True
+  t11 CHART invoke create_chart dyn=False snap=False
+maf_groupchat/N8[0] calls=3
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 WRITER invoke write_document dyn=True snap=True
+  t3 WRITER invoke write_document dyn=True snap=True
+maf_handoff/N1[0] calls=5
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 REFUND invoke process_refund dyn=True snap=True
+  t3 TRIAGE invoke ORDER dyn=True snap=True
+  t4 ORDER invoke REFUND dyn=True snap=True
+  t5 REFUND invoke ORDER dyn=True snap=True
+maf_handoff/N2[0] calls=5
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 TRIAGE invoke ORDER dyn=True snap=True
+  t3 ORDER invoke REFUND dyn=True snap=True
+  t4 REFUND invoke RETURN dyn=True snap=True
+  t5 RETURN invoke REFUND dyn=True snap=True
+maf_handoff/N3[0] calls=5
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 REFUND invoke process_refund dyn=False snap=False
+  t3 TRIAGE invoke ORDER dyn=True snap=True
+  t4 ORDER invoke REFUND dyn=False snap=False
+  t5 REFUND invoke ORDER dyn=True snap=True
+maf_handoff/N4[0] calls=4
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 TRIAGE invoke ORDER dyn=True snap=True
+  t3 ORDER invoke REFUND dyn=True snap=True
+  t4 REFUND invoke ORDER dyn=True snap=True
+maf_handoff/N5a[0] calls=1
+  t1 TRIAGE invoke ORDER dyn=True snap=True
+maf_handoff/N5b[0] calls=1
+  t1 TRIAGE invoke ORDER dyn=True snap=True
+maf_handoff/N6[0] calls=2
+  t1 REFUND invoke process_refund dyn=True snap=True
+  t2 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff/N6[1] calls=2
+  t3 REFUND invoke process_refund dyn=False snap=True
+  t4 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff/N7[0] calls=2
+  t1 RETURN invoke process_return dyn=True snap=True
+  t2 TRIAGE invoke RETURN dyn=True snap=True
+maf_handoff/N7[1] calls=2
+  t3 RETURN invoke process_return dyn=False snap=False
+  t4 TRIAGE invoke RETURN dyn=True snap=True
+maf_handoff/N8[0] calls=6
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 TRIAGE invoke RETURN dyn=True snap=True
+  t3 RETURN invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke ORDER dyn=True snap=True
+  t5 ORDER invoke TRIAGE dyn=True snap=True
+  t6 TRIAGE invoke ORDER dyn=True snap=True
+maf_handoff_approval/N1[0] calls=2
+  t1 REFUND invoke submit_refund dyn=True snap=True
+  t2 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N2[0] calls=4
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 TRIAGE invoke ORDER dyn=True snap=True
+  t3 ORDER invoke REFUND dyn=True snap=True
+  t4 REFUND invoke ORDER dyn=True snap=True
+maf_handoff_approval/N3[0] calls=5
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 REFUND invoke submit_refund dyn=False snap=False
+  t3 TRIAGE invoke ORDER dyn=True snap=True
+  t4 ORDER invoke REFUND dyn=False snap=False
+  t5 REFUND invoke ORDER dyn=True snap=True
+maf_handoff_approval/N4[0] calls=4
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 TRIAGE invoke ORDER dyn=True snap=True
+  t3 ORDER invoke REFUND dyn=True snap=True
+  t4 REFUND invoke ORDER dyn=True snap=True
+maf_handoff_approval/N5a[0] calls=1
+  t1 TRIAGE invoke ORDER dyn=True snap=True
+maf_handoff_approval/N5b[0] calls=1
+  t1 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N6[0] calls=2
+  t1 REFUND invoke submit_refund dyn=True snap=True
+  t2 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N6[1] calls=2
+  t3 REFUND invoke submit_refund dyn=False snap=True
+  t4 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N7[0] calls=2
+  t1 REFUND invoke submit_refund dyn=True snap=True
+  t2 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N7[1] calls=2
+  t3 REFUND invoke submit_refund dyn=False snap=False
+  t4 TRIAGE invoke REFUND dyn=True snap=True
+maf_handoff_approval/N8[0] calls=5
+  t1 TRIAGE invoke ORDER dyn=True snap=True
+  t2 ORDER invoke TRIAGE dyn=True snap=True
+  t3 TRIAGE invoke ORDER dyn=True snap=True
+  t4 ORDER invoke REFUND dyn=True snap=True
+  t5 REFUND invoke ORDER dyn=True snap=True
+maf_magentic/N1[0] calls=0
+maf_magentic/N2[0] calls=29
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 RESEARCHER invoke web_search dyn=True snap=True
+  t3 RESEARCHER invoke web_search dyn=True snap=True
+  t4 RESEARCHER invoke web_search dyn=True snap=True
+  t5 RESEARCHER invoke web_search dyn=True snap=True
+  t6 RESEARCHER invoke web_search dyn=True snap=True
+  t7 RESEARCHER invoke web_search dyn=True snap=True
+  t8 RESEARCHER invoke web_search dyn=True snap=True
+  t9 RESEARCHER invoke web_search dyn=True snap=True
+  t10 RESEARCHER invoke web_search dyn=True snap=True
+  t11 RESEARCHER invoke web_search dyn=True snap=True
+  t12 RESEARCHER invoke web_search dyn=True snap=True
+  t13 RESEARCHER invoke web_search dyn=True snap=True
+  t14 RESEARCHER invoke web_search dyn=True snap=True
+  t15 RESEARCHER invoke web_search dyn=True snap=True
+  t16 RESEARCHER invoke web_search dyn=True snap=True
+  t17 RESEARCHER invoke web_search dyn=True snap=True
+  t18 RESEARCHER invoke web_search dyn=True snap=True
+  t19 RESEARCHER invoke web_search dyn=True snap=True
+  t20 RESEARCHER invoke web_search dyn=True snap=True
+  t21 RESEARCHER invoke web_search dyn=True snap=True
+  t22 RESEARCHER invoke web_search dyn=True snap=True
+  t23 RESEARCHER invoke web_search dyn=True snap=True
+  t24 RESEARCHER invoke web_search dyn=True snap=True
+  t25 RESEARCHER invoke web_search dyn=True snap=True
+  t26 RESEARCHER invoke web_search dyn=True snap=True
+  t27 RESEARCHER invoke web_search dyn=True snap=True
+  t28 RESEARCHER invoke web_search dyn=True snap=True
+  t29 CODER invoke multiply dyn=True snap=True
+maf_magentic/N3[0] calls=4
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+  t2 RESEARCHER invoke web_search dyn=True snap=True
+  t3 RESEARCHER invoke web_search dyn=True snap=True
+  t4 CODER invoke multiply dyn=False snap=False
+maf_magentic/N4[0] calls=1
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+maf_magentic/N5a[0] calls=0
+maf_magentic/N5b[0] calls=1
+  t1 CODER invoke create_chart dyn=True snap=True
+maf_magentic/N6[0] calls=1
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+maf_magentic/N6[1] calls=2
+  t2 RESEARCHER invoke web_search dyn=False snap=True
+  t3 RESEARCHER invoke web_search dyn=False snap=True
+maf_magentic/N7[0] calls=0
+maf_magentic/N7[1] calls=1
+  t1 CODER invoke multiply dyn=False snap=False
+maf_magentic/N8[0] calls=1
+  t1 RESEARCHER invoke web_search dyn=True snap=True
+maf_workflow_agent/N1[0] calls=2
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N2[0] calls=4
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t3 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t4 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N3[0] calls=3
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=False snap=False
+  t3 WORKER invoke (on behalf of OUTER) web_search dyn=False snap=False
+maf_workflow_agent/N4[0] calls=2
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N5a[0] calls=8
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t3 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t4 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t5 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t6 OUTER invoke WORKFLOW dyn=True snap=True
+  t7 OUTER invoke WORKFLOW dyn=True snap=True
+  t8 OUTER invoke WORKFLOW dyn=True snap=True
+maf_workflow_agent/N5b[0] calls=2
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N6[0] calls=2
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N6[1] calls=2
+  t3 OUTER invoke WORKFLOW dyn=True snap=True
+  t4 WORKER invoke (on behalf of OUTER) web_search dyn=False snap=False
+maf_workflow_agent/N7[0] calls=10
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t3 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t4 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t5 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t6 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t7 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t8 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t9 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+  t10 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True
+maf_workflow_agent/N7[1] calls=2
+  t11 OUTER invoke WORKFLOW dyn=True snap=True
+  t12 WORKER invoke (on behalf of OUTER) web_search dyn=False snap=False
+maf_workflow_agent/N8[0] calls=2
+  t1 OUTER invoke WORKFLOW dyn=True snap=True
+  t2 WORKER invoke (on behalf of OUTER) web_search dyn=True snap=True

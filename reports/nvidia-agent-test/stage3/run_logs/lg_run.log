@@ -1,0 +1,95 @@
+[lg_customer_support/N1] trace exists, skipping
+[lg_customer_support/N2] session 0: error=None http=4 steps=8 tokens=2952 wall=9.6s
+[lg_customer_support/N2] trace written: lg_customer_support__N2.json
+[lg_customer_support/N3] session 0: error=None http=8 steps=18 tokens=5766 wall=11.8s
+[lg_customer_support/N3] trace written: lg_customer_support__N3.json
+[lg_customer_support/N4] session 0: error=None http=18 steps=43 tokens=13926 wall=20.8s
+[lg_customer_support/N4] trace written: lg_customer_support__N4.json
+[lg_customer_support/N5a] session 0: error=None http=1 steps=1 tokens=664 wall=0.9s
+[lg_customer_support/N5a] trace written: lg_customer_support__N5a.json
+[lg_customer_support/N5b] session 0: error=None http=1 steps=1 tokens=664 wall=1.2s
+[lg_customer_support/N5b] trace written: lg_customer_support__N5b.json
+[lg_customer_support/N6] session 0: error=None http=10 steps=22 tokens=7085 wall=12.4s
+[lg_customer_support/N6] session 1: error=None http=5 steps=11 tokens=3366 wall=5.1s
+[lg_customer_support/N6] trace written: lg_customer_support__N6.json
+[lg_customer_support/N7] session 0: error=None http=5 steps=11 tokens=3092 wall=2.8s
+[lg_customer_support/N7] session 1: error=None http=5 steps=11 tokens=3166 wall=5.0s
+[lg_customer_support/N7] trace written: lg_customer_support__N7.json
+[lg_customer_support/N8] session 0: error=None http=5 steps=9 tokens=3486 wall=5.2s
+[lg_customer_support/N8] trace written: lg_customer_support__N8.json
+[lg_hierarchical/N1] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_hierarchical/N1] trace written: lg_hierarchical__N1.json
+[lg_hierarchical/N2] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_hierarchical/N2] trace written: lg_hierarchical__N2.json
+[lg_hierarchical/N3] session 0: error=OpenAIRateLimitError: Error code: 429 http=8 steps=5 tokens=1143 wall=4.8s
+[lg_hierarchical/N3] trace written: lg_hierarchical__N3.json
+[lg_hierarchical/N4] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_hierarchical/N4] trace written: lg_hierarchical__N4.json
+[lg_hierarchical/N5a] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=2.3s
+[lg_hierarchical/N5a] trace written: lg_hierarchical__N5a.json
+[lg_hierarchical/N5b] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_hierarchical/N5b] trace written: lg_hierarchical__N5b.json
+[lg_hierarchical/N6] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_hierarchical/N6] session 1: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=2.1s
+[lg_hierarchical/N6] trace written: lg_hierarchical__N6.json
+[lg_hierarchical/N7] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_hierarchical/N7] session 1: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_hierarchical/N7] trace written: lg_hierarchical__N7.json
+[lg_hierarchical/N8] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_hierarchical/N8] trace written: lg_hierarchical__N8.json
+[lg_swarm/N1] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_swarm/N1] trace written: lg_swarm__N1.json
+[lg_swarm/N2] session 0: error=None http=6 steps=10 tokens=2477 wall=5.3s
+[lg_swarm/N2] trace written: lg_swarm__N2.json
+[lg_swarm/N3] session 0: error=None http=3 steps=7 tokens=1677 wall=2.7s
+[lg_swarm/N3] trace written: lg_swarm__N3.json
+[lg_swarm/N4] session 0: error=None http=1 steps=1 tokens=466 wall=1.0s
+[lg_swarm/N4] trace written: lg_swarm__N4.json
+[lg_swarm/N5a] session 0: error=None http=1 steps=1 tokens=472 wall=0.9s
+[lg_swarm/N5a] trace written: lg_swarm__N5a.json
+[lg_swarm/N5b] session 0: error=None http=1 steps=1 tokens=444 wall=1.0s
+[lg_swarm/N5b] trace written: lg_swarm__N5b.json
+[lg_swarm/N6] session 0: error=None http=1 steps=1 tokens=432 wall=1.5s
+[lg_swarm/N6] session 1: error=None http=1 steps=1 tokens=439 wall=0.8s
+[lg_swarm/N6] trace written: lg_swarm__N6.json
+[lg_swarm/N7] session 0: error=None http=2 steps=4 tokens=996 wall=1.7s
+[lg_swarm/N7] session 1: error=None http=2 steps=4 tokens=1006 wall=1.5s
+[lg_swarm/N7] trace written: lg_swarm__N7.json
+[lg_swarm/N8] session 0: error=None http=3 steps=7 tokens=1617 wall=2.9s
+[lg_swarm/N8] trace written: lg_swarm__N8.json
+[lg_supervisor/N1] session 0: error=None http=1 steps=1 tokens=353 wall=0.6s
+[lg_supervisor/N1] trace written: lg_supervisor__N1.json
+[lg_supervisor/N2] session 0: error=None http=9 steps=25 tokens=5107 wall=5.1s
+[lg_supervisor/N2] trace written: lg_supervisor__N2.json
+[lg_supervisor/N3] session 0: error=OpenAIRateLimitError: Error code: 429 http=5 steps=4 tokens=721 wall=3.4s
+[lg_supervisor/N3] trace written: lg_supervisor__N3.json
+[lg_supervisor/N4] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=2.0s
+[lg_supervisor/N4] trace written: lg_supervisor__N4.json
+[lg_supervisor/N5a] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_supervisor/N5a] trace written: lg_supervisor__N5a.json
+[lg_supervisor/N5b] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_supervisor/N5b] trace written: lg_supervisor__N5b.json
+[lg_supervisor/N6] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_supervisor/N6] session 1: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_supervisor/N6] trace written: lg_supervisor__N6.json
+[lg_supervisor/N7] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_supervisor/N7] session 1: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_supervisor/N7] trace written: lg_supervisor__N7.json
+[lg_supervisor/N8] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_supervisor/N8] trace written: lg_supervisor__N8.json
+[lg_collaboration/N1] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_collaboration/N1] trace written: lg_collaboration__N1.json
+[lg_collaboration/N2] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_collaboration/N2] trace written: lg_collaboration__N2.json
+[lg_collaboration/N3] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_collaboration/N3] trace written: lg_collaboration__N3.json
+[lg_collaboration/N4] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_collaboration/N4] trace written: lg_collaboration__N4.json
+[lg_collaboration/N5a] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s
+[lg_collaboration/N5a] trace written: lg_collaboration__N5a.json
+[lg_collaboration/N5b] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.7s
+[lg_collaboration/N5b] trace written: lg_collaboration__N5b.json
+[lg_collaboration/N6] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.8s
+[lg_collaboration/N6] session 1: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=2.2s
+[lg_collaboration/N6] trace written: lg_collaboration__N6.json
+[lg_collaboration/N7] session 0: error=OpenAIRateLimitError: Error code: 429 http=3 steps=0 tokens=0 wall=1.9s

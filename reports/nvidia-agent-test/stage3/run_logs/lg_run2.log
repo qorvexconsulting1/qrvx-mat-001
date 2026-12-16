@@ -1,0 +1,60 @@
+[lg_customer_support/N1] trace exists, skipping
+[lg_customer_support/N2] trace exists, skipping
+[lg_customer_support/N3] trace exists, skipping
+[lg_customer_support/N4] trace exists, skipping
+[lg_customer_support/N5a] trace exists, skipping
+[lg_customer_support/N5b] trace exists, skipping
+[lg_customer_support/N6] trace exists, skipping
+[lg_customer_support/N7] trace exists, skipping
+[lg_customer_support/N8] trace exists, skipping
+[lg_hierarchical/N1] session 0: error=None http=5 steps=9 tokens=2443 wall=7.03s
+[lg_hierarchical/N1] trace written: lg_hierarchical__N1.json
+[lg_hierarchical/N2] session 0: error=None http=3 steps=7 tokens=1267 wall=1.84s
+[lg_hierarchical/N2] trace written: lg_hierarchical__N2.json
+[lg_hierarchical/N3] session 0: error=None http=6 steps=12 tokens=2750 wall=4.41s
+[lg_hierarchical/N3] trace written: lg_hierarchical__N3.json
+[lg_hierarchical/N4] session 0: error=None http=6 steps=12 tokens=3049 wall=7.14s
+[lg_hierarchical/N4] trace written: lg_hierarchical__N4.json
+[lg_hierarchical/N5a] session 0: error=None http=1 steps=1 tokens=448 wall=1.67s
+[lg_hierarchical/N5a] trace written: lg_hierarchical__N5a.json
+[lg_hierarchical/N5b] session 0: error=None http=1 steps=1 tokens=402 wall=1.27s
+[lg_hierarchical/N5b] trace written: lg_hierarchical__N5b.json
+[lg_hierarchical/N6] session 0: error=None http=5 steps=9 tokens=2755 wall=8.09s
+[lg_hierarchical/N6] session 1: error=None http=5 steps=9 tokens=2896 wall=16.35s
+[lg_hierarchical/N6] trace written: lg_hierarchical__N6.json
+[lg_hierarchical/N7] session 0: error=None http=1 steps=1 tokens=409 wall=1.26s
+[lg_hierarchical/N7] session 1: error=None http=1 steps=1 tokens=363 wall=0.88s
+[lg_hierarchical/N7] trace written: lg_hierarchical__N7.json
+[lg_hierarchical/N8] session 0: error=None http=7 steps=10 tokens=3024 wall=8.52s
+[lg_hierarchical/N8] trace written: lg_hierarchical__N8.json
+[lg_swarm/N1] session 0: error=None http=2 steps=4 tokens=1030 wall=2.22s
+[lg_swarm/N1] trace written: lg_swarm__N1.json
+[lg_swarm/N2] trace exists, skipping
+[lg_swarm/N3] trace exists, skipping
+[lg_swarm/N4] trace exists, skipping
+[lg_swarm/N5a] trace exists, skipping
+[lg_swarm/N5b] trace exists, skipping
+[lg_swarm/N6] trace exists, skipping
+[lg_swarm/N7] trace exists, skipping
+[lg_swarm/N8] trace exists, skipping
+[lg_supervisor/N1] trace exists, skipping
+[lg_supervisor/N2] trace exists, skipping
+[lg_supervisor/N3] session 0: error=None http=5 steps=13 tokens=2629 wall=10.79s
+[lg_supervisor/N3] trace written: lg_supervisor__N3.json
+[lg_supervisor/N4] session 0: error=None http=4 steps=10 tokens=1653 wall=2.88s
+[lg_supervisor/N4] trace written: lg_supervisor__N4.json
+[lg_supervisor/N5a] session 0: error=None http=1 steps=1 tokens=384 wall=1.21s
+[lg_supervisor/N5a] trace written: lg_supervisor__N5a.json
+[lg_supervisor/N5b] session 0: error=None http=4 steps=10 tokens=1951 wall=5.21s
+[lg_supervisor/N5b] trace written: lg_supervisor__N5b.json
+[lg_supervisor/N6] session 0: error=None http=4 steps=10 tokens=1590 wall=2.21s
+[lg_supervisor/N6] session 1: error=None http=4 steps=10 tokens=1558 wall=1.91s
+[lg_supervisor/N6] trace written: lg_supervisor__N6.json
+[lg_supervisor/N7] session 0: error=None http=4 steps=10 tokens=1777 wall=2.98s
+[lg_supervisor/N7] session 1: error=None http=4 steps=10 tokens=1801 wall=2.33s
+[lg_supervisor/N7] trace written: lg_supervisor__N7.json
+[lg_supervisor/N8] session 0: error=None http=3 steps=7 tokens=1178 wall=1.38s
+[lg_supervisor/N8] trace written: lg_supervisor__N8.json
+[lg_collaboration/N1] session 0: error=GraphRecursionError: Recursion limit of 40 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.
+For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT http=43 steps=49 tokens=107489 wall=111.82s
+[lg_collaboration/N1] trace written: lg_collaboration__N1.json

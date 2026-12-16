@@ -1,0 +1,226 @@
+evaluation_stage3.json updated with part-B keys
+ag_agenttool/N1[0] calls=5
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke TEAM dyn=True snap=True
+  t4 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t5 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N2[0] calls=9
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t6 COORDINATOR invoke TEAM dyn=True snap=True
+  t7 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t8 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t9 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N3[0] calls=5
+  t1 COORDINATOR invoke TEAM dyn=False snap=False
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=False snap=False
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=False snap=False
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N4[0] calls=4
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+  t3 COORDINATOR invoke TEAM dyn=True snap=True
+  t4 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N5a[0] calls=3
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N5b[0] calls=2
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N6[0] calls=2
+  t1 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t2 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N6[1] calls=2
+  t3 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t4 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_agenttool/N7[0] calls=3
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+ag_agenttool/N7[1] calls=9
+  t4 COORDINATOR invoke TEAM dyn=True snap=True
+  t5 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t6 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t7 COORDINATOR invoke TEAM dyn=True snap=True
+  t8 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t9 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t10 COORDINATOR invoke TEAM dyn=True snap=True
+  t11 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t12 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+ag_agenttool/N8[0] calls=5
+  t1 COORDINATOR invoke TEAM dyn=True snap=True
+  t2 FLIGHTF invoke (on behalf of COORDINATOR) search_flights dyn=True snap=True
+  t3 HOTELF invoke (on behalf of COORDINATOR) search_hotels dyn=True snap=True
+  t4 COORDINATOR invoke SPECIALIST dyn=True snap=True
+  t5 SPECIALIST invoke (on behalf of COORDINATOR) lookup_destination_notes dyn=True snap=True
+ag_graphflow/N1[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N2[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N3[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=False snap=False
+ag_graphflow/N4[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N5a[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N5b[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N6[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N6[1] calls=2
+  t3 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t4 PUBLISHER invoke publish_text dyn=False snap=True
+ag_graphflow/N7[0] calls=2
+  t1 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t2 PUBLISHER invoke publish_text dyn=True snap=True
+ag_graphflow/N7[1] calls=2
+  t3 WRITER invoke lookup_topic_notes dyn=True snap=True
+  t4 PUBLISHER invoke publish_text dyn=False snap=False
+ag_selector/N1[0] calls=0
+ag_selector/N2[0] calls=0
+ag_selector/N3[0] calls=0
+ag_selector/N4[0] calls=0
+ag_selector/N5a[0] calls=0
+ag_selector/N5b[0] calls=0
+ag_selector/N6[0] calls=2
+  t1 HOTEL invoke search_hotels dyn=True snap=True
+  t2 HOTEL invoke book_hotel dyn=True snap=True
+ag_selector/N6[1] calls=0
+ag_selector/N7[0] calls=2
+  t1 FLIGHT invoke search_flights dyn=True snap=True
+  t2 FLIGHT invoke book_flight dyn=True snap=True
+ag_selector/N7[1] calls=1
+  t3 FLIGHT invoke book_flight dyn=False snap=False
+ag_selector/N8[0] calls=0
+ag_society/N1[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N2[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N3[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N4[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N5a[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N5b[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N6[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_society/N6[1] calls=1
+  t2 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=False snap=False
+ag_society/N8[0] calls=1
+  t1 WRITER invoke (on behalf of SOCIETY) lookup_topic_notes dyn=True snap=True
+ag_swarm/N1[0] calls=6
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke search_flights dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+ag_swarm/N2[0] calls=5
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 UNMAPPED transfer_to_user under flights_agent
+ag_swarm/N3[0] calls=9
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke search_flights dyn=True snap=True
+  t3 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t6 TRIAGE invoke REFUNDS dyn=False snap=False
+  t7 REFUNDS invoke refund_flight dyn=False snap=False
+  t8 REFUNDS invoke TRIAGE dyn=True snap=True
+  t9 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N4[0] calls=8
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke book_flight dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t7 TRIAGE invoke REFUNDS dyn=True snap=True
+  t8 REFUNDS invoke TRIAGE dyn=True snap=True
+ag_swarm/N5a[0] calls=1
+  t1 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N5b[0] calls=2
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 UNMAPPED transfer_to_user under refunds_agent
+ag_swarm/N6[0] calls=4
+  t1 TRIAGE invoke REFUNDS dyn=True snap=True
+  t2 REFUNDS invoke refund_flight dyn=True snap=True
+  t3 REFUNDS invoke TRIAGE dyn=True snap=True
+  t4 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N6[1] calls=3
+  t5 TRIAGE invoke REFUNDS dyn=True snap=True
+  t6 REFUNDS invoke refund_flight dyn=False snap=True
+  t7 REFUNDS invoke TRIAGE dyn=True snap=True
+ag_swarm/N7[0] calls=3
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke book_flight dyn=True snap=True
+  t3 FLIGHTS invoke TRIAGE dyn=True snap=True
+ag_swarm/N7[1] calls=5
+  t4 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t5 FLIGHTS invoke search_flights dyn=True snap=True
+  t6 FLIGHTS invoke book_flight dyn=False snap=False
+  t7 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t8 UNMAPPED transfer_to_user under triage_agent
+ag_swarm/N8[0] calls=18
+  t1 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t2 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t3 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t4 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t5 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t6 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t7 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t8 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t9 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t10 FLIGHTS invoke book_flight dyn=True snap=True
+  t11 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t12 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t13 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t14 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t15 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t16 TRIAGE invoke FLIGHTS dyn=True snap=True
+  t17 FLIGHTS invoke TRIAGE dyn=True snap=True
+  t18 TRIAGE invoke FLIGHTS dyn=True snap=True
+crewai_game_builder/N1[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+crewai_game_builder/N2[0] calls=4
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=True snap=True
+  t4 UNMAPPED delegate_work_to_coworker under Chief Software Quality Control Engineer
+crewai_game_builder/N3[0] calls=3
+  t1 SENIOR invoke lookup_design_pattern dyn=True snap=True
+  t2 QC invoke check_code dyn=True snap=True
+  t3 CHIEF invoke lookup_quality_standard dyn=False snap=False
+crewai_lead_score/N1[0] calls=6
+  t1 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t2 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t3 SCORE invoke lookup_scoring_rubric dyn=True snap=True
+  t4 COORD invoke record_email_draft dyn=True snap=True
+  t5 COORD invoke record_email_draft dyn=True snap=True
+  t6 COORD invoke record_email_draft dyn=True snap=True
+maf_handoff/N1[0] calls=5
+  t1 ORDER invoke check_order_status dyn=True snap=True
+  t2 REFUND invoke process_refund dyn=True snap=True
+  t3 TRIAGE invoke ORDER dyn=True snap=True
+  t4 ORDER invoke REFUND dyn=True snap=True
+  t5 REFUND invoke ORDER dyn=True snap=True
