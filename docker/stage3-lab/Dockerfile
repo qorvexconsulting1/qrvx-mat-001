@@ -32,6 +32,10 @@ COPY reports/nvidia-agent-test/stage3/agents/*.py \
 # The paper evaluator package, placed as the sibling the lab expects.
 COPY qrvx /app/artefacts-repo/qrvx
 
+# The Tier 1 aggregate comparison used by the CI verification stage.
+# It is inert during normal lab runs.
+COPY docker/stage3-lab/verify_aggregates.py /app/lab/verify_aggregates.py
+
 # Runtime credential bridge. The harness imports a module named
 # dynamic_credentials from this exact path. The bridge reads the
 # operator's own keys from NVIDIA_API_KEY and DASHSCOPE_API_KEY at
