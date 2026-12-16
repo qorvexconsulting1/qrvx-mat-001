@@ -1,0 +1,14 @@
+# BuildKit applies this ignore file to the Dockerfile beside it.
+# The build context is the repository root. Everything not named in
+# the Dockerfile COPY lines is excluded from the image, and the
+# patterns below keep the heavy and private material out of the
+# context as well.
+.git
+**/__pycache__
+**/*.pyc
+reports/nvidia-agent-test/stage3/venv3
+reports/nvidia-agent-test/stage3/repos
+reports/nvidia-agent-test/stage3/traces
+reports/nvidia-agent-test/stage3/results
+reports/nvidia-agent-test/stage3/run_logs
+reports/nvidia-agent-test/stage3/configs

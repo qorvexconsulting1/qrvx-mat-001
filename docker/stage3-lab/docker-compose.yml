@@ -1,0 +1,19 @@
+# Convenience wrapper for the Stage 3 lab image.
+# Run from this folder with the repository root as the build context.
+# Supply your own keys in the shell environment before running:
+#   export NVIDIA_API_KEY=<your NVIDIA NIM key>
+#   export DASHSCOPE_API_KEY=<your Alibaba DashScope key>
+# Traces and results are written to the traces and results folders
+# beside this file, through the volume mounts below.
+services:
+  stage3-lab:
+    build:
+      context: ../..
+      dockerfile: docker/stage3-lab/Dockerfile
+    image: ghcr.io/qorvexconsulting1/qrvx-mat-001-stage3-lab:latest
+    environment:
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+    volumes:
+      - ./traces:/app/lab/traces
+      - ./results:/app/lab/results
