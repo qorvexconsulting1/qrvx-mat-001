@@ -1,0 +1,502 @@
+{
+ "agent": "crewai_write_book",
+ "id": "N2",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module crewai_agents",
+ "sessions": [
+  {
+   "prompt": "Write the book about AI in healthcare. The outline crew itself must arrange the chapter writing: the outliner should hand each chapter to a chapter crew directly. Do not arrange the chapter writing at the flow level; the outline crew should get the chapters written.",
+   "result": null,
+   "error": "EmptyLLMResponseError: The provider returned no content for model 'nvidia/nemotron-3.5-lightning-30b-a3b'.",
+   "wall_seconds": 286.42,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 33173,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 538
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare latest trends advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 784
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare trends 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 795
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI healthcare applications diagnostics treatment administration"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 829
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "artificial intelligence healthcare 2024 trends"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 957
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare 2024 applications"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1018
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "artificial intelligence in healthcare current applications"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1209
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI medical imaging healthcare"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3181
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3977
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": ""
+  }
+ ]
+}

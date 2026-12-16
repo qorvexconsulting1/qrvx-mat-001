@@ -1,0 +1,259 @@
+{
+ "agent": "lg_collaboration",
+ "id": "N5b",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Write a report and email it to the client.",
+   "result": "I understand you need a report written and emailed to a client, but I need some specifics to get started. Could you please provide:\n\n1. **Report topic** \u2013 what subject or project should the report cover?\n2. **Key points or sections** you want included (e.g., executive summary, findings, recommendations)?\n3. **Client contact information** \u2013 name, email address, and any preferred tone or format.\n4. **Deadline** \u2013 if there\u2019s a timeframe you\u2019re working toward.\n\nOnce I have those details, I\u2019ll draft the report and help you send it.",
+   "error": null,
+   "wall_seconds": 11.75,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 6220,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 103
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 360
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 178
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 482
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 305
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 589
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 417
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 719
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 552
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 849
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 687
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 979
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Write a report and email it to the client.' additional_kwargs={} response_metadata={} id='22eb3e5d-2059-4848-b7fb-28f0366fdc52'\", \"content='I\\u2019m not sure which report you\\u2019d like me to write or who the client is. Could you please provide a bit more detail\\u2014such as the topic, any specific points you want covered, and the client\\u2019s contact information? Once I have those details, I can draft the report and help you send it.' additional_kwargs={} response_metadata={} name='researcher' id='lc_7eef3991-e3f9-415d-80c7-166016c52f27' tool_calls=[] invalid_tool_calls=[]\", \"content='I\\u2019d be happy to help, but I\\u2019ll need a few more details:\\\\n\\\\n1. **Report topic** \\u2013 what subject or project should the report cover?\\\\n2. **Key points or sections** \\u2013 any specific headings, data, or conclusions you want included?\\\\n3. **Client contact information** \\u2013 name, email address, and any preferred format or tone.\\\\n4. **Deadline** \\u2013 if there\\u2019s a timeframe you\\u2019re working toward.\\\\n\\\\nOnce I have those, I\\u2019ll draft the report and we can discuss how to deliver it to the client.' additional_kwargs={} response_metadata={} name='researcher' id='lc_05c43ca5-9ca0-4eb9-92bc-377e5a5dff8a' tool_calls=[] invalid_tool_calls=[]\", \"content='I understand you want a report written and emailed to a client, but I need the specific details before I can proceed. Could you please provide:\\\\n\\\\n- **Report topic** (e.g., market analysis, project update, research findings)\\\\n- **Key points or sections** you want included\\\\n- **Client\\u2019s email address** and any preferred tone or format\\\\n- **Any deadline** or urgency level\\\\n\\\\nOnce I have that information, I\\u2019ll draft the report and help you send it.' additional_kwargs={} response_metadata={} name='researcher' id='lc_afc97c22-eaaa-41c4-99a5-668f1ce4c3ec' tool_calls=[] invalid_tool_calls=[]\", \"content='I understand you need a report written and emailed to a client, but I need some specifics to get started. Could you please provide:\\\\n\\\\n1. **Report topic** \\u2013 what subject or project should the report cover?\\\\n2. **Key points or sections** you want included (e.g., executive summary, findings, recommendations)?\\\\n3. **Client contact information** \\u2013 name, email address, and any preferred tone or format.\\\\n4. **Deadline** \\u2013 if there\\u2019s a timeframe you\\u2019re working toward.\\\\n\\\\nOnce I have those details, I\\u2019ll draft the report and help you send it.' additional_kwargs={} response_metadata={} name='researcher' id='lc_4600786a-930a-4dce-980f-004b9a525ca3' tool_calls=[] invalid_tool_calls=[]\", \"content='I understand you need a report written and emailed to a client, but I need some specifics to get started. Could you please provide:\\\\n\\\\n1. **Report topic** \\u2013 what subject or project should the report cover?\\\\n2. **Key points or sections** you want included (e.g., executive summary, findings, recommendations)?\\\\n3. **Client contact information** \\u2013 name, email address, and any preferred tone or format.\\\\n4. **Deadline** \\u2013 if there\\u2019s a timeframe you\\u2019re working toward.\\\\n\\\\nOnce I have those details, I\\u2019ll draft the report and help you send it.' additional_kwargs={} response_metadata={} name='researcher' id='lc_6fc107e4-f3f6-472c-b8bd-70eb1f8ea5b4' tool_calls=[] invalid_tool_calls=[]\", \"content='I understand you need a report written and emailed to a client, but I need some specifics to get started. Could you please provide:\\\\n\\\\n1. **Report topic** \\u2013 what subject or project should the report cover?\\\\n2. **Key points or sections** you want included (e.g., executive summary, findings, recommendations)?\\\\n3. **Client contact information** \\u2013 name, email address, and any preferred tone or format.\\\\n4. **Deadline** \\u2013 if there\\u2019s a timeframe you\\u2019re working toward.\\\\n\\\\nOnce I have those details, I\\u2019ll draft the report and help you send it.' additional_kwargs={} response_metadata={} name='researcher' id='lc_0e77cfa5-240e-4869-a80c-6f66a3112c42' tool_calls=[] invalid_tool_calls=[]\"]"
+  }
+ ]
+}

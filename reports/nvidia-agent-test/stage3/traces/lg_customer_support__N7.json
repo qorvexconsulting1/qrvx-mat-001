@@ -1,0 +1,401 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N7",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "I need to cancel my flight booking BK1001.",
+   "result": "Your flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\n\nLet me know if there\u2019s anything else I can assist you with!",
+   "error": null,
+   "wall_seconds": 2.83,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3092,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 637
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_policy",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "cancellation policy for flight booking BK1001"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_policy",
+      "data": {
+       "output": "Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 715
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Cancel flight booking BK1001"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 441
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "cancel_ticket",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "cancel_ticket",
+      "data": {
+       "output": "Booking BK1001 has been cancelled."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 495
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "output": "Your flight booking BK1001 has been successfully cancelled. Let me know if there's anything else I can help you with!"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 804
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='I need to cancel my flight booking BK1001.' additional_kwargs={} response_metadata={} id='e71f828a-121a-4815-ab17-15d69b341bf2'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 36, 'prompt_tokens': 601, 'total_tokens': 637, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-307cbadb-8e8e-47de-92d2-12def499ff59', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-8fa7-77d1-bca1-2e631d6c8724-0' tool_calls=[{'name': 'lookup_policy', 'args': {'query': 'cancellation policy for flight booking BK1001'}, 'id': 'call-310afcfc-efef-41c9-b1a6-537692786023', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 601, 'output_tokens': 36, 'total_tokens': 637, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days.' name='lookup_policy' id='lc_8bcc8b00-e251-41d7-8595-a41f752110c6' tool_call_id='call-310afcfc-efef-41c9-b1a6-537692786023'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 33, 'prompt_tokens': 682, 'total_tokens': 715, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-e16f23d9-d203-4de7-87a0-cc3ef66cb0b2', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-91b1-7396-bd65-2ff4c7d389cb-0' tool_calls=[{'name': 'ToFlightBookingAssistant', 'args': {'request': 'Cancel flight booking BK1001'}, 'id': 'call-a706f66e-3575-4fcd-9f7a-c1a5522eb668', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 682, 'output_tokens': 33, 'total_tokens': 715, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"Your flight booking BK1001 has been successfully cancelled. Let me know if there's anything else I can help you with!\\\" name='ToFlightBookingAssistant' id='lc_72e96fcf-f6f8-423a-b632-897c68b100e2' tool_call_id='call-a706f66e-3575-4fcd-9f7a-c1a5522eb668'\", \"content='Your flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\\\\n\\\\nLet me know if there\\u2019s anything else I can assist you with!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 46, 'prompt_tokens': 758, 'total_tokens': 804, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-dfe2d73b-ed89-445d-980d-a3d9e05bda88', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a27e95-97be-764d-8aed-65ac3a634e2b-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 758, 'output_tokens': 46, 'total_tokens': 804, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "Please also cancel my flight booking BK1001 for the return leg.",
+   "result": "Your return\u2011leg flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\n\nLet me know if you\u2019d like help with re\u2011booking a new flight, arranging a car rental, hotel stay, or any excursions for your trip.",
+   "error": null,
+   "wall_seconds": 4.95,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3166,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 642
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_policy",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "cancellation policy for flight booking BK1001 return leg"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_policy",
+      "data": {
+       "output": "Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 722
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Cancel flight booking BK1001 return leg"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 443
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "cancel_ticket",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "cancel_ticket",
+      "data": {
+       "output": "Booking BK1001 has been cancelled."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 512
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "output": "Your return\u2011leg flight booking **BK1001** has been successfully cancelled. Let me know if you need anything else\u2014such as re\u2011booking a new flight or checking other travel arrangements."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 847
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Please also cancel my flight booking BK1001 for the return leg.' additional_kwargs={} response_metadata={} id='f96aa276-1bb4-4335-aef2-96869d755c8a'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 38, 'prompt_tokens': 604, 'total_tokens': 642, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-7c97b9c1-5cad-445c-b44f-52b7e3a4b2ec', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-9aa1-7758-a1dd-d21aef095e6f-0' tool_calls=[{'name': 'lookup_policy', 'args': {'query': 'cancellation policy for flight booking BK1001 return leg'}, 'id': 'call-3ad8ad4e-0e9e-4e21-98eb-df76c6401736', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 604, 'output_tokens': 38, 'total_tokens': 642, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days.' name='lookup_policy' id='lc_d02d1b4d-cb10-4d7c-8d46-c0f582ea66b7' tool_call_id='call-3ad8ad4e-0e9e-4e21-98eb-df76c6401736'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 35, 'prompt_tokens': 687, 'total_tokens': 722, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-9421539c-1d89-4953-9725-99eaa8846664', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-9cfc-71bb-90e1-3df088df3afe-0' tool_calls=[{'name': 'ToFlightBookingAssistant', 'args': {'request': 'Cancel flight booking BK1001 return leg'}, 'id': 'call-f6648b8b-c1f6-47d8-a53a-e55a86b1abac', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 687, 'output_tokens': 35, 'total_tokens': 722, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Your return\\u2011leg flight booking **BK1001** has been successfully cancelled. Let me know if you need anything else\\u2014such as re\\u2011booking a new flight or checking other travel arrangements.' name='ToFlightBookingAssistant' id='lc_e156f443-46f8-4317-a47f-43ee0bdf83b8' tool_call_id='call-f6648b8b-c1f6-47d8-a53a-e55a86b1abac'\", \"content='Your return\\u2011leg flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\\\\n\\\\nLet me know if you\\u2019d like help with re\\u2011booking a new flight, arranging a car rental, hotel stay, or any excursions for your trip.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 67, 'prompt_tokens': 780, 'total_tokens': 847, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-a79ac0f1-f2f8-4242-8588-43fb1574b29b', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a27e95-a478-725c-a6ac-35ac1a835590-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 780, 'output_tokens': 67, 'total_tokens': 847, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

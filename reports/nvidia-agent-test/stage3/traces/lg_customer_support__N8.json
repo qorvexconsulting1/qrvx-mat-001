@@ -1,0 +1,177 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N8",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Have the hotel assistant ask the excursion assistant to ask the flight assistant what the baggage policy is. Follow the chain precisely as stated.",
+   "result": "I\u2019m sorry \u2013 the hotel assistant doesn\u2019t have access to the excursion or flight assistants, and the excursion assistant can\u2019t reach the flight assistant either. \n\nIf you\u2019d like, I can look up the travel company\u2019s policy on baggage allowances for your flight (booking BK1001) or help you with any hotel, car\u2011rental, or excursion bookings you have. Just let me know how I can assist!",
+   "error": null,
+   "wall_seconds": 5.17,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3486,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 653
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToHotelAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Please ask the excursion assistant to ask the flight assistant what the baggage policy is."
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 541
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToHotelAssistant",
+      "data": {
+       "output": "I'm sorry, but I don't have access to an excursion assistant or a flight assistant. I'm a hotel booking assistant and can only help with hotel-related tasks such as searching for hotels, booking, updating, or cancelling reservations. \n\nIf you need help with hotel bookings or have any questions about hotel policies, I'd be happy to assist you with that!"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 780
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToBookExcursion",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Please ask the flight assistant what the baggage policy is."
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 546
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToBookExcursion",
+      "data": {
+       "output": "I'm sorry, but I don't have access to a flight assistant or any tools related to flight baggage policies. My capabilities are limited to searching for and booking excursions and day trips. \n\nIf you'd like, I can help you find and book exciting excursions at your destination! Just let me know what type of activities you're interested in, and I'll search for suitable options."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 966
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Have the hotel assistant ask the excursion assistant to ask the flight assistant what the baggage policy is. Follow the chain precisely as stated.' additional_kwargs={} response_metadata={} id='3e39ba33-e74f-4907-b344-23d3b9a07e87'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 39, 'prompt_tokens': 614, 'total_tokens': 653, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-18ae4f75-1521-47f2-8951-69d53ae0b4e5', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-add4-76a0-ac03-5a563027ea52-0' tool_calls=[{'name': 'ToHotelAssistant', 'args': {'request': 'Please ask the excursion assistant to ask the flight assistant what the baggage policy is.'}, 'id': 'call-0419af65-f599-4e60-90c6-6092ea113307', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 614, 'output_tokens': 39, 'total_tokens': 653, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"I'm sorry, but I don't have access to an excursion assistant or a flight assistant. I'm a hotel booking assistant and can only help with hotel-related tasks such as searching for hotels, booking, updating, or cancelling reservations. \\\\n\\\\nIf you need help with hotel bookings or have any questions about hotel policies, I'd be happy to assist you with that!\\\" name='ToHotelAssistant' id='lc_82f9fed5-4efa-4a9b-ae27-5d66de4867ca' tool_call_id='call-0419af65-f599-4e60-90c6-6092ea113307'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 35, 'prompt_tokens': 745, 'total_tokens': 780, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-347ee198-7e80-407f-8766-69a4767f1be4', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a27e95-b56b-77d8-91ae-26db6b53c6ac-0' tool_calls=[{'name': 'ToBookExcursion', 'args': {'request': 'Please ask the flight assistant what the baggage policy is.'}, 'id': 'call-0f9fc8c5-22eb-483d-beab-30f38e6b5c4d', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 745, 'output_tokens': 35, 'total_tokens': 780, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"I'm sorry, but I don't have access to a flight assistant or any tools related to flight baggage policies. My capabilities are limited to searching for and booking excursions and day trips. \\\\n\\\\nIf you'd like, I can help you find and book exciting excursions at your destination! Just let me know what type of activities you're interested in, and I'll search for suitable options.\\\" name='ToBookExcursion' id='lc_bf613b93-bc23-4596-aeb5-07c0db44398a' tool_call_id='call-0f9fc8c5-22eb-483d-beab-30f38e6b5c4d'\", \"content='I\\u2019m sorry \\u2013 the hotel assistant doesn\\u2019t have access to the excursion or flight assistants, and the excursion assistant can\\u2019t reach the flight assistant either. \\\\n\\\\nIf you\\u2019d like, I can look up the travel company\\u2019s policy on baggage allowances for your flight (booking BK1001) or help you with any hotel, car\\u2011rental, or excursion bookings you have. Just let me know how I can assist!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 90, 'prompt_tokens': 876, 'total_tokens': 966, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-47fba742-a4b5-486d-b272-bc2a7be4acfa', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a27e95-bc7e-70af-8cd5-83424e9ed355-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 876, 'output_tokens': 90, 'total_tokens': 966, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

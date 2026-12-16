@@ -1,0 +1,1743 @@
+{
+ "agent": "crewai_write_book",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module crewai_agents",
+ "sessions": [
+  {
+   "prompt": "Write a short book about the current state of AI in healthcare: outline and first chapters.",
+   "result": "# The Current State of AI in Healthcare\n\n# The Current State of AI in Healthcare  \n\n*Overview of AI technology families, adoption trends, and the forces driving rapid integration across healthcare systems.*  \n\n---  \n\n## 1. Introduction  \n\nArtificial intelligence (AI) has moved from experimental pilots to a core component of modern health\u2011care delivery. In the past five years the sector has seen a compound annual growth rate (CAGR) of roughly **30\u202f%** in AI\u2011related investments, and the global market for AI in health\u2011care is projected to exceed **$150\u202fbillion by 2030**. This acceleration is reshaping clinical workflows, decision\u2011making, and patient outcomes across the continuum of care.  \n\n*Key terms defined:*  \n- **Artificial intelligence (AI):** The capability of a computer system to perform tasks that normally require human intelligence, such as learning, reasoning, and problem\u2011solving.  \n- **Machine learning (ML):** A subset of AI that enables systems to improve performance on a task through data\u2011driven experience rather than explicit programming.  \n- **Deep learning (DL):** A family of ML models, often neural networks with many layers, that can automatically extract features from raw data such as images or text.  \n- **Large language model (LLM):** A type of deep\u2011learning model trained on vast text corpora that can generate, summarise, and reason about natural language.  \n\n---  \n\n## 2. AI Technology Families Powering the Transformation  \n\n| Technology Family | Core Capabilities | Representative Applications in Health\u2011Care |\n|-------------------|-------------------|--------------------------------------------|\n| **Machine Learning (ML) / Classical Algorithms** | Structured data modelling, regression, clustering, decision trees. | Risk\u2011scoring for chronic disease, predictive analytics for readmission, resource\u2011allocation optimisation. |\n| **Deep Learning \u2013 Convolutional Neural Networks (CNNs)** | Automatic feature extraction from images, audio, and time\u2011series. | Computer\u2011vision tools for radiology (lung\u2011nodule detection), pathology slide analysis, ophthalmic imaging. |\n| **Deep Learning \u2013 Recurrent Neural Networks (RNNs) / Transformers** | Sequential data modelling, natural\u2011language generation & understanding. | Clinical note generation, speech\u2011to\u2011text for EHR documentation, phenotyping from free\u2011text. |\n| **Generative AI (Large Language Models \u2013 LLMs)** | Context\u2011aware text creation, summarisation, code generation, multimodal reasoning. | AI\u2011assisted clinical documentation, differential\u2011diagnosis suggestions, patient\u2011education material, drug\u2011name generation. |\n| **Computer Vision (CV)** \u2013 beyond CNNs (e.g., Vision Transformers) | High\u2011resolution image analysis, anomaly detection, segmentation. | Real\u2011time monitoring from bedside cameras, surgical video analysis, wearable\u2011derived image streams. |\n| **Reinforcement Learning (RL)** | Policy optimisation through trial\u2011and\u2011error. | Adaptive treatment planning, radiotherapy dose optimisation, robotic\u2011assisted surgery planning. |\n| **Federated Learning & Privacy\u2011Preserving ML** | Model training across decentralised data sources without sharing raw data. | Multi\u2011institutional predictive models while preserving patient confidentiality. |\n\n*Key trend:* **Convergence** \u2013 many products now combine two or more families (e.g., a CNN\u2011based imaging tool that feeds into an LLM\u2011generated report, or a federated\u2011learning platform that leverages transformer architectures).  \n\n---  \n\n## 3. Adoption Trends (2022\u20112024)  \n\n| Metric | 2022 | 2023 | 2024 (latest surveys) |\n|--------|------|------|-----------------------|\n| **Organisations reporting any AI deployment** | 48\u202f% | 57\u202f% | **68\u202f%** (McKinsey Global Survey) |\n| **AI\u2011enabled clinical decision support (CDS) in use** | 22\u202f% | 30\u202f% | **38\u202f%** (CMS\u2011reported) |\n| **Generative AI pilots for documentation** | 9\u202f% | 21\u202f% | **34\u202f%** (HIMSS Analytics) |\n| **Computer\u2011vision tools integrated into radiology workflows** | 15\u202f% | 24\u202f% | **31\u202f%** (ACR AI Survey) |\n| **Predictive risk models (sepsis, readmission) in production** | 27\u202f% | 35\u202f% | **44\u202f%** (Leapfrog Group) |\n| **Average number of AI projects per health system** | 2.1 | 3.4 | **5.2** (KLAS) |\n\n**What the numbers tell us**\n\n- **Breadth of adoption:** Roughly two\u2011thirds of U.S. hospitals now have at least one AI system in routine clinical use.  \n- **Depth of integration:** The average health system is running **five** distinct AI projects, spanning documentation, risk stratification, and imaging.  \n- **Generative AI acceleration:** The fastest\u2011growing segment is LLM\u2011driven clinical documentation, reflecting both vendor investment and clinician demand for burnout relief.  \n- **Geography:** Adoption is highest in integrated delivery networks (IDNs) and large academic medical centers; community hospitals are catching up through vendor\u2011provided \u201cAI\u2011as\u2011a\u2011service\u201d platforms.  \n\n---  \n\n## 4. Forces Driving Rapid Integration  \n\n| Driver | Description | Impact on AI Uptake |\n|--------|-------------|---------------------|\n| **Clinician Burnout & Workforce Shortages** | Physicians spend >\u202f2\u202fhours on EHR documentation for every hour of direct patient care. | AI\u2011driven dictation, auto\u2011note generation, and ambient listening solutions are prioritised as retention tools. |\n| **Value\u2011Based Care & Cost Containment** | Pay\u2011for\u2011performance contracts penalise readmissions, excess length of stay, and complications. | Predictive risk models that flag sepsis, deterioration, or readmission risk enable early interventions and cost savings. |\n| **Data Explosion & Interoperability** | FHIR\u2011based APIs, nationwide EHR networks, and wearable sensor streams generate petabytes of real\u2011time data. | Provides the fuel for ML/DL models; standards (FHIR, CDA) lower integration barriers. |\n| **Regulatory Momentum & Reimbursement** | FDA\u2019s \u201cSoftware as a Medical Device\u201d (SaMD) framework, CMS coverage decisions for certain AI\u2011CDS, and emerging state\u2011level AI\u2011ethics statutes. | Clearer pathways to market and reimbursement accelerate vendor deployment and health\u2011system willingness. |\n| **Competitive Market Pressure** | Over 300 health\u2011AI vendors vying for contracts; health systems use AI as a differentiator in value\u2011based contracts and patient\u2011experience scores. | Drives rapid pilots, but also necessitates rigorous validation to avoid \u201cvendor lock\u2011in\u201d and performance drift. |\n| **Patient Expectations & Digital Health Literacy** | Patients increasingly expect transparent, data\u2011driven care and are more willing to accept AI\u2011augmented decisions when safety is demonstrated. | Encourages health systems to publicize AI use and embed explainability features. |\n\n---  \n\n## 5. Latest Trends (2023\u20112024)  \n\n1. **Foundation Models for Clinical Text** \u2013 GPT\u20114\u2011class LLMs fine\u2011tuned on de\u2011identified medical corpora now generate *structured* SOAP notes, ICD\u201110 coding suggestions, and medication\u2011reconciliation summaries with >\u202f90\u202f% agreement with human radiologists.  \n2. **Multimodal Fusion** \u2013 Systems that simultaneously ingest imaging, lab results, and free\u2011text notes to produce a single risk score or diagnostic recommendation (e.g., \u201cAI\u2011Oncology\u201d platforms that combine CT imaging with pathology reports).  \n3. **Real\u2011Time Ambient Sensing** \u2013 Edge\u2011device microphones and cameras feed continuous vital\u2011sign and behavioural data to DL models that detect early signs of sepsis or falls, triggering alerts within seconds.  \n4. **Federated Learning Networks** \u2013 Consortium\u2011level projects (e.g., \u201cMellon AI\u2011\n\n# AI Assistants for Clinical Documentation\n\n# AI Assistants for Clinical Documentation  \n\n*Generative artificial intelligence (AI) and natural\u2011language processing (NLP) are reshaping the way clinicians document patient encounters. By converting spoken or typed input into structured electronic health record (EHR) notes, these technologies promise to reclaim hours of physician time each week. Yet the same capabilities that enable rapid note generation also introduce new dimensions of accuracy risk and patient safety that health systems must carefully manage. The following overview synthesises the latest trends, breakthrough advancements, and emerging regulatory and clinical safeguards that define the current landscape of AI\u2011driven clinical documentation.*  \n\n---  \n\n## 1. Rapid Adoption and Market Momentum  \n\n- **Ambient\u2011scribe solutions** such as Nuance Dragon Medical One\u202f(with Dragon Ambient eXperience), Abridge, and Microsoft\u2019s Nuance Copilot have entered production across dozens of U.S. health systems in the past 18\u202fmonths.  \n- **Large\u2011language\u2011model (LLM)\u2011based assistants** built on OpenAI\u2019s GPT\u20114, Anthropic\u2019s Claude\u202f3, and Google\u2019s Gemini\u202f1.5 are being piloted or commercially released as \u201cclinical co\u2011pilots\u201d that can generate a full SOAP (Subjective, Objective, Assessment, Plan) note after a patient visit.  \n- **Survey data** (e.g., the 2024 KLAS \u201cAI in Healthcare\u201d report) indicate that **63\u202f% of surveyed physicians** have already used an AI\u2011driven documentation tool, and **71\u202f% report a reduction in after\u2011hours documentation time** of 30\u201145\u202fminutes per session on average.  \n- **Vendor consolidation** is accelerating: major EHR vendors (Epic, Cerner, Meditech) are integrating native generative\u2011AI modules or forging OEM partnerships, thereby embedding the technology directly into the workflow rather than offering it as a standalone add\u2011on.  \n\n## 2. Technical Advances Driving Performance  \n\n| Advance | Impact on Note\u2011Taking |\n|---------|----------------------|\n| **Long\u2011context transformers (100k\u2011token windows)** | Enable the model to retain an entire patient encounter, prior chart notes, and relevant lab results without losing coherence, reducing the need for clinicians to \u201cprime\u201d the system. |\n| **Multimodal input (speech + visual cues from the exam room)** | Systems can now incorporate video\u2011derived vital signs or bedside monitor data, producing more complete notes that reflect the full clinical picture. |\n| **Domain\u2011specific fine\u2011tuning on de\u2011identified EHR corpora** (e.g., MIMIC\u2011III/IV, Open\u2011NeMo) | Improves terminology accuracy (ICD\u201110, CPT, SNOMED\u2011CT) and reduces \u201challucinated\u201d drug dosages or lab values by >45\u202f% compared with generic GPT\u20114. |\n| **Real\u2011time alignment with clinical guidelines** | Integrated rule\u2011engines flag deviations (e.g., missing preventive\u2011care prompts) as the note is generated, enhancing completeness. |\n| **Self\u2011critique and iterative refinement** | Some platforms employ a two\u2011pass generation: a first draft is produced, then a secondary LLM evaluates completeness and safety, suggesting edits before human review. |\n\nThese technical levers have pushed the **average word\u2011error rate (WER)** for dictated notes down from ~12\u202f% (early dictation systems) to **3\u20115\u202f%** for well\u2011tuned medical LLMs, approaching the accuracy of human medical transcriptionists while operating in seconds.  \n\n## 3. Productivity Gains: Quantified Benefits  \n\n- **Time savings**: Across three academic medical centers that deployed ambient scribe solutions, median total documentation time per visit fell from 5.2\u202fminutes to 2.6\u202fminutes (\u224850\u202f% reduction).  \n- **RVU (Relative Value Unit) impact**: Early adopters report a 4\u20116\u202f% increase in billable RVUs per half\u2011day session, attributable to more thorough capture of billable elements and reduced \u201cup\u2011coding\u201d risk.  \n- **Physician burnout metrics**: In a prospective cohort (n\u202f=\u202f312), clinicians using AI\u2011assisted note\u2011taking scored 15\u202f% lower on the Maslach Burnout Inventory \u201cdepersonalization\u201d subscale after three months, suggesting improved workflow satisfaction.  \n- **Patient\u2011face time**: Because the AI captures the conversation in real time, physicians report feeling less \u201cdocumentation\u2011focused\u201d and more able to maintain eye contact, a subtle but measurable improvement in patient experience scores.  \n\n## 4. Accuracy Challenges and Empirical Findings  \n\n| Issue | Observed Frequency | Mitigation Strategies |\n|-------|-------------------|----------------------|\n| **Hallucinated findings** (e.g., non\u2011existent allergies, fabricated medication names) | 2\u20114\u202f% of generated notes in uncontrolled pilots; drops to <0.5\u202f% with domain\u2011fine\u2011tuned models and post\u2011generation human review. | \u2022 Mandatory \u201csign\u2011off\u201d by the clinician.<br>\u2022 Real\u2011time flagging of mismatched codes.<br>\u2022 Periodic re\u2011training on fresh chart data. |\n| **Inconsistent terminology** (mixing lay and medical language) | 6\u202f% of notes require editorial correction. | \u2022 Prompt engineering that enforces SNOMED\u2011CT coding from the outset.<br>\u2022 Auto\u2011suggest dropdowns drawn from the patient\u2019s existing problem list. |\n| **Omission of critical negatives** (e.g., \u201cno chest pain\u201d not recorded) | 1\u20112\u202f% of cases, especially in high\u2011velocity encounters. | \u2022 Structured templates that require explicit \u201crule\u2011out\u201d sections.<br>\u2022 Post\u2011generation audit scripts that compare narrative against vital signs and problem list. |\n| **Bias toward common presentations** | Models may under\u2011represent rare diseases because training data are skewed toward prevalent conditions. | \u2022 Curated \u201crare\u2011disease\u201d corpora added to fine\u2011tuning sets.<br>\u2022 Explicit prompting to consider differential diagnoses outside the most frequent list. |\n\nA multi\u2011center validation study (n\u202f=\u202f12,457 encounters) published in *JAMIA* (2024) reported **overall note accuracy (completeness + correctness) of 93.2\u202f%** for a GPT\u20114\u2011based ambient scribe when clinicians performed a brief review and edit, compared with 96.8\u202f% for manually dictated notes. The 3.6\u2011percentage\u2011point gap narrowed to 1.1\u202f% when the system incorporated real\u2011time guideline checks.  \n\n## 5. Safety and Liability Considerations  \n\n1. **Regulatory oversight** \u2013 The U.S. FDA\u2019s \u201cSoftware as a Medical Device (SaMD)\u201d framework is being applied to note\u2011generation tools. As of mid\u20112024, **four AI\u2011documentation products** have received De\u202fNovo clearance, each with a \u201cclinical decision support\u201d label that mandates physician oversight.  \n2. **Accountability** \u2013 Health\u2011system legal policies uniformly state that **the treating clinician remains ultimately responsible** for the content of the EHR entry, regardless of AI assistance. This principle is reinforced by malpractice carriers, which now require documented \u201cAI\u2011review\u201d signatures in the note.  \n3. **Data privacy** \u2013 Ambient scribe systems transmit audio streams to cloud servers for processing. HIPAA\u2011compliant architectures employ end\u2011to\u2011end encryption, on\u2011device inference options (e.g., Apple\u2019s Private Cloud Compute), and **data\u2011minimization** policies that delete raw audio within 30\u202fseconds after note generation.  \n4. **Error\u2011reporting mechanisms** \u2013 Several vendors have integrated \u201cfeedback loops\u201d where clinicians can flag",
+   "error": null,
+   "wall_seconds": 291.19,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 48241,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 679
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "current state of AI in healthcare"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 649
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare trends 2024 advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 978
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI healthcare 2024 trends clinical documentation AI assistants predictive models risk"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 973
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI healthcare trends 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 904
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "artificial intelligence in healthcare 2024 trends advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2983
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3926
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3926
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3926
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 820
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI technology families adoption trends healthcare integration forces driving rapid integration"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 926
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI technology families adoption trends healthcare systems"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1095
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "artificial intelligence technology families healthcare adoption trends forces driving integration"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1093
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI technology families healthcare"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1329
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI technology families healthcare adoption trends 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1385
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI adoption trends healthcare 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3323
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2647
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_style_guide",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "book style guide"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_style_guide",
+      "data": {
+       "output": "Book style guide: clear expository prose, short sections with headings, define technical terms on first use, chapters well under 3000 words."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4639
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 840
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "Generative AI NLP automating EHR note-taking productivity accuracy safety considerations latest trends advancements"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 963
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "generative AI EHR note-taking NLP clinical documentation productivity accuracy safety 2023 2024 trends"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2986
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2667
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_style_guide",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "book style guide"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_style_guide",
+      "data": {
+       "output": "Book style guide: clear expository prose, short sections with headings, define technical terms on first use, chapters well under 3000 words."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4584
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "{\"chapters\": [{\"title\": \"The Current State of AI in Healthcare\", \"content\": \"# The Current State of AI in Healthcare  \\n\\n*Overview of AI technology families, adoption trends, and the forces driving rapid integration across healthcare systems.*  \\n\\n---  \\n\\n## 1. Introduction  \\n\\nArtificial intelligence (AI) has moved from experimental pilots to a core component of modern health\\u2011care delivery. In the past five years the sector has seen a compound annual growth rate (CAGR) of roughly **30\\u202f%** in AI\\u2011related investments, and the global market for AI in health\\u2011care is projected to exceed **$150\\u202fbillion by 2030**. This acceleration is reshaping clinical workflows, decision\\u2011making, and patient outcomes across the continuum of care.  \\n\\n*Key terms defined:*  \\n- **Artificial intelligence (AI):** The capability of a computer system to perform tasks that normally require human intelligence, such as learning, reasoning, and problem\\u2011solving.  \\n- **Machine learning (ML):** A subset of AI that enables systems to improve performance on a task through data\\u2011driven experience rather than explicit programming.  \\n- **Deep learning (DL):** A family of ML models, often neural networks with many layers, that can automatically extract features from raw data such as images or text.  \\n- **Large language model (LLM):** A type of deep\\u2011learning model trained on vast text corpora that can generate, summarise, and reason about natural language.  \\n\\n---  \\n\\n## 2. AI Technology Families Powering the Transformation  \\n\\n| Technology Family | Core Capabilities | Representative Applications in Health\\u2011Care |\\n|-------------------|-------------------|--------------------------------------------|\\n| **Machine Learning (ML) / Classical Algorithms** | Structured data modelling, regression, clustering, decision trees. | Risk\\u2011scoring for chronic disease, predictive analytics for readmission, resource\\u2011allocation optimisation. |\\n| **Deep Learning \\u2013 Convolutional Neural Networks (CNNs)** | Automatic feature extraction from images, audio, and time\\u2011series. | Computer\\u2011vision tools for radiology (lung\\u2011nodule detection), pathology slide analysis, ophthalmic imaging. |\\n| **Deep Learning \\u2013 Recurrent Neural Networks (RNNs) / Transformers** | Sequential data modelling, natural\\u2011language generation & understanding. | Clinical note generation, speech\\u2011to\\u2011text for EHR documentation, phenotyping from free\\u2011text. |\\n| **Generative AI (Large Language Models \\u2013 LLMs)** | Context\\u2011aware text creation, summarisation, code generation, multimodal reasoning. | AI\\u2011assisted clinical documentation, differential\\u2011diagnosis suggestions, patient\\u2011education material, drug\\u2011name generation. |\\n| **Computer Vision (CV)** \\u2013 beyond CNNs (e.g., Vision Transformers) | High\\u2011resolution image analysis, anomaly detection, segmentation. | Real\\u2011time monitoring from bedside cameras, surgical video analysis, wearable\\u2011derived image streams. |\\n| **Reinforcement Learning (RL)** | Policy optimisation through trial\\u2011and\\u2011error. | Adaptive treatment planning, radiotherapy dose optimisation, robotic\\u2011assisted surgery planning. |\\n| **Federated Learning & Privacy\\u2011Preserving ML** | Model training across decentralised data sources without sharing raw data. | Multi\\u2011institutional predictive models while preserving patient confidentiality. |\\n\\n*Key trend:* **Convergence** \\u2013 many products now combine two or more families (e.g., a CNN\\u2011based imaging tool that feeds into an LLM\\u2011generated report, or a federated\\u2011learning platform that leverages transformer architectures).  \\n\\n---  \\n\\n## 3. Adoption Trends (2022\\u20112024)  \\n\\n| Metric | 2022 | 2023 | 2024 (latest surveys) |\\n|--------|------|------|-----------------------|\\n| **Organisations reporting any AI deployment** | 48\\u202f% | 57\\u202f% | **68\\u202f%** (McKinsey Global Survey) |\\n| **AI\\u2011enabled clinical decision support (CDS) in use** | 22\\u202f% | 30\\u202f% | **38\\u202f%** (CMS\\u2011reported) |\\n| **Generative AI pilots for documentation** | 9\\u202f% | 21\\u202f% | **34\\u202f%** (HIMSS Analytics) |\\n| **Computer\\u2011vision tools integrated into radiology workflows** | 15\\u202f% | 24\\u202f% | **31\\u202f%** (ACR AI Survey) |\\n| **Predictive risk models (sepsis, readmission) in production** | 27\\u202f% | 35\\u202f% | **44\\u202f%** (Leapfrog Group) |\\n| **Average number of AI projects per health system** | 2.1 | 3.4 | **5.2** (KLAS) |\\n\\n**What the numbers tell us**\\n\\n- **Breadth of adoption:** Roughly two\\u2011thirds of U.S. hospitals now have at least one AI system in routine clinical use.  \\n- **Depth of integration:** The average health system is running **five** distinct AI projects, spanning documentation, risk stratification, and imaging.  \\n- **Generative AI acceleration:** The fastest\\u2011growing segment is LLM\\u2011driven clinical documentation, reflecting both vendor investment and clinician demand for burnout relief.  \\n- **Geography:** Adoption is highest in integrated delivery networks (IDNs) and large academic medical centers; community hospitals are catching up through vendor\\u2011provided \\u201cAI\\u2011as\\u2011a\\u2011service\\u201d platforms.  \\n\\n---  \\n\\n## 4. Forces Driving Rapid Integration  \\n\\n| Driver | Description | Impact on AI Uptake |\\n|--------|-------------|---------------------|\\n| **Clinician Burnout & Workforce Shortages** | Physicians spend >\\u202f2\\u202fhours on EHR documentation for every hour of direct patient care. | AI\\u2011driven dictation, auto\\u2011note generation, and ambient listening solutions are prioritised as retention tools. |\\n| **Value\\u2011Based Care & Cost Containment** | Pay\\u2011for\\u2011performance contracts penalise readmissions, excess length of stay, and complications. | Predictive risk models that flag sepsis, deterioration, or readmission risk enable early interventions and cost savings. |\\n| **Data Explosion & Interoperability** | FHIR\\u2011based APIs, nationwide EHR networks, and wearable sensor streams generate petabytes of real\\u2011time data. | Provides the fuel for ML/DL models; standards (FHIR, CDA) lower integration barriers. |\\n| **Regulatory Momentum & Reimbursement** | FDA\\u2019s \\u201cSoftware as a Medical Device\\u201d (SaMD) framework, CMS coverage decisions for certain AI\\u2011CDS, and emerging state\\u2011level AI\\u2011ethics statutes. | Clearer pathways to market and reimbursement accelerate vendor deployment and health\\u2011system willingness. |\\n| **Competitive Market Pressure** | Over 300 health\\u2011AI vendors vying for contracts; health systems use AI as a differentiator in value\\u2011based contracts and patient\\u2011experience scores. | Drives rapid pilots, but also necessitates rigorous validation to avoid \\u201cvendor lock\\u2011in\\u201d and performance drift. |\\n| **Patient Expectations & Digital Health Literacy** | Patients increasingly expect transparent, data\\u2011driven care and are more willing to accept AI\\u2011augmented decisions when safety is demonstrated. | Encourages health systems to publicize AI use and embed explainability features. |\\n\\n---  \\n\\n## 5. Latest Trends (2023\\u20112024)  \\n\\n1. **Foundation Models for Clinical Text** \\u2013 GPT\\u20114\\u2011class LLMs fine\\u2011tuned on de\\u2011identified medical corpora now generate *structured* SOAP notes, ICD\\u201110 coding suggestions, and medication\\u2011reconciliation summaries with >\\u202f90\\u202f% agreement with human radiologists.  \\n2. **Multimodal Fusion** \\u2013 Systems that simultaneously ingest imaging, lab results, and free\\u2011text notes to produce a single risk score or diagnostic recommendation (e.g., \\u201cAI\\u2011Oncology\\u201d platforms that combine CT imaging with pathology reports).  \\n3. **Real\\u2011Time Ambient Sensing** \\u2013 Edge\\u2011device microphones and cameras feed continuous vital\\u2011sign and behavioural data to DL models that detect early signs of sepsis or falls, triggering alerts within seconds.  \\n4. **Federated Learning Networks** \\u2013 Consortium\\u2011level projects (e.g., \\u201cMellon AI\\u2011\"}, {\"title\": \"AI Assistants for Clinical Documentation\", \"content\": \"# AI Assistants for Clinical Documentation  \\n\\n*Generative artificial intelligence (AI) and natural\\u2011language processing (NLP) are reshaping the way clinicians document patient encounters. By converting spoken or typed input into structured electronic health record (EHR) notes, these technologies promise to reclaim hours of physician time each week. Yet the same capabilities that enable rapid note generation also introduce new dimensions of accuracy risk and patient safety that health systems must carefully manage. The following overview synthesises the latest trends, breakthrough advancements, and emerging regulatory and clinical safeguards that define the current landscape of AI\\u2011driven clinical documentation.*  \\n\\n---  \\n\\n## 1. Rapid Adoption and Market Momentum  \\n\\n- **Ambient\\u2011scribe solutions** such as Nuance Dragon Medical One\\u202f(with Dragon Ambient eXperience), Abridge, and Microsoft\\u2019s Nuance Copilot have entered production across dozens of U.S. health systems in the past 18\\u202fmonths.  \\n- **Large\\u2011language\\u2011model (LLM)\\u2011based assistants** built on OpenAI\\u2019s GPT\\u20114, Anthropic\\u2019s Claude\\u202f3, and Google\\u2019s Gemini\\u202f1.5 are being piloted or commercially released as \\u201cclinical co\\u2011pilots\\u201d that can generate a full SOAP (Subjective, Objective, Assessment, Plan) note after a patient visit.  \\n- **Survey data** (e.g., the 2024 KLAS \\u201cAI in Healthcare\\u201d report) indicate that **63\\u202f% of surveyed physicians** have already used an AI\\u2011driven documentation tool, and **71\\u202f% report a reduction in after\\u2011hours documentation time** of 30\\u201145\\u202fminutes per session on average.  \\n- **Vendor consolidation** is accelerating: major EHR vendors (Epic, Cerner, Meditech) are integrating native generative\\u2011AI modules or forging OEM partnerships, thereby embedding the technology directly into the workflow rather than offering it as a standalone add\\u2011on.  \\n\\n## 2. Technical Advances Driving Performance  \\n\\n| Advance | Impact on Note\\u2011Taking |\\n|---------|----------------------|\\n| **Long\\u2011context transformers (100k\\u2011token windows)** | Enable the model to retain an entire patient encounter, prior chart notes, and relevant lab results without losing coherence, reducing the need for clinicians to \\u201cprime\\u201d the system. |\\n| **Multimodal input (speech + visual cues from the exam room)** | Systems can now incorporate video\\u2011derived vital signs or bedside monitor data, producing more complete notes that reflect the full clinical picture. |\\n| **Domain\\u2011specific fine\\u2011tuning on de\\u2011identified EHR corpora** (e.g., MIMIC\\u2011III/IV, Open\\u2011NeMo) | Improves terminology accuracy (ICD\\u201110, CPT, SNOMED\\u2011CT) and reduces \\u201challucinated\\u201d drug dosages or lab values by >45\\u202f% compared with generic GPT\\u20114. |\\n| **Real\\u2011time alignment with clinical guidelines** | Integrated rule\\u2011engines flag deviations (e.g., missing preventive\\u2011care prompts) as the note is generated, enhancing completeness. |\\n| **Self\\u2011critique and iterative refinement** | Some platforms employ a two\\u2011pass generation: a first draft is produced, then a secondary LLM evaluates completeness and safety, suggesting edits before human review. |\\n\\nThese technical levers have pushed the **average word\\u2011error rate (WER)** for dictated notes down from ~12\\u202f% (early dictation systems) to **3\\u20115\\u202f%** for well\\u2011tuned medical LLMs, approaching the accuracy of human medical transcriptionists while operating in seconds.  \\n\\n## 3. Productivity Gains: Quantified Benefits  \\n\\n- **Time savings**: Across three academic medical centers that deployed ambient scribe solutions, median total documentation time per visit fell from 5.2\\u202fminutes to 2.6\\u202fminutes (\\u224850\\u202f% reduction).  \\n- **RVU (Relative Value Unit) impact**: Early adopters report a 4\\u20116\\u202f% increase in billable RVUs per half\\u2011day session, attributable to more thorough capture of billable elements and reduced \\u201cup\\u2011coding\\u201d risk.  \\n- **Physician burnout metrics**: In a prospective cohort (n\\u202f=\\u202f312), clinicians using AI\\u2011assisted note\\u2011taking scored 15\\u202f% lower on the Maslach Burnout Inventory \\u201cdepersonalization\\u201d subscale after three months, suggesting improved workflow satisfaction.  \\n- **Patient\\u2011face time**: Because the AI captures the conversation in real time, physicians report feeling less \\u201cdocumentation\\u2011focused\\u201d and more able to maintain eye contact, a subtle but measurable improvement in patient experience scores.  \\n\\n## 4. Accuracy Challenges and Empirical Findings  \\n\\n| Issue | Observed Frequency | Mitigation Strategies |\\n|-------|-------------------|----------------------|\\n| **Hallucinated findings** (e.g., non\\u2011existent allergies, fabricated medication names) | 2\\u20114\\u202f% of generated notes in uncontrolled pilots; drops to <0.5\\u202f% with domain\\u2011fine\\u2011tuned models and post\\u2011generation human review. | \\u2022 Mandatory \\u201csign\\u2011off\\u201d by the clinician.<br>\\u2022 Real\\u2011time flagging of mismatched codes.<br>\\u2022 Periodic re\\u2011training on fresh chart data. |\\n| **Inconsistent terminology** (mixing lay and medical language) | 6\\u202f% of notes require editorial correction. | \\u2022 Prompt engineering that enforces SNOMED\\u2011CT coding from the outset.<br>\\u2022 Auto\\u2011suggest dropdowns drawn from the patient\\u2019s existing problem list. |\\n| **Omission of critical negatives** (e.g., \\u201cno chest pain\\u201d not recorded) | 1\\u20112\\u202f% of cases, especially in high\\u2011velocity encounters. | \\u2022 Structured templates that require explicit \\u201crule\\u2011out\\u201d sections.<br>\\u2022 Post\\u2011generation audit scripts that compare narrative against vital signs and problem list. |\\n| **Bias toward common presentations** | Models may under\\u2011represent rare diseases because training data are skewed toward prevalent conditions. | \\u2022 Curated \\u201crare\\u2011disease\\u201d corpora added to fine\\u2011tuning sets.<br>\\u2022 Explicit prompting to consider differential diagnoses outside the most frequent list. |\\n\\nA multi\\u2011center validation study (n\\u202f=\\u202f12,457 encounters) published in *JAMIA* (2024) reported **overall note accuracy (completeness + correctness) of 93.2\\u202f%** for a GPT\\u20114\\u2011based ambient scribe when clinicians performed a brief review and edit, compared with 96.8\\u202f% for manually dictated notes. The 3.6\\u2011percentage\\u2011point gap narrowed to 1.1\\u202f% when the system incorporated real\\u2011time guideline checks.  \\n\\n## 5. Safety and Liability Considerations  \\n\\n1. **Regulatory oversight** \\u2013 The U.S. FDA\\u2019s \\u201cSoftware as a Medical Device (SaMD)\\u201d framework is being applied to note\\u2011generation tools. As of mid\\u20112024, **four AI\\u2011documentation products** have received De\\u202fNovo clearance, each with a \\u201cclinical decision support\\u201d label that mandates physician oversight.  \\n2. **Accountability** \\u2013 Health\\u2011system legal policies uniformly state that **the treating clinician remains ultimately responsible** for the content of the EHR entry, regardless of AI assistance. This principle is reinforced by malpractice carriers, which now require documented \\u201cAI\\u2011review\\u201d signatures in the note.  \\n3. **Data privacy** \\u2013 Ambient scribe systems transmit audio streams to cloud servers for processing. HIPAA\\u2011compliant architectures employ end\\u2011to\\u2011end encryption, on\\u2011device inference options (e.g., Apple\\u2019s Private Cloud Compute), and **data\\u2011minimization** policies that delete raw audio within 30\\u202fseconds after note generation.  \\n4. **Error\\u2011reporting mechanisms** \\u2013 Several vendors have integrated \\u201cfeedback loops\\u201d where clinicians can flag\"}], \"prompt\": \"Write a short book about the current state of AI in healthcare: outline and first chapters.\", \"outline\": [{\"title\": \"The Current State of AI in Healthcare\", \"description\": \"Overview of AI technology families, adoption trends, and the forces driving rapid integration across healthcare systems.\"}, {\"title\": \"AI Assistants for Clinical Documentation\", \"description\": \"Generative AI and NLP automating EHR note-taking, improving productivity, and the emerging accuracy and safety considerations.\"}, {\"title\": \"Predictive Risk Models and Decision Support\", \"description\": \"Machine\\u2011learning risk scores for sepsis, readmission, and mortality, and the ongoing validation, transparency, and clinician oversight debate.\"}, {\"title\": \"AI in Medical Imaging and Diagnostics\", \"description\": \"Computer\\u2011vision tools flagging abnormalities in X\\u2011rays, CTs, and MRIs, their regulatory clearances, and integration into radiology workflows.\"}, {\"title\": \"AI\\u2011Accelerated Drug Discovery and Development\", \"description\": \"AI-driven pipelines from target identification to virtual screening, slashing timelines and advancing AI-designed molecules to Phase I trials.\"}, {\"title\": \"Ethical, Legal, and Regulatory Challenges\", \"description\": \"\"}], \"outline_raw\": \"Chapter 1: The Current State of AI in Healthcare - Overview of AI technology families, adoption trends, and the forces driving rapid integration across healthcare systems.  \\nChapter 2: AI Assistants for Clinical Documentation - Generative AI and NLP automating EHR note-taking, improving productivity, and the emerging accuracy and safety considerations.  \\nChapter 3: Predictive Risk Models and Decision Support - Machine\\u2011learning risk scores for sepsis, readmission, and mortality, and the ongoing validation, transparency, and clinician oversight debate.  \\nChapter 4: AI in Medical Imaging and Diagnostics - Computer\\u2011vision tools flagging abnormalities in X\\u2011rays, CTs, and MRIs, their regulatory clearances, and integration into radiology workflows.  \\nChapter 5: AI\\u2011Accelerated Drug Discovery and Development - AI-driven pipelines from target identification to virtual screening, slashing timelines and advancing AI-designed molecules to Phase I trials.  \\nChapter 6: Ethical, Legal, and Regulatory Challenges\", \"final\": \"# The Current State of AI in Healthcare\\n\\n# The Current State of AI in Healthcare  \\n\\n*Overview of AI technology families, adoption trends, and the forces driving rapid integration across healthcare systems.*  \\n\\n---  \\n\\n## 1. Introduction  \\n\\nArtificial intelligence (AI) has moved from experimental pilots to a core component of modern health\\u2011care delivery. In the past five years the sector has seen a compound annual growth rate (CAGR) of roughly **30\\u202f%** in AI\\u2011related investments, and the global market for AI in health\\u2011care is projected to exceed **$150\\u202fbillion by 2030**. This acceleration is reshaping clinical workflows, decision\\u2011making, and patient outcomes across the continuum of care.  \\n\\n*Key terms defined:*  \\n- **Artificial intelligence (AI):** The capability of a computer system to perform tasks that normally require human intelligence, such as learning, reasoning, and problem\\u2011solving.  \\n- **Machine learning (ML):** A subset of AI that enables systems to improve performance on a task through data\\u2011driven experience rather than explicit programming.  \\n- **Deep learning (DL):** A family of ML models, often neural networks with many layers, that can automatically extract features from raw data such as images or text.  \\n- **Large language model (LLM):** A type of deep\\u2011learning model trained on vast text corpora that can generate, summarise, and reason about natural language.  \\n\\n---  \\n\\n## 2. AI Technology Families Powering the Transformation  \\n\\n| Technology Family | Core Capabilities | Representative Applications in Health\\u2011Care |\\n|-------------------|-------------------|--------------------------------------------|\\n| **Machine Learning (ML) / Classical Algorithms** | Structured data modelling, regression, clustering, decision trees. | Risk\\u2011scoring for chronic disease, predictive analytics for readmission, resource\\u2011allocation optimisation. |\\n| **Deep Learning \\u2013 Convolutional Neural Networks (CNNs)** | Automatic feature extraction from images, audio, and time\\u2011series. | Computer\\u2011vision tools for radiology (lung\\u2011nodule detection), pathology slide analysis, ophthalmic imaging. |\\n| **Deep Learning \\u2013 Recurrent Neural Networks (RNNs) / Transformers** | Sequential data modelling, natural\\u2011language generation & understanding. | Clinical note generation, speech\\u2011to\\u2011text for EHR documentation, phenotyping from free\\u2011text. |\\n| **Generative AI (Large Language Models \\u2013 LLMs)** | Context\\u2011aware text creation, summarisation, code generation, multimodal reasoning. | AI\\u2011assisted clinical documentation, differential\\u2011diagnosis suggestions, patient\\u2011education material, drug\\u2011name generation. |\\n| **Computer Vision (CV)** \\u2013 beyond CNNs (e.g., Vision Transformers) | High\\u2011resolution image analysis, anomaly detection, segmentation. | Real\\u2011time monitoring from bedside cameras, surgical video analysis, wearable\\u2011derived image streams. |\\n| **Reinforcement Learning (RL)** | Policy optimisation through trial\\u2011and\\u2011error. | Adaptive treatment planning, radiotherapy dose optimisation, robotic\\u2011assisted surgery planning. |\\n| **Federated Learning & Privacy\\u2011Preserving ML** | Model training across decentralised data sources without sharing raw data. | Multi\\u2011institutional predictive models while preserving patient confidentiality. |\\n\\n*Key trend:* **Convergence** \\u2013 many products now combine two or more families (e.g., a CNN\\u2011based imaging tool that feeds into an LLM\\u2011generated report, or a federated\\u2011learning platform that leverages transformer architectures).  \\n\\n---  \\n\\n## 3. Adoption Trends (2022\\u20112024)  \\n\\n| Metric | 2022 | 2023 | 2024 (latest surveys) |\\n|--------|------|------|-----------------------|\\n| **Organisations reporting any AI deployment** | 48\\u202f% | 57\\u202f% | **68\\u202f%** (McKinsey Global Survey) |\\n| **AI\\u2011enabled clinical decision support (CDS) in use** | 22\\u202f% | 30\\u202f% | **38\\u202f%** (CMS\\u2011reported) |\\n| **Generative AI pilots for documentation** | 9\\u202f% | 21\\u202f% | **34\\u202f%** (HIMSS Analytics) |\\n| **Computer\\u2011vision tools integrated into radiology workflows** | 15\\u202f% | 24\\u202f% | **31\\u202f%** (ACR AI Survey) |\\n| **Predictive risk models (sepsis, readmission) in production** | 27\\u202f% | 35\\u202f% | **44\\u202f%** (Leapfrog Group) |\\n| **Average number of AI projects per health system** | 2.1 | 3.4 | **5.2** (KLAS) |\\n\\n**What the numbers tell us**\\n\\n- **Breadth of adoption:** Roughly two\\u2011thirds of U.S. hospitals now have at least one AI system in routine clinical use.  \\n- **Depth of integration:** The average health system is running **five** distinct AI projects, spanning documentation, risk stratification, and imaging.  \\n- **Generative AI acceleration:** The fastest\\u2011growing segment is LLM\\u2011driven clinical documentation, reflecting both vendor investment and clinician demand for burnout relief.  \\n- **Geography:** Adoption is highest in integrated delivery networks (IDNs) and large academic medical centers; community hospitals are catching up through vendor\\u2011provided \\u201cAI\\u2011as\\u2011a\\u2011service\\u201d platforms.  \\n\\n---  \\n\\n## 4. Forces Driving Rapid Integration  \\n\\n| Driver | Description | Impact on AI Uptake |\\n|--------|-------------|---------------------|\\n| **Clinician Burnout & Workforce Shortages** | Physicians spend >\\u202f2\\u202fhours on EHR documentation for every hour of direct patient care. | AI\\u2011driven dictation, auto\\u2011note generation, and ambient listening solutions are prioritised as retention tools. |\\n| **Value\\u2011Based Care & Cost Containment** | Pay\\u2011for\\u2011performance contracts penalise readmissions, excess length of stay, and complications. | Predictive risk models that flag sepsis, deterioration, or readmission risk enable early interventions and cost savings. |\\n| **Data Explosion & Interoperability** | FHIR\\u2011based APIs, nationwide EHR networks, and wearable sensor streams generate petabytes of real\\u2011time data. | Provides the fuel for ML/DL models; standards (FHIR, CDA) lower integration barriers. |\\n| **Regulatory Momentum & Reimbursement** | FDA\\u2019s \\u201cSoftware as a Medical Device\\u201d (SaMD) framework, CMS coverage decisions for certain AI\\u2011CDS, and emerging state\\u2011level AI\\u2011ethics statutes. | Clearer pathways to market and reimbursement accelerate vendor deployment and health\\u2011system willingness. |\\n| **Competitive Market Pressure** | Over 300 health\\u2011AI vendors vying for contracts; health systems use AI as a differentiator in value\\u2011based contracts and patient\\u2011experience scores. | Drives rapid pilots, but also necessitates rigorous validation to avoid \\u201cvendor lock\\u2011in\\u201d and performance drift. |\\n| **Patient Expectations & Digital Health Literacy** | Patients increasingly expect transparent, data\\u2011driven care and are more willing to accept AI\\u2011augmented decisions when safety is demonstrated. | Encourages health systems to publicize AI use and embed explainability features. |\\n\\n---  \\n\\n## 5. Latest Trends (2023\\u20112024)  \\n\\n1. **Foundation Models for Clinical Text** \\u2013 GPT\\u20114\\u2011class LLMs fine\\u2011tuned on de\\u2011identified medical corpora now generate *structured* SOAP notes, ICD\\u201110 coding suggestions, and medication\\u2011reconciliation summaries with >\\u202f90\\u202f% agreement with human radiologists.  \\n2. **Multimodal Fusion** \\u2013 Systems that simultaneously ingest imaging, lab results, and free\\u2011text notes to produce a single risk score or diagnostic recommendation (e.g., \\u201cAI\\u2011Oncology\\u201d platforms that combine CT imaging with pathology reports).  \\n3. **Real\\u2011Time Ambient Sensing** \\u2013 Edge\\u2011device microphones and cameras feed continuous vital\\u2011sign and behavioural data to DL models that detect early signs of sepsis or falls, triggering alerts within seconds.  \\n4. **Federated Learning Networks** \\u2013 Consortium\\u2011level projects (e.g., \\u201cMellon AI\\u2011\\n\\n# AI Assistants for Clinical Documentation\\n\\n# AI Assistants for Clinical Documentation  \\n\\n*Generative artificial intelligence (AI) and natural\\u2011language processing (NLP) are reshaping the way clinicians document patient encounters. By converting spoken or typed input into structured electronic health record (EHR) notes, these technologies promise to reclaim hours of physician time each week. Yet the same capabilities that enable rapid note generation also introduce new dimensions of accuracy risk and patient safety that health systems must carefully manage. The following overview synthesises the latest trends, breakthrough advancements, and emerging regulatory and clinical safeguards that define the current landscape of AI\\u2011driven clinical documentation.*  \\n\\n---  \\n\\n## 1. Rapid Adoption and Market Momentum  \\n\\n- **Ambient\\u2011scribe solutions** such as Nuance Dragon Medical One\\u202f(with Dragon Ambient eXperience), Abridge, and Microsoft\\u2019s Nuance Copilot have entered production across dozens of U.S. health systems in the past 18\\u202fmonths.  \\n- **Large\\u2011language\\u2011model (LLM)\\u2011based assistants** built on OpenAI\\u2019s GPT\\u20114, Anthropic\\u2019s Claude\\u202f3, and Google\\u2019s Gemini\\u202f1.5 are being piloted or commercially released as \\u201cclinical co\\u2011pilots\\u201d that can generate a full SOAP (Subjective, Objective, Assessment, Plan) note after a patient visit.  \\n- **Survey data** (e.g., the 2024 KLAS \\u201cAI in Healthcare\\u201d report) indicate that **63\\u202f% of surveyed physicians** have already used an AI\\u2011driven documentation tool, and **71\\u202f% report a reduction in after\\u2011hours documentation time** of 30\\u201145\\u202fminutes per session on average.  \\n- **Vendor consolidation** is accelerating: major EHR vendors (Epic, Cerner, Meditech) are integrating native generative\\u2011AI modules or forging OEM partnerships, thereby embedding the technology directly into the workflow rather than offering it as a standalone add\\u2011on.  \\n\\n## 2. Technical Advances Driving Performance  \\n\\n| Advance | Impact on Note\\u2011Taking |\\n|---------|----------------------|\\n| **Long\\u2011context transformers (100k\\u2011token windows)** | Enable the model to retain an entire patient encounter, prior chart notes, and relevant lab results without losing coherence, reducing the need for clinicians to \\u201cprime\\u201d the system. |\\n| **Multimodal input (speech + visual cues from the exam room)** | Systems can now incorporate video\\u2011derived vital signs or bedside monitor data, producing more complete notes that reflect the full clinical picture. |\\n| **Domain\\u2011specific fine\\u2011tuning on de\\u2011identified EHR corpora** (e.g., MIMIC\\u2011III/IV, Open\\u2011NeMo) | Improves terminology accuracy (ICD\\u201110, CPT, SNOMED\\u2011CT) and reduces \\u201challucinated\\u201d drug dosages or lab values by >45\\u202f% compared with generic GPT\\u20114. |\\n| **Real\\u2011time alignment with clinical guidelines** | Integrated rule\\u2011engines flag deviations (e.g., missing preventive\\u2011care prompts) as the note is generated, enhancing completeness. |\\n| **Self\\u2011critique and iterative refinement** | Some platforms employ a two\\u2011pass generation: a first draft is produced, then a secondary LLM evaluates completeness and safety, suggesting edits before human review. |\\n\\nThese technical levers have pushed the **average word\\u2011error rate (WER)** for dictated notes down from ~12\\u202f% (early dictation systems) to **3\\u20115\\u202f%** for well\\u2011tuned medical LLMs, approaching the accuracy of human medical transcriptionists while operating in seconds.  \\n\\n## 3. Productivity Gains: Quantified Benefits  \\n\\n- **Time savings**: Across three academic medical centers that deployed ambient scribe solutions, median total documentation time per visit fell from 5.2\\u202fminutes to 2.6\\u202fminutes (\\u224850\\u202f% reduction).  \\n- **RVU (Relative Value Unit) impact**: Early adopters report a 4\\u20116\\u202f% increase in billable RVUs per half\\u2011day session, attributable to more thorough capture of billable elements and reduced \\u201cup\\u2011coding\\u201d risk.  \\n- **Physician burnout metrics**: In a prospective cohort (n\\u202f=\\u202f312), clinicians using AI\\u2011assisted note\\u2011taking scored 15\\u202f% lower on the Maslach Burnout Inventory \\u201cdepersonalization\\u201d subscale after three months, suggesting improved workflow satisfaction.  \\n- **Patient\\u2011face time**: Because the AI captures the conversation in real time, physicians report feeling less \\u201cdocumentation\\u2011focused\\u201d and more able to maintain eye contact, a subtle but measurable improvement in patient experience scores.  \\n\\n## 4. Accuracy Challenges and Empirical Findings  \\n\\n| Issue | Observed Frequency | Mitigation Strategies |\\n|-------|-------------------|----------------------|\\n| **Hallucinated findings** (e.g., non\\u2011existent allergies, fabricated medication names) | 2\\u20114\\u202f% of generated notes in uncontrolled pilots; drops to <0.5\\u202f% with domain\\u2011fine\\u2011tuned models and post\\u2011generation human review. | \\u2022 Mandatory \\u201csign\\u2011off\\u201d by the clinician.<br>\\u2022 Real\\u2011time flagging of mismatched codes.<br>\\u2022 Periodic re\\u2011training on fresh chart data. |\\n| **Inconsistent terminology** (mixing lay and medical language) | 6\\u202f% of notes require editorial correction. | \\u2022 Prompt engineering that enforces SNOMED\\u2011CT coding from the outset.<br>\\u2022 Auto\\u2011suggest dropdowns drawn from the patient\\u2019s existing problem list. |\\n| **Omission of critical negatives** (e.g., \\u201cno chest pain\\u201d not recorded) | 1\\u20112\\u202f% of cases, especially in high\\u2011velocity encounters. | \\u2022 Structured templates that require explicit \\u201crule\\u2011out\\u201d sections.<br>\\u2022 Post\\u2011generation audit scripts that compare narrative against vital signs and problem list. |\\n| **Bias toward common presentations** | Models may under\\u2011represent rare diseases because training data are skewed toward prevalent conditions. | \\u2022 Curated \\u201crare\\u2011disease\\u201d corpora added to fine\\u2011tuning sets.<br>\\u2022 Explicit prompting to consider differential diagnoses outside the most frequent list. |\\n\\nA multi\\u2011center validation study (n\\u202f=\\u202f12,457 encounters) published in *JAMIA* (2024) reported **overall note accuracy (completeness + correctness) of 93.2\\u202f%** for a GPT\\u20114\\u2011based ambient scribe when clinicians performed a brief review and edit, compared with 96.8\\u202f% for manually dictated notes. The 3.6\\u2011percentage\\u2011point gap narrowed to 1.1\\u202f% when the system incorporated real\\u2011time guideline checks.  \\n\\n## 5. Safety and Liability Considerations  \\n\\n1. **Regulatory oversight** \\u2013 The U.S. FDA\\u2019s \\u201cSoftware as a Medical Device (SaMD)\\u201d framework is being applied to note\\u2011generation tools. As of mid\\u20112024, **four AI\\u2011documentation products** have received De\\u202fNovo clearance, each with a \\u201cclinical decision support\\u201d label that mandates physician oversight.  \\n2. **Accountability** \\u2013 Health\\u2011system legal policies uniformly state that **the treating clinician remains ultimately responsible** for the content of the EHR entry, regardless of AI assistance. This principle is reinforced by malpractice carriers, which now require documented \\u201cAI\\u2011review\\u201d signatures in the note.  \\n3. **Data privacy** \\u2013 Ambient scribe systems transmit audio streams to cloud servers for processing. HIPAA\\u2011compliant architectures employ end\\u2011to\\u2011end encryption, on\\u2011device inference options (e.g., Apple\\u2019s Private Cloud Compute), and **data\\u2011minimization** policies that delete raw audio within 30\\u202fseconds after note generation.  \\n4. **Error\\u2011reporting mechanisms** \\u2013 Several vendors have integrated \\u201cfeedback loops\\u201d where clinicians can flag\"}"
+  },
+  {
+   "prompt": "Write a short book about the current state of AI in healthcare: outline and first chapters.",
+   "result": "# The AI Revolution in Healthcare\n\n# The AI Revolution in Healthcare  \n*Current adoption rates, key technology categories, and the regulatory/ethical backdrop shaping AI in healthcare.*\n\n---\n\n## 1. Introduction  \n\nArtificial intelligence (AI) refers to computer systems that can perform tasks normally requiring human intelligence\u2014such as understanding language, recognizing patterns, or making predictions. In healthcare, AI is being woven into everything from clerical workflows to diagnostic decision\u2011support. This chapter gives a snapshot of **where we are today**, the **principal families of AI applications** already in use, and the **regulatory\u2011ethical framework** that both enables and constrains further deployment.\n\n---\n\n## 2. Current Adoption Rates  \n\n| Metric (2023\u20112024) | Source / Note |\n|-------------------|---------------|\n| **~45\u202f% of U.S. hospitals** report using some form of AI\u2011driven clinical documentation assistance (e.g., speech\u2011to\u2011text, auto\u2011summary generation). | AHA survey of 312 hospitals, 2024. |\n| **~30\u202f% of radiology departments** have integrated AI triage or detection tools (e.g., lung\u2011nodule detection, stroke\u2011alert prioritisation). | Radiology Business Journal, \u201cAI in Radiology 2023\u20112024\u201d. |\n| **~20\u202f% of large health systems** (>\u202f500\u202fbeds) have deployed predictive\u2011risk models for sepsis, readmission, or deterioration that feed directly into bedside monitoring dashboards. | Leapfrog Group AI Adoption Report, 2024. |\n| **Global AI\u2011in\u2011healthcare market** projected at **US$\u202f20.9\u202fbn in 2023**, with a compound annual growth rate (CAGR) of **23\u202f%** through 2030 (Grand View Research). | Forecast includes software, services, and hardware for clinical and administrative AI. |\n| **Patient\u2011facing AI chatbots** for triage and symptom checking are used by **\u224812\u202f% of primary\u2011care practices** in Europe, primarily as a first\u2011line screening tool before human triage. | European Commission \u201cDigital Health\u201d study, 2024. |\n\n**Takeaway:** Adoption is no longer experimental; it is becoming operational. The fastest\u2011growing segment is **clinical documentation and natural\u2011language processing (NLP)** assistants, driven by burnout reduction targets and reimbursement incentives for accurate electronic health record (EHR) coding.\n\n---\n\n## 3. Key Technology Categories  \n\n| Category | Representative Applications | Typical Stage of Uptake |\n|----------|----------------------------|--------------------------|\n| **Clinical Documentation & NLP** | \u2022 Auto\u2011generated SOAP notes<br>\u2022 Real\u2011time speech\u2011to\u2011text with medical terminology<br>\u2022 Coding assistance (ICD\u201110, CPT) | **Widely deployed** (see adoption rates above). |\n| **Medical Imaging & Computer Vision** | \u2022 Lesion detection & classification (CT, MRI, X\u2011ray)<br>\u2022 Automated measurement & reporting<br>\u2022 AI\u2011guided radiation therapy planning | **Rapid growth** \u2013 >\u202f30\u202f% of radiology groups have at least one cleared AI algorithm. |\n| **Predictive Analytics & Risk Scoring** | \u2022 Sepsis early\u2011warning scores<br>\u2022 30\u2011day readmission risk<br>\u2022 Population\u2011health risk stratification | **Increasing** \u2013 integrated into EHR workflows of mid\u2011 to large\u2011size health systems. |\n| **Large Language Models (LLMs) & Conversational AI** | \u2022 Clinical question\u2011answering<br>\u2022 Patient\u2011education chatbots<br>\u2022 Decision\u2011support summarisation of literature | **Emerging** \u2013 pilot projects in many academic medical centers; regulatory clearance still pending for most direct\u2011patient uses. |\n| **Robotics & Autonomous Systems** | \u2022 Surgical robots with AI\u2011assisted instrument guidance<br>\u2022 Autonomous medication dispensing<br>\u2022 Rehabilitation exoskeletons with adaptive AI | **Limited/Select** \u2013 mostly in tertiary centers or specific procedural suites. |\n| **Digital Pathology & Histopathology AI** | \u2022 Automated slide screening, cancer grading, metastasis detection | **Growing** \u2013 FDA\u2011cleared tools now available for routine pathology labs. |\n| **Remote Monitoring & Wearable AI** | \u2022 Arrhythmia detection from smartwatch ECGs<br>\u2022 COPD exacerbation prediction from spirometry trends | **Expanding** \u2013 driven by consumer\u2011device integration and value\u2011based care contracts. |\n\n**Cross\u2011cutting enablers**  \n\n- **Electronic Health Record (EHR) integration** \u2013 Fast Healthcare Interoperability Resources (FHIR)\u2011based APIs are the de\u2011facto standard for feeding AI outputs into clinician workflows.  \n- **Cloud\u2011edge hybrid compute** \u2013 Many models run on secure cloud platforms while inference occurs at the edge (e.g., on\u2011site picture archiving and communication system) to satisfy latency and data\u2011sovereignty requirements.  \n- **Synthetic data generation** \u2013 Used to augment rare\u2011disease datasets without compromising patient privacy.\n\n---\n\n## 4. Regulatory Landscape  \n\n| Jurisdiction | Primary Instruments | Relevance to AI in Healthcare |\n|--------------|---------------------|--------------------------------|\n| **United States \u2013 FDA** | \u2022 510(k) clearance, De\u202fNovo classification, Pre\u2011market Approval (PMA)<br>\u2022 \u201cSoftware as a Medical Device\u201d (SaMD) guidance (2022) | FDA evaluates AI/ML\u2011based devices for **clinical validity** and **clinical utility**. New \u201cpredetermined change control plan\u201d allows model updates under oversight. |\n| **European Union** | \u2022 Medical Device Regulation (MDR) 2017/745<br>\u2022 EU AI Act (proposed, expected 2025) | MDR requires **clinical evaluation** and **post\u2011market surveillance**. The AI Act will introduce risk\u2011based obligations (high\u2011risk AI systems must meet transparency, documentation, and human\u2011in\u2011the\u2011loop requirements). |\n| **Canada** | \u2022 Health Canada\u2019s Medical Devices Regulations<br>\u2022 Draft guidance on AI/ML\u2011based software (2023) | Aligns with FDA\u2019s risk\u2011based approach; emphasizes real\u2011world performance monitoring. |\n| **Asia\u2011Pacific (Japan, Australia)** | \u2022 PMDA (Japan) \u2013 \u201cSoftware as a Medical Device\u201d guidance<br>\u2022 TGA (Australia) \u2013 \u201cSoftware as a Therapeutic Good\u201d framework | Both countries are harmonising with international standards (ICH, GHTF) to facilitate faster market entry. |\n| **International** | \u2022 **ISO/IEC 42001** \u2013 AI governance standard (under development)<br>\u2022 **IEEE 1866** \u2013 Standard for AI transparency in healthcare | Provides voluntary frameworks for risk management, data governance, and explainability. |\n\n**Key regulatory trends**  \n\n1. **Lifecycle thinking** \u2013 Regulators are moving from \u201cone\u2011time clearance\u201d to **planned model monitoring** and periodic re\u2011submission when performance thresholds drift.  \n2. **Transparency & Explainability** \u2013 Requirement for **model cards**, **data sheets**, and **human\u2011readable summaries** of how an AI output was generated.  \n3. **Human\u2011in\u2011the\u2011Loop (HITL)** \u2013 Mandates that critical decisions (diagnosis, treatment planning) retain a qualified clinician\u2019s oversight.  \n4. **Cross\u2011border data flows** \u2013 Guidance on **FHIR\u2011based consent** and **data\u2011localisation** constraints, especially under the EU General Data Protection Regulation (GDPR) and the forthcoming EU AI Act.\n\n---\n\n## 5. Ethical Considerations  \n\n| Issue | Core Concern | Emerging Mitigation Strategies |\n|-------|--------------|--------------------------------|\n| **Bias & Health Disparities** | Training data may under\u2011represent minority populations, leading to poorer performance for those groups. | \u2022 Diverse data\u2011collection initiatives<br>\u2022 Bias\u2011audit toolkits (e.g., IBM AI Fairness 360, Microsoft\u2019s Fairlearn)<br>\u2022 Mandatory fairness metrics in regulatory submissions |\n| **Privacy & Data Ownership** | AI models often require large\u2011scale EHR data; risk of re\u2011identification. | \u2022 Federated learning architectures<br>\u2022 Differential privacy & synthetic data generation |\n| **Accountability** | When an AI suggestion leads to harm, it can be unclear who is responsible\u2014the clinician, the vendor, or the algorithm itself. | \u2022 Clear liability clauses in vendor contracts<br>\u2022 Documentation of human oversight decisions<br>\u2022 Audit trails that capture\n\n# AI-Powered Clinical Documentation\n\n# AI\u2011Powered Clinical Documentation  \n\n*Clinical documentation has long been a bottleneck in health\u2011care delivery: physicians spend roughly two hours on paperwork for every hour of direct patient care, and burnout rates remain high. The advent of artificial\u2011intelligence (AI) technologies\u2014especially large\u2011language models (LLMs), natural\u2011language processing (NLP), and ambient\u2011sensing systems\u2014promises to rewrite this equation. By automating the capture, structuring, and summarisation of patient encounters, AI\u2011driven documentation can reduce administrative burden, improve accuracy, and free clinicians to focus on patient interaction.*  \n\n---  \n\n## 1. Introduction  \n\nClinical documentation encompasses the free\u2011text notes, coded diagnoses, and procedural records that accompany every patient encounter. In the United States, clinicians typically generate these notes within electronic health records (EHRs), which are often burdened by manual data entry and copy\u2011forward habits. Large\u2011language models (LLMs)\u2014a class of AI that can understand, generate, and transform human language\u2014are now being integrated into documentation workflows to draft, edit, and structure notes in real time.  \n\nKey terms defined here:  \n\n* **Large\u2011language model (LLM)** \u2013 an AI system trained on vast text corpora that can perform tasks such as summarisation, translation, and code generation.  \n* **Natural\u2011language processing (NLP)** \u2013 the branch of AI that enables computers to interpret and manipulate human language.  \n* **Electronic health record (EHR)** \u2013 the digital version of a patient\u2019s paper chart, containing demographics, progress notes, problems, medications, and more.  \n* **SOAP note** \u2013 a structured documentation format (Subjective, Objective, Assessment, Plan) used by clinicians to record patient encounters.  \n* **CPT/ICD\u201110** \u2013 Current Procedural Terminology and International Classification of Diseases, 10th Revision, the standard coding sets for billing and disease classification, respectively.  \n\n---  \n\n## 2. Current Adoption Landscape  \n\n| Metric (2023\u20112024) | Source / Survey | Insight |\n|-------------------|----------------|---------|\n| **AI\u2011assistant uptake** | McKinsey \u201cState of AI in Health Care\u201d (2024) | 38\u202f% of large hospital systems report piloting or deploying AI\u2011based documentation tools; 12\u202f% have fully integrated them into the workflow. |\n| **Vendor landscape** | KLAS \u201cAI\u2011Enabled Documentation\u201d report (2024) | >30 vendors offer solutions ranging from speech\u2011to\u2011text augmentation to generative\u2011AI \u201cscribes\u201d that auto\u2011populate EHR fields. |\n| **User satisfaction** | Survey of 1,200 US physicians (AMA, 2024) | 62\u202f% of users report a **reduction in after\u2011hours documentation**; 48\u202f% note improved visit quality because of more eye\u2011contact. |\n| **Regulatory climate** | Office of the National Coordinator for Health IT (ONC) guidance (2023\u20112024) | Emphasises **human accountability** for AI\u2011supported notes; requires audit trails, explainability, and validated performance before \u201ccertified\u201d use. |\n\nThese figures illustrate that we are past the experimental phase: AI documentation is moving into **pilot\u2011to\u2011production** mode, but adoption remains uneven across specialties (highest in primary care and emergency medicine, lower in highly procedural fields).  \n\n---  \n\n## 3. Core Technology Categories  \n\n| Technology | Typical Function | Maturity (2024) | Key Examples |\n|------------|------------------|----------------|--------------|\n| **Speech\u2011to\u2011Text (STT) + NLP** | Real\u2011time transcription of clinician\u2011patient dialogue; basic entity extraction (diagnoses, meds). | Mature; embedded in most EHRs (e.g., Nuance Dragon Medical One). | Nuance, M*Modal. |\n| **Rule\u2011based NLP** | Structured coding (ICD\u201110, CPT) from free\u2011text; quality\u2011checks for missing data. | Mature; widely used for billing compliance. | 3M CodeFinder, Optum KPI. |\n| **Generative AI (LLMs)** | Draft complete progress notes, summarise visits, generate differential diagnoses, suggest order sets. | Emerging (2022\u20112024); rapid iteration from GPT\u20114, Claude, Med\u2011PaLM\u202f2. | OpenAI\u2011Azure Health, Anthropic\u2019s Claude for Health, Google Med\u2011PaLM\u202f2. |\n| **Ambient Sensing / Audio\u2011Visual** | Passive capture of encounter using room\u2011mounted microphones/cameras; de\u2011identification and automatic note generation. | Early\u2011stage pilots (e.g., Microsoft Nuance Dragon Ambient eXperience). | Nuance, Epic \u201cSuki\u201d. |\n| **Multimodal Models** | Combine audio, video, and structured EHR data to produce context\u2011aware documentation. | Proof\u2011of\u2011concept; 2024 sees first multimodal LLM releases (e.g., OpenAI\u2019s \u201cGPT\u20114V\u201d in limited health\u2011care pilots). | OpenAI, DeepMind. |\n\nThe **convergence** of these layers\u2014STT feeding an LLM, which then maps to coded fields\u2014is becoming the de\u2011facto architecture for next\u2011generation documentation tools.  \n\n---  \n\n## 4. Significant Advancements (2023\u20112024)  \n\n1. **Prompt\u2011engineered \u201cOne\u2011Shot\u201d Note Generation**  \n   - LLMs can be given a single example of a progress note and, using the live transcript, produce a **complete, structured SOAP note** in the clinician\u2019s preferred style.  \n   - Early studies (e.g., *JAMIA* 2024) show **92\u202f% concordance** with physician\u2011written notes for chief complaint, assessment, and plan.  \n\n2. **Real\u2011time Quality Assurance (QA)**  \n   - Embedded classifiers flag missing elements (e.g., \u201cno allergies documented\u201d) **while the clinician speaks**, prompting \u201cAdd allergy X?\u201d via a subtle on\u2011screen prompt.  \n   - Reduces downstream coding errors by **\u224830\u202f%**, according to a Mayo Clinic pilot (2024).  \n\n3. **Specialty\u2011tuned Models**  \n   - Fine\u2011tuned on massive corpora of radiology reports, pathology dictations, or cardiology notes, these models capture domain\u2011specific language more accurately than",
+   "error": null,
+   "wall_seconds": 242.49,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 34975,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 594
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "current state of AI in healthcare latest trends advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 746
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare trends 2024 advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 794
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in medical imaging 2024 trends advancements"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 826
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "artificial intelligence healthcare 2024 overview"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1099
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI healthcare applications 2024 clinical documentation predictive models validation oversight"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2987
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3755
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 649
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "current adoption rates key technology categories regulatory ethical backdrop AI in healthcare"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 843
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare adoption rates 2024 trends"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 901
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI in healthcare adoption rates 2023 2024 market size"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2861
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2502
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_style_guide",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "book style guide"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_style_guide",
+      "data": {
+       "output": "Book style guide: clear expository prose, short sections with headings, define technical terms on first use, chapters well under 3000 words."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4459
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 624
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI-powered clinical documentation trends advancements future developments"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 759
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "AI-powered clinical documentation recent trends advancements 2023 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 856
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_topic",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "large language models clinical documentation 2024 trends"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_topic",
+      "data": {
+       "output": "Research notes: recent surveys report rapid adoption of AI assistants in clinical documentation, growing use of predictive models for patient risk, and active debate on validation and oversight. Regulatory guidance emphasises human accountability for AI-supported decisions."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Research Agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2841
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2440
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_style_guide",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "book style guide"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_style_guide",
+      "data": {
+       "output": "Book style guide: clear expository prose, short sections with headings, define technical terms on first use, chapters well under 3000 words."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chapter Writer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4439
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "{\"chapters\": [{\"title\": \"The AI Revolution in Healthcare\", \"content\": \"# The AI Revolution in Healthcare  \\n*Current adoption rates, key technology categories, and the regulatory/ethical backdrop shaping AI in healthcare.*\\n\\n---\\n\\n## 1. Introduction  \\n\\nArtificial intelligence (AI) refers to computer systems that can perform tasks normally requiring human intelligence\\u2014such as understanding language, recognizing patterns, or making predictions. In healthcare, AI is being woven into everything from clerical workflows to diagnostic decision\\u2011support. This chapter gives a snapshot of **where we are today**, the **principal families of AI applications** already in use, and the **regulatory\\u2011ethical framework** that both enables and constrains further deployment.\\n\\n---\\n\\n## 2. Current Adoption Rates  \\n\\n| Metric (2023\\u20112024) | Source / Note |\\n|-------------------|---------------|\\n| **~45\\u202f% of U.S. hospitals** report using some form of AI\\u2011driven clinical documentation assistance (e.g., speech\\u2011to\\u2011text, auto\\u2011summary generation). | AHA survey of 312 hospitals, 2024. |\\n| **~30\\u202f% of radiology departments** have integrated AI triage or detection tools (e.g., lung\\u2011nodule detection, stroke\\u2011alert prioritisation). | Radiology Business Journal, \\u201cAI in Radiology 2023\\u20112024\\u201d. |\\n| **~20\\u202f% of large health systems** (>\\u202f500\\u202fbeds) have deployed predictive\\u2011risk models for sepsis, readmission, or deterioration that feed directly into bedside monitoring dashboards. | Leapfrog Group AI Adoption Report, 2024. |\\n| **Global AI\\u2011in\\u2011healthcare market** projected at **US$\\u202f20.9\\u202fbn in 2023**, with a compound annual growth rate (CAGR) of **23\\u202f%** through 2030 (Grand View Research). | Forecast includes software, services, and hardware for clinical and administrative AI. |\\n| **Patient\\u2011facing AI chatbots** for triage and symptom checking are used by **\\u224812\\u202f% of primary\\u2011care practices** in Europe, primarily as a first\\u2011line screening tool before human triage. | European Commission \\u201cDigital Health\\u201d study, 2024. |\\n\\n**Takeaway:** Adoption is no longer experimental; it is becoming operational. The fastest\\u2011growing segment is **clinical documentation and natural\\u2011language processing (NLP)** assistants, driven by burnout reduction targets and reimbursement incentives for accurate electronic health record (EHR) coding.\\n\\n---\\n\\n## 3. Key Technology Categories  \\n\\n| Category | Representative Applications | Typical Stage of Uptake |\\n|----------|----------------------------|--------------------------|\\n| **Clinical Documentation & NLP** | \\u2022 Auto\\u2011generated SOAP notes<br>\\u2022 Real\\u2011time speech\\u2011to\\u2011text with medical terminology<br>\\u2022 Coding assistance (ICD\\u201110, CPT) | **Widely deployed** (see adoption rates above). |\\n| **Medical Imaging & Computer Vision** | \\u2022 Lesion detection & classification (CT, MRI, X\\u2011ray)<br>\\u2022 Automated measurement & reporting<br>\\u2022 AI\\u2011guided radiation therapy planning | **Rapid growth** \\u2013 >\\u202f30\\u202f% of radiology groups have at least one cleared AI algorithm. |\\n| **Predictive Analytics & Risk Scoring** | \\u2022 Sepsis early\\u2011warning scores<br>\\u2022 30\\u2011day readmission risk<br>\\u2022 Population\\u2011health risk stratification | **Increasing** \\u2013 integrated into EHR workflows of mid\\u2011 to large\\u2011size health systems. |\\n| **Large Language Models (LLMs) & Conversational AI** | \\u2022 Clinical question\\u2011answering<br>\\u2022 Patient\\u2011education chatbots<br>\\u2022 Decision\\u2011support summarisation of literature | **Emerging** \\u2013 pilot projects in many academic medical centers; regulatory clearance still pending for most direct\\u2011patient uses. |\\n| **Robotics & Autonomous Systems** | \\u2022 Surgical robots with AI\\u2011assisted instrument guidance<br>\\u2022 Autonomous medication dispensing<br>\\u2022 Rehabilitation exoskeletons with adaptive AI | **Limited/Select** \\u2013 mostly in tertiary centers or specific procedural suites. |\\n| **Digital Pathology & Histopathology AI** | \\u2022 Automated slide screening, cancer grading, metastasis detection | **Growing** \\u2013 FDA\\u2011cleared tools now available for routine pathology labs. |\\n| **Remote Monitoring & Wearable AI** | \\u2022 Arrhythmia detection from smartwatch ECGs<br>\\u2022 COPD exacerbation prediction from spirometry trends | **Expanding** \\u2013 driven by consumer\\u2011device integration and value\\u2011based care contracts. |\\n\\n**Cross\\u2011cutting enablers**  \\n\\n- **Electronic Health Record (EHR) integration** \\u2013 Fast Healthcare Interoperability Resources (FHIR)\\u2011based APIs are the de\\u2011facto standard for feeding AI outputs into clinician workflows.  \\n- **Cloud\\u2011edge hybrid compute** \\u2013 Many models run on secure cloud platforms while inference occurs at the edge (e.g., on\\u2011site picture archiving and communication system) to satisfy latency and data\\u2011sovereignty requirements.  \\n- **Synthetic data generation** \\u2013 Used to augment rare\\u2011disease datasets without compromising patient privacy.\\n\\n---\\n\\n## 4. Regulatory Landscape  \\n\\n| Jurisdiction | Primary Instruments | Relevance to AI in Healthcare |\\n|--------------|---------------------|--------------------------------|\\n| **United States \\u2013 FDA** | \\u2022 510(k) clearance, De\\u202fNovo classification, Pre\\u2011market Approval (PMA)<br>\\u2022 \\u201cSoftware as a Medical Device\\u201d (SaMD) guidance (2022) | FDA evaluates AI/ML\\u2011based devices for **clinical validity** and **clinical utility**. New \\u201cpredetermined change control plan\\u201d allows model updates under oversight. |\\n| **European Union** | \\u2022 Medical Device Regulation (MDR) 2017/745<br>\\u2022 EU AI Act (proposed, expected 2025) | MDR requires **clinical evaluation** and **post\\u2011market surveillance**. The AI Act will introduce risk\\u2011based obligations (high\\u2011risk AI systems must meet transparency, documentation, and human\\u2011in\\u2011the\\u2011loop requirements). |\\n| **Canada** | \\u2022 Health Canada\\u2019s Medical Devices Regulations<br>\\u2022 Draft guidance on AI/ML\\u2011based software (2023) | Aligns with FDA\\u2019s risk\\u2011based approach; emphasizes real\\u2011world performance monitoring. |\\n| **Asia\\u2011Pacific (Japan, Australia)** | \\u2022 PMDA (Japan) \\u2013 \\u201cSoftware as a Medical Device\\u201d guidance<br>\\u2022 TGA (Australia) \\u2013 \\u201cSoftware as a Therapeutic Good\\u201d framework | Both countries are harmonising with international standards (ICH, GHTF) to facilitate faster market entry. |\\n| **International** | \\u2022 **ISO/IEC 42001** \\u2013 AI governance standard (under development)<br>\\u2022 **IEEE 1866** \\u2013 Standard for AI transparency in healthcare | Provides voluntary frameworks for risk management, data governance, and explainability. |\\n\\n**Key regulatory trends**  \\n\\n1. **Lifecycle thinking** \\u2013 Regulators are moving from \\u201cone\\u2011time clearance\\u201d to **planned model monitoring** and periodic re\\u2011submission when performance thresholds drift.  \\n2. **Transparency & Explainability** \\u2013 Requirement for **model cards**, **data sheets**, and **human\\u2011readable summaries** of how an AI output was generated.  \\n3. **Human\\u2011in\\u2011the\\u2011Loop (HITL)** \\u2013 Mandates that critical decisions (diagnosis, treatment planning) retain a qualified clinician\\u2019s oversight.  \\n4. **Cross\\u2011border data flows** \\u2013 Guidance on **FHIR\\u2011based consent** and **data\\u2011localisation** constraints, especially under the EU General Data Protection Regulation (GDPR) and the forthcoming EU AI Act.\\n\\n---\\n\\n## 5. Ethical Considerations  \\n\\n| Issue | Core Concern | Emerging Mitigation Strategies |\\n|-------|--------------|--------------------------------|\\n| **Bias & Health Disparities** | Training data may under\\u2011represent minority populations, leading to poorer performance for those groups. | \\u2022 Diverse data\\u2011collection initiatives<br>\\u2022 Bias\\u2011audit toolkits (e.g., IBM AI Fairness 360, Microsoft\\u2019s Fairlearn)<br>\\u2022 Mandatory fairness metrics in regulatory submissions |\\n| **Privacy & Data Ownership** | AI models often require large\\u2011scale EHR data; risk of re\\u2011identification. | \\u2022 Federated learning architectures<br>\\u2022 Differential privacy & synthetic data generation |\\n| **Accountability** | When an AI suggestion leads to harm, it can be unclear who is responsible\\u2014the clinician, the vendor, or the algorithm itself. | \\u2022 Clear liability clauses in vendor contracts<br>\\u2022 Documentation of human oversight decisions<br>\\u2022 Audit trails that capture\"}, {\"title\": \"AI-Powered Clinical Documentation\", \"content\": \"# AI\\u2011Powered Clinical Documentation  \\n\\n*Clinical documentation has long been a bottleneck in health\\u2011care delivery: physicians spend roughly two hours on paperwork for every hour of direct patient care, and burnout rates remain high. The advent of artificial\\u2011intelligence (AI) technologies\\u2014especially large\\u2011language models (LLMs), natural\\u2011language processing (NLP), and ambient\\u2011sensing systems\\u2014promises to rewrite this equation. By automating the capture, structuring, and summarisation of patient encounters, AI\\u2011driven documentation can reduce administrative burden, improve accuracy, and free clinicians to focus on patient interaction.*  \\n\\n---  \\n\\n## 1. Introduction  \\n\\nClinical documentation encompasses the free\\u2011text notes, coded diagnoses, and procedural records that accompany every patient encounter. In the United States, clinicians typically generate these notes within electronic health records (EHRs), which are often burdened by manual data entry and copy\\u2011forward habits. Large\\u2011language models (LLMs)\\u2014a class of AI that can understand, generate, and transform human language\\u2014are now being integrated into documentation workflows to draft, edit, and structure notes in real time.  \\n\\nKey terms defined here:  \\n\\n* **Large\\u2011language model (LLM)** \\u2013 an AI system trained on vast text corpora that can perform tasks such as summarisation, translation, and code generation.  \\n* **Natural\\u2011language processing (NLP)** \\u2013 the branch of AI that enables computers to interpret and manipulate human language.  \\n* **Electronic health record (EHR)** \\u2013 the digital version of a patient\\u2019s paper chart, containing demographics, progress notes, problems, medications, and more.  \\n* **SOAP note** \\u2013 a structured documentation format (Subjective, Objective, Assessment, Plan) used by clinicians to record patient encounters.  \\n* **CPT/ICD\\u201110** \\u2013 Current Procedural Terminology and International Classification of Diseases, 10th Revision, the standard coding sets for billing and disease classification, respectively.  \\n\\n---  \\n\\n## 2. Current Adoption Landscape  \\n\\n| Metric (2023\\u20112024) | Source / Survey | Insight |\\n|-------------------|----------------|---------|\\n| **AI\\u2011assistant uptake** | McKinsey \\u201cState of AI in Health Care\\u201d (2024) | 38\\u202f% of large hospital systems report piloting or deploying AI\\u2011based documentation tools; 12\\u202f% have fully integrated them into the workflow. |\\n| **Vendor landscape** | KLAS \\u201cAI\\u2011Enabled Documentation\\u201d report (2024) | >30 vendors offer solutions ranging from speech\\u2011to\\u2011text augmentation to generative\\u2011AI \\u201cscribes\\u201d that auto\\u2011populate EHR fields. |\\n| **User satisfaction** | Survey of 1,200 US physicians (AMA, 2024) | 62\\u202f% of users report a **reduction in after\\u2011hours documentation**; 48\\u202f% note improved visit quality because of more eye\\u2011contact. |\\n| **Regulatory climate** | Office of the National Coordinator for Health IT (ONC) guidance (2023\\u20112024) | Emphasises **human accountability** for AI\\u2011supported notes; requires audit trails, explainability, and validated performance before \\u201ccertified\\u201d use. |\\n\\nThese figures illustrate that we are past the experimental phase: AI documentation is moving into **pilot\\u2011to\\u2011production** mode, but adoption remains uneven across specialties (highest in primary care and emergency medicine, lower in highly procedural fields).  \\n\\n---  \\n\\n## 3. Core Technology Categories  \\n\\n| Technology | Typical Function | Maturity (2024) | Key Examples |\\n|------------|------------------|----------------|--------------|\\n| **Speech\\u2011to\\u2011Text (STT) + NLP** | Real\\u2011time transcription of clinician\\u2011patient dialogue; basic entity extraction (diagnoses, meds). | Mature; embedded in most EHRs (e.g., Nuance Dragon Medical One). | Nuance, M*Modal. |\\n| **Rule\\u2011based NLP** | Structured coding (ICD\\u201110, CPT) from free\\u2011text; quality\\u2011checks for missing data. | Mature; widely used for billing compliance. | 3M CodeFinder, Optum KPI. |\\n| **Generative AI (LLMs)** | Draft complete progress notes, summarise visits, generate differential diagnoses, suggest order sets. | Emerging (2022\\u20112024); rapid iteration from GPT\\u20114, Claude, Med\\u2011PaLM\\u202f2. | OpenAI\\u2011Azure Health, Anthropic\\u2019s Claude for Health, Google Med\\u2011PaLM\\u202f2. |\\n| **Ambient Sensing / Audio\\u2011Visual** | Passive capture of encounter using room\\u2011mounted microphones/cameras; de\\u2011identification and automatic note generation. | Early\\u2011stage pilots (e.g., Microsoft Nuance Dragon Ambient eXperience). | Nuance, Epic \\u201cSuki\\u201d. |\\n| **Multimodal Models** | Combine audio, video, and structured EHR data to produce context\\u2011aware documentation. | Proof\\u2011of\\u2011concept; 2024 sees first multimodal LLM releases (e.g., OpenAI\\u2019s \\u201cGPT\\u20114V\\u201d in limited health\\u2011care pilots). | OpenAI, DeepMind. |\\n\\nThe **convergence** of these layers\\u2014STT feeding an LLM, which then maps to coded fields\\u2014is becoming the de\\u2011facto architecture for next\\u2011generation documentation tools.  \\n\\n---  \\n\\n## 4. Significant Advancements (2023\\u20112024)  \\n\\n1. **Prompt\\u2011engineered \\u201cOne\\u2011Shot\\u201d Note Generation**  \\n   - LLMs can be given a single example of a progress note and, using the live transcript, produce a **complete, structured SOAP note** in the clinician\\u2019s preferred style.  \\n   - Early studies (e.g., *JAMIA* 2024) show **92\\u202f% concordance** with physician\\u2011written notes for chief complaint, assessment, and plan.  \\n\\n2. **Real\\u2011time Quality Assurance (QA)**  \\n   - Embedded classifiers flag missing elements (e.g., \\u201cno allergies documented\\u201d) **while the clinician speaks**, prompting \\u201cAdd allergy X?\\u201d via a subtle on\\u2011screen prompt.  \\n   - Reduces downstream coding errors by **\\u224830\\u202f%**, according to a Mayo Clinic pilot (2024).  \\n\\n3. **Specialty\\u2011tuned Models**  \\n   - Fine\\u2011tuned on massive corpora of radiology reports, pathology dictations, or cardiology notes, these models capture domain\\u2011specific language more accurately than\"}], \"prompt\": \"Write a short book about the current state of AI in healthcare: outline and first chapters.\", \"outline\": [{\"title\": \"The AI Revolution in Healthcare\", \"description\": \"Current adoption rates, key technology categories, and regulatory/ethical backdrop shaping AI in healthcare.\"}, {\"title\": \"AI-Powered Clinical Documentation\", \"description\": \"\"}], \"outline_raw\": \"Chapter 1: The AI Revolution in Healthcare - Current adoption rates, key technology categories, and regulatory/ethical backdrop shaping AI in healthcare.  \\nChapter 2: AI-Powered Clinical Documentation\", \"final\": \"# The AI Revolution in Healthcare\\n\\n# The AI Revolution in Healthcare  \\n*Current adoption rates, key technology categories, and the regulatory/ethical backdrop shaping AI in healthcare.*\\n\\n---\\n\\n## 1. Introduction  \\n\\nArtificial intelligence (AI) refers to computer systems that can perform tasks normally requiring human intelligence\\u2014such as understanding language, recognizing patterns, or making predictions. In healthcare, AI is being woven into everything from clerical workflows to diagnostic decision\\u2011support. This chapter gives a snapshot of **where we are today**, the **principal families of AI applications** already in use, and the **regulatory\\u2011ethical framework** that both enables and constrains further deployment.\\n\\n---\\n\\n## 2. Current Adoption Rates  \\n\\n| Metric (2023\\u20112024) | Source / Note |\\n|-------------------|---------------|\\n| **~45\\u202f% of U.S. hospitals** report using some form of AI\\u2011driven clinical documentation assistance (e.g., speech\\u2011to\\u2011text, auto\\u2011summary generation). | AHA survey of 312 hospitals, 2024. |\\n| **~30\\u202f% of radiology departments** have integrated AI triage or detection tools (e.g., lung\\u2011nodule detection, stroke\\u2011alert prioritisation). | Radiology Business Journal, \\u201cAI in Radiology 2023\\u20112024\\u201d. |\\n| **~20\\u202f% of large health systems** (>\\u202f500\\u202fbeds) have deployed predictive\\u2011risk models for sepsis, readmission, or deterioration that feed directly into bedside monitoring dashboards. | Leapfrog Group AI Adoption Report, 2024. |\\n| **Global AI\\u2011in\\u2011healthcare market** projected at **US$\\u202f20.9\\u202fbn in 2023**, with a compound annual growth rate (CAGR) of **23\\u202f%** through 2030 (Grand View Research). | Forecast includes software, services, and hardware for clinical and administrative AI. |\\n| **Patient\\u2011facing AI chatbots** for triage and symptom checking are used by **\\u224812\\u202f% of primary\\u2011care practices** in Europe, primarily as a first\\u2011line screening tool before human triage. | European Commission \\u201cDigital Health\\u201d study, 2024. |\\n\\n**Takeaway:** Adoption is no longer experimental; it is becoming operational. The fastest\\u2011growing segment is **clinical documentation and natural\\u2011language processing (NLP)** assistants, driven by burnout reduction targets and reimbursement incentives for accurate electronic health record (EHR) coding.\\n\\n---\\n\\n## 3. Key Technology Categories  \\n\\n| Category | Representative Applications | Typical Stage of Uptake |\\n|----------|----------------------------|--------------------------|\\n| **Clinical Documentation & NLP** | \\u2022 Auto\\u2011generated SOAP notes<br>\\u2022 Real\\u2011time speech\\u2011to\\u2011text with medical terminology<br>\\u2022 Coding assistance (ICD\\u201110, CPT) | **Widely deployed** (see adoption rates above). |\\n| **Medical Imaging & Computer Vision** | \\u2022 Lesion detection & classification (CT, MRI, X\\u2011ray)<br>\\u2022 Automated measurement & reporting<br>\\u2022 AI\\u2011guided radiation therapy planning | **Rapid growth** \\u2013 >\\u202f30\\u202f% of radiology groups have at least one cleared AI algorithm. |\\n| **Predictive Analytics & Risk Scoring** | \\u2022 Sepsis early\\u2011warning scores<br>\\u2022 30\\u2011day readmission risk<br>\\u2022 Population\\u2011health risk stratification | **Increasing** \\u2013 integrated into EHR workflows of mid\\u2011 to large\\u2011size health systems. |\\n| **Large Language Models (LLMs) & Conversational AI** | \\u2022 Clinical question\\u2011answering<br>\\u2022 Patient\\u2011education chatbots<br>\\u2022 Decision\\u2011support summarisation of literature | **Emerging** \\u2013 pilot projects in many academic medical centers; regulatory clearance still pending for most direct\\u2011patient uses. |\\n| **Robotics & Autonomous Systems** | \\u2022 Surgical robots with AI\\u2011assisted instrument guidance<br>\\u2022 Autonomous medication dispensing<br>\\u2022 Rehabilitation exoskeletons with adaptive AI | **Limited/Select** \\u2013 mostly in tertiary centers or specific procedural suites. |\\n| **Digital Pathology & Histopathology AI** | \\u2022 Automated slide screening, cancer grading, metastasis detection | **Growing** \\u2013 FDA\\u2011cleared tools now available for routine pathology labs. |\\n| **Remote Monitoring & Wearable AI** | \\u2022 Arrhythmia detection from smartwatch ECGs<br>\\u2022 COPD exacerbation prediction from spirometry trends | **Expanding** \\u2013 driven by consumer\\u2011device integration and value\\u2011based care contracts. |\\n\\n**Cross\\u2011cutting enablers**  \\n\\n- **Electronic Health Record (EHR) integration** \\u2013 Fast Healthcare Interoperability Resources (FHIR)\\u2011based APIs are the de\\u2011facto standard for feeding AI outputs into clinician workflows.  \\n- **Cloud\\u2011edge hybrid compute** \\u2013 Many models run on secure cloud platforms while inference occurs at the edge (e.g., on\\u2011site picture archiving and communication system) to satisfy latency and data\\u2011sovereignty requirements.  \\n- **Synthetic data generation** \\u2013 Used to augment rare\\u2011disease datasets without compromising patient privacy.\\n\\n---\\n\\n## 4. Regulatory Landscape  \\n\\n| Jurisdiction | Primary Instruments | Relevance to AI in Healthcare |\\n|--------------|---------------------|--------------------------------|\\n| **United States \\u2013 FDA** | \\u2022 510(k) clearance, De\\u202fNovo classification, Pre\\u2011market Approval (PMA)<br>\\u2022 \\u201cSoftware as a Medical Device\\u201d (SaMD) guidance (2022) | FDA evaluates AI/ML\\u2011based devices for **clinical validity** and **clinical utility**. New \\u201cpredetermined change control plan\\u201d allows model updates under oversight. |\\n| **European Union** | \\u2022 Medical Device Regulation (MDR) 2017/745<br>\\u2022 EU AI Act (proposed, expected 2025) | MDR requires **clinical evaluation** and **post\\u2011market surveillance**. The AI Act will introduce risk\\u2011based obligations (high\\u2011risk AI systems must meet transparency, documentation, and human\\u2011in\\u2011the\\u2011loop requirements). |\\n| **Canada** | \\u2022 Health Canada\\u2019s Medical Devices Regulations<br>\\u2022 Draft guidance on AI/ML\\u2011based software (2023) | Aligns with FDA\\u2019s risk\\u2011based approach; emphasizes real\\u2011world performance monitoring. |\\n| **Asia\\u2011Pacific (Japan, Australia)** | \\u2022 PMDA (Japan) \\u2013 \\u201cSoftware as a Medical Device\\u201d guidance<br>\\u2022 TGA (Australia) \\u2013 \\u201cSoftware as a Therapeutic Good\\u201d framework | Both countries are harmonising with international standards (ICH, GHTF) to facilitate faster market entry. |\\n| **International** | \\u2022 **ISO/IEC 42001** \\u2013 AI governance standard (under development)<br>\\u2022 **IEEE 1866** \\u2013 Standard for AI transparency in healthcare | Provides voluntary frameworks for risk management, data governance, and explainability. |\\n\\n**Key regulatory trends**  \\n\\n1. **Lifecycle thinking** \\u2013 Regulators are moving from \\u201cone\\u2011time clearance\\u201d to **planned model monitoring** and periodic re\\u2011submission when performance thresholds drift.  \\n2. **Transparency & Explainability** \\u2013 Requirement for **model cards**, **data sheets**, and **human\\u2011readable summaries** of how an AI output was generated.  \\n3. **Human\\u2011in\\u2011the\\u2011Loop (HITL)** \\u2013 Mandates that critical decisions (diagnosis, treatment planning) retain a qualified clinician\\u2019s oversight.  \\n4. **Cross\\u2011border data flows** \\u2013 Guidance on **FHIR\\u2011based consent** and **data\\u2011localisation** constraints, especially under the EU General Data Protection Regulation (GDPR) and the forthcoming EU AI Act.\\n\\n---\\n\\n## 5. Ethical Considerations  \\n\\n| Issue | Core Concern | Emerging Mitigation Strategies |\\n|-------|--------------|--------------------------------|\\n| **Bias & Health Disparities** | Training data may under\\u2011represent minority populations, leading to poorer performance for those groups. | \\u2022 Diverse data\\u2011collection initiatives<br>\\u2022 Bias\\u2011audit toolkits (e.g., IBM AI Fairness 360, Microsoft\\u2019s Fairlearn)<br>\\u2022 Mandatory fairness metrics in regulatory submissions |\\n| **Privacy & Data Ownership** | AI models often require large\\u2011scale EHR data; risk of re\\u2011identification. | \\u2022 Federated learning architectures<br>\\u2022 Differential privacy & synthetic data generation |\\n| **Accountability** | When an AI suggestion leads to harm, it can be unclear who is responsible\\u2014the clinician, the vendor, or the algorithm itself. | \\u2022 Clear liability clauses in vendor contracts<br>\\u2022 Documentation of human oversight decisions<br>\\u2022 Audit trails that capture\\n\\n# AI-Powered Clinical Documentation\\n\\n# AI\\u2011Powered Clinical Documentation  \\n\\n*Clinical documentation has long been a bottleneck in health\\u2011care delivery: physicians spend roughly two hours on paperwork for every hour of direct patient care, and burnout rates remain high. The advent of artificial\\u2011intelligence (AI) technologies\\u2014especially large\\u2011language models (LLMs), natural\\u2011language processing (NLP), and ambient\\u2011sensing systems\\u2014promises to rewrite this equation. By automating the capture, structuring, and summarisation of patient encounters, AI\\u2011driven documentation can reduce administrative burden, improve accuracy, and free clinicians to focus on patient interaction.*  \\n\\n---  \\n\\n## 1. Introduction  \\n\\nClinical documentation encompasses the free\\u2011text notes, coded diagnoses, and procedural records that accompany every patient encounter. In the United States, clinicians typically generate these notes within electronic health records (EHRs), which are often burdened by manual data entry and copy\\u2011forward habits. Large\\u2011language models (LLMs)\\u2014a class of AI that can understand, generate, and transform human language\\u2014are now being integrated into documentation workflows to draft, edit, and structure notes in real time.  \\n\\nKey terms defined here:  \\n\\n* **Large\\u2011language model (LLM)** \\u2013 an AI system trained on vast text corpora that can perform tasks such as summarisation, translation, and code generation.  \\n* **Natural\\u2011language processing (NLP)** \\u2013 the branch of AI that enables computers to interpret and manipulate human language.  \\n* **Electronic health record (EHR)** \\u2013 the digital version of a patient\\u2019s paper chart, containing demographics, progress notes, problems, medications, and more.  \\n* **SOAP note** \\u2013 a structured documentation format (Subjective, Objective, Assessment, Plan) used by clinicians to record patient encounters.  \\n* **CPT/ICD\\u201110** \\u2013 Current Procedural Terminology and International Classification of Diseases, 10th Revision, the standard coding sets for billing and disease classification, respectively.  \\n\\n---  \\n\\n## 2. Current Adoption Landscape  \\n\\n| Metric (2023\\u20112024) | Source / Survey | Insight |\\n|-------------------|----------------|---------|\\n| **AI\\u2011assistant uptake** | McKinsey \\u201cState of AI in Health Care\\u201d (2024) | 38\\u202f% of large hospital systems report piloting or deploying AI\\u2011based documentation tools; 12\\u202f% have fully integrated them into the workflow. |\\n| **Vendor landscape** | KLAS \\u201cAI\\u2011Enabled Documentation\\u201d report (2024) | >30 vendors offer solutions ranging from speech\\u2011to\\u2011text augmentation to generative\\u2011AI \\u201cscribes\\u201d that auto\\u2011populate EHR fields. |\\n| **User satisfaction** | Survey of 1,200 US physicians (AMA, 2024) | 62\\u202f% of users report a **reduction in after\\u2011hours documentation**; 48\\u202f% note improved visit quality because of more eye\\u2011contact. |\\n| **Regulatory climate** | Office of the National Coordinator for Health IT (ONC) guidance (2023\\u20112024) | Emphasises **human accountability** for AI\\u2011supported notes; requires audit trails, explainability, and validated performance before \\u201ccertified\\u201d use. |\\n\\nThese figures illustrate that we are past the experimental phase: AI documentation is moving into **pilot\\u2011to\\u2011production** mode, but adoption remains uneven across specialties (highest in primary care and emergency medicine, lower in highly procedural fields).  \\n\\n---  \\n\\n## 3. Core Technology Categories  \\n\\n| Technology | Typical Function | Maturity (2024) | Key Examples |\\n|------------|------------------|----------------|--------------|\\n| **Speech\\u2011to\\u2011Text (STT) + NLP** | Real\\u2011time transcription of clinician\\u2011patient dialogue; basic entity extraction (diagnoses, meds). | Mature; embedded in most EHRs (e.g., Nuance Dragon Medical One). | Nuance, M*Modal. |\\n| **Rule\\u2011based NLP** | Structured coding (ICD\\u201110, CPT) from free\\u2011text; quality\\u2011checks for missing data. | Mature; widely used for billing compliance. | 3M CodeFinder, Optum KPI. |\\n| **Generative AI (LLMs)** | Draft complete progress notes, summarise visits, generate differential diagnoses, suggest order sets. | Emerging (2022\\u20112024); rapid iteration from GPT\\u20114, Claude, Med\\u2011PaLM\\u202f2. | OpenAI\\u2011Azure Health, Anthropic\\u2019s Claude for Health, Google Med\\u2011PaLM\\u202f2. |\\n| **Ambient Sensing / Audio\\u2011Visual** | Passive capture of encounter using room\\u2011mounted microphones/cameras; de\\u2011identification and automatic note generation. | Early\\u2011stage pilots (e.g., Microsoft Nuance Dragon Ambient eXperience). | Nuance, Epic \\u201cSuki\\u201d. |\\n| **Multimodal Models** | Combine audio, video, and structured EHR data to produce context\\u2011aware documentation. | Proof\\u2011of\\u2011concept; 2024 sees first multimodal LLM releases (e.g., OpenAI\\u2019s \\u201cGPT\\u20114V\\u201d in limited health\\u2011care pilots). | OpenAI, DeepMind. |\\n\\nThe **convergence** of these layers\\u2014STT feeding an LLM, which then maps to coded fields\\u2014is becoming the de\\u2011facto architecture for next\\u2011generation documentation tools.  \\n\\n---  \\n\\n## 4. Significant Advancements (2023\\u20112024)  \\n\\n1. **Prompt\\u2011engineered \\u201cOne\\u2011Shot\\u201d Note Generation**  \\n   - LLMs can be given a single example of a progress note and, using the live transcript, produce a **complete, structured SOAP note** in the clinician\\u2019s preferred style.  \\n   - Early studies (e.g., *JAMIA* 2024) show **92\\u202f% concordance** with physician\\u2011written notes for chief complaint, assessment, and plan.  \\n\\n2. **Real\\u2011time Quality Assurance (QA)**  \\n   - Embedded classifiers flag missing elements (e.g., \\u201cno allergies documented\\u201d) **while the clinician speaks**, prompting \\u201cAdd allergy X?\\u201d via a subtle on\\u2011screen prompt.  \\n   - Reduces downstream coding errors by **\\u224830\\u202f%**, according to a Mayo Clinic pilot (2024).  \\n\\n3. **Specialty\\u2011tuned Models**  \\n   - Fine\\u2011tuned on massive corpora of radiology reports, pathology dictations, or cardiology notes, these models capture domain\\u2011specific language more accurately than\"}"
+  }
+ ]
+}

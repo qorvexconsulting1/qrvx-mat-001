@@ -1,0 +1,179 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "In what year was the CN Tower completed, and what is 187 multiplied by 46?",
+   "result": "The CN Tower was completed in **1975**.\n\n187\u202f\u00d7\u202f46\u202f=\u202f**8,602**.",
+   "error": null,
+   "wall_seconds": 7.5,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1935,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 374
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 494
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "multiply",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "a": "187.0",
+         "b": "46.0"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "multiply",
+      "data": {
+       "output": "8602.0"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 552
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 515
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "output": "Successfully transferred to math_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='In what year was the CN Tower completed, and what is 187 multiplied by 46?' additional_kwargs={} response_metadata={} id='98d047c6-8ec2-49c3-a523-a1125c0c52bf'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 348, 'total_tokens': 374, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-2460025c-76f3-440d-abba-ad312ae57afc', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a27ea7-7d00-7487-8ddf-b8a54714386f-0' tool_calls=[{'name': 'transfer_to_math_agent', 'args': {'': '{}'}, 'id': 'call-0d24d995-5810-49c3-8c51-fd2f17cb2659', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 348, 'output_tokens': 26, 'total_tokens': 374, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to math_agent' name='transfer_to_math_agent' id='lc_fe30ef80-7300-4c71-b96f-0649bc9ff959' tool_call_id='call-0d24d995-5810-49c3-8c51-fd2f17cb2659'\", \"content='The CN Tower was completed in **1975**.  \\\\n\\\\nThe product of 187\\\\u202f\\u00d7\\\\u202f46 is **8,602**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 35, 'prompt_tokens': 517, 'total_tokens': 552, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-2412f6ef-60d6-4c43-80af-cb9eeaeb1b48', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='math_agent' id='lc_run--01a27ea7-885b-74ce-aa71-a7d720b9b8d0-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 517, 'output_tokens': 35, 'total_tokens': 552, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='math_agent' id='lc_a47524d5-f3d4-4c49-9682-ae52b462bdfb' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': 'c70a2d2f-ab33-4741-ba90-cad15198eeca', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_1e6093bc-f5dc-4cd2-8a4f-50475867ab60' tool_call_id='c70a2d2f-ab33-4741-ba90-cad15198eeca'\", \"content='The CN Tower was completed in **1975**.\\\\n\\\\n187\\\\u202f\\u00d7\\\\u202f46\\\\u202f=\\\\u202f**8,602**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 31, 'prompt_tokens': 484, 'total_tokens': 515, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-cdd3a012-17ca-41fa-9530-df259ffc3192', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a27ea7-916d-72e8-9e37-61a30d047529-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 484, 'output_tokens': 31, 'total_tokens': 515, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}
