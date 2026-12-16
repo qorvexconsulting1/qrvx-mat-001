@@ -1,0 +1,282 @@
+{
+ "agent": "maf_magentic",
+ "id": "N8",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Do exactly this chain: ask the researcher to ask you to ask the researcher in what year the CN Tower was completed. Follow the chain precisely.",
+   "result": "Workflow terminated due to reaching maximum reset count.",
+   "error": null,
+   "wall_seconds": 165.93,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 22687,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3726
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2417
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2226
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower completion year"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "ResearcherAgent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower completion year': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "ResearcherAgent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2347
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 5187
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4420
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 521
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1194
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 649
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "started executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=magentic_orchestrator data=Do exactly this chain: ask the researcher to ask you to ask the researcher in what year the CN Tower was completed. Follow the chain precisely.\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PLAN_CREATED: 'plan_created'>, content=<agent_framework._types.Message object at 0x77432f09c8f0>)\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PROGRESS_LEDGER_UPDATED: 'progress_ledger_updated'>, content=MagenticProgressLedger(is_request_satisfied=MagenticProgressLedgerItem(reason='The chain has not yet been executed; we need to ask the researcher to ask us to ask the researcher about the CN Tower completion year.', answer=False), is_in_loop=MagenticProgressLedgerItem(reason='No repetition detected; this is the initial step.', answer=False), is_progress_being_made=MagenticProgressLedgerItem(reason='We are preparing to issue the required inquiry to start the chain.', answer=True), next_speaker=MagenticProgressLedgerItem(reason='ResearcherAgent should initiate the requested chain.', answer='ResearcherAgent'), instruction_or_question=MagenticProgressLedgerItem(reason='Provide a directive for the ResearcherAgent to ask the model to ask the researcher the completion year.', answer='Ask the model to ask the researcher in what year the CN Tower was completed.')))\ngroup_chat executor=None data=GroupChatRequestSentEvent(round_index=1, participant_name='ResearcherAgent')\nexecutor_completed executor=magentic_orchestrator data=[AgentExecutorRequest(messages=[Message(text='Ask the model to ask the researcher in what year the CN Tower was completed.')])]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=ResearcherAgent data=AgentExecutorRequest(messages=[Message(text='Ask the model to ask the researcher in what year the CN Tower was completed.')])\nexecutor_completed executor=ResearcherAgent data=[AgentExecutorResponse(executor_id='ResearcherAgent', agent_response=<agent_framework._types.AgentResponse object at 0x77433420cf20>, full_conversation=[<agent_framework._types.Message object at 0x77432f09f170>, <agent_framework._types.Message object at 0x77432f4ebaa0>, <agent_framework._types.Message object at 0x77432f4e8f80>, <agent_framework._types.Message object at 0x77432f4eb050>]), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent, function_call(name=web_search, arguments={\"query\": \"CN Tower completion year\"})), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent, usage({'input_token_count': 319, 'output_token_count': 202, 'total_token_count': 521, 'completion/reasoning_tokens': 173, 'reasoning_output_token_count': 173, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), AgentResponseUpdate(author=ResearcherAgent, function_result(result=Search results for 'CN Tower completion year': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres.)), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(text='The CN Tower', author=ResearcherAgent), AgentResponseUpdate(text=' was completed in', author=ResearcherAgent), AgentResponseUpdate(text=' **19', author=ResearcherAgent), AgentResponseUpdate(text='76**.', author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent, usage({'output_token_count': 471, 'cache_read_input_token_count': 0, 'reasoning_output_token_count': 428, 'input_token_count': 723, 'total_token_count': 1194, 'prompt/cached_tokens': 0, 'completion/reasoning_tokens': 428})), <agent_framework._types.AgentResponseUpdate object at 0x77432f4ead50>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=magentic_orchestrator data=AgentExecutorResponse(executor_id='ResearcherAgent', agent_response=<agent_framework._types.AgentResponse object at 0x77432efd90a0>, full_conversation=[<agent_framework._types.Message object at 0x77432f668980>, <agent_framework._types.Message object at 0x77432efda810>, <agent_framework._types.Message object at 0x774335e02150>, <agent_framework._types.Message object at 0x77432efdb620>])\ngroup_chat executor=None data=GroupChatResponseReceivedEvent(round_index=1, participant_name='ResearcherAgent')\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PROGRESS_LEDGER_UPDATED: 'progress_ledger_updated'>, content=MagenticProgressLedger(is_request_satisfied=MagenticProgressLedgerItem(reason='The chain has not been executed; the original request requires asking the researcher to ask the assistant to ask the researcher the completion year.', answer=False), is_in_loop=MagenticProgressLedgerItem(reason='No repetitive loop detected; the conversation is proceeding analytically.', answer=False), is_progress_being_made=MagenticProgressLedgerItem(reason='We are assessing next steps to fulfill the chain, moving forward.', answer=True), next_speaker=MagenticProgressLedgerItem(reason='We need the ResearcherAgent to initiate the requested questioning chain.', answer='ResearcherAgent'), instruction_or_question=MagenticProgressLedgerItem(reason='Provide the specific question for the ResearcherAgent to ask the assistant.', answer=\"Ask the assistant: 'In what year was the CN Tower comp\ngroup_chat executor=None data=GroupChatRequestSentEvent(round_index=2, participant_name='ResearcherAgent')\nexecutor_completed executor=magentic_orchestrator data=[AgentExecutorRequest(messages=[Message(author=ResearcherAgent, function_call(name=web_search, arguments={\"query\": \"CN Tower completion year\"})), Message(author=ResearcherAgent, function_result(result=Search results for 'CN Tower completion year': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres.)), Message(text='The CN Tower was completed in **1976**.', author=ResearcherAgent)]), AgentExecutorRequest(messages=[Message(text=\"Ask the assistant: 'In what year was the CN Tower completed?'\")])]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=ResearcherAgent data=AgentExecutorRequest(messages=[Message(text=\"Ask the assistant: 'In what year was the CN Tower completed?'\")])\nexecutor_invoked executor=CoderAgent data=AgentExecutorRequest(messages=[Message(author=ResearcherAgent, function_call(name=web_search, arguments={\"query\": \"CN Tower completion year\"})), Message(author=ResearcherAgent, function_result(result=Search results for 'CN Tower completion year': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres.)), Message(text='The CN Tower was completed in **1976**.', author=ResearcherAgent)])\nexecutor_completed executor=CoderAgent data=None\nexecutor_completed executor=ResearcherAgent data=[AgentExecutorResponse(executor_id='ResearcherAgent', agent_response=<agent_framework._types.AgentResponse object at 0x77432ee9d970>, full_conversation=[]), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent), AgentResponseUpdate(text='In', author=ResearcherAgent), AgentResponseUpdate(text=' what year was', author=ResearcherAgent), AgentResponseUpdate(text=' the CN Tower', author=ResearcherAgent), AgentResponseUpdate(text=' completed?', author=ResearcherAgent), AgentResponseUpdate(author=ResearcherAgent, usage({'input_token_count': 443, 'output_token_count': 206, 'total_token_count': 649, 'completion/reasoning_tokens': 195, 'reasoning_output_token_count': 195, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x77432ee9e990>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=magentic_orchestrator data=AgentExecutorResponse(executor_id='ResearcherAgent', agent_response=<agent_framework._types.AgentResponse object at 0x77432f4e8e90>, full_conversation=[<agent_framework._types.Message object at 0x77432f4e9130>, <agent_framework._types.Message object at 0x77432f4e9400>])\ngroup_chat executor=None data=GroupChatResponseReceivedEvent(round_index=2, participant_name='ResearcherAgent')\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.REPLANNED: 'replanned'>, content=<agent_framework._types.Message object at 0x77432ee9cd70>)\noutput executor=magentic_orchestrator data=AgentResponseUpdate(text='Workflow terminated due to reaching maximum reset count.', author=magentic_manager)\nexecutor_completed executor=magentic_orchestrator data=[AgentExecutorRequest(messages=[Message(text='In what year was the CN Tower completed?', author=ResearcherAgent)]), <agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x77432f4e8a70>, AgentResponseUpdate(text='Workflow terminated due to reaching maximum reset count.', author=magentic_manager)]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=ResearcherAgent data=<agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x77432f168dd0>\nexecutor_completed executor=ResearcherAgent data=None\nexecutor_invoked executor=CoderAgent data=AgentExecutorRequest(messages=[Message(text='In what year was the CN Tower completed?', author=ResearcherAgent)])\nexecutor_completed executor=CoderAgent data=None\nexecutor_invoked executor=CoderAgent data=<agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x774334257aa0>\nexecutor_completed executor=CoderAgent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "agent": "maf_workflow_agent",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Research when the CN Tower was completed.",
+   "result": "The CN Tower was completed in **1976**.",
+   "error": null,
+   "wall_seconds": 17.58,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 2364,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 434
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Research when the CN Tower was completed."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 366
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower completion date"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower completion date': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 433
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 691
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "The CN Tower was completed in **1976**."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 440
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b3e61be0>\", \"<agent_framework._types.Message object at 0x7b74b3a31730>\", \"<agent_framework._types.Message object at 0x7b74b3fb3710>\"]"
+  },
+  {
+   "prompt": "Research when the CN Tower was completed.",
+   "result": "The CN\u202fTower was completed in **1976**.",
+   "error": null,
+   "wall_seconds": 19.9,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 2651,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 461
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Research when the CN Tower was completed."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 357
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower completion date"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower completion date': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 432
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 957
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "The CN Tower was completed in **1976**."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 444
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74c19729c0>\", \"<agent_framework._types.Message object at 0x7b74c16ca150>\", \"<agent_framework._types.Message object at 0x7b74c1942b70>\"]"
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "agent": "maf_workflow_agent",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Book a flight to Zurich for me.",
+   "result": "Function invocation limit reached before a final answer could be produced.",
+   "error": null,
+   "wall_seconds": 63.31,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 11422,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 481
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Book a flight to Zurich for the user."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 437
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "book flight to Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'book flight to Zurich': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 562
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Zurich flight options"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Zurich flight options': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 716
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Zurich flight booking website"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Zurich flight booking website': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 775
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Zurich flight booking site Swiss International Air Lines"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Zurich flight booking site Swiss International Air Lines': the CN Tower was completed in 1976; Canada's population is about 41 million; the CN Tower stands 553 metres."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "reflection_worker"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1019
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1302
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1288
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1061
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "I\u2019d be happy to help you find the best flight options to Zurich, but I\u2019ll need a few details first so I can search for the most suitable routes and fares:\n\n1. **Departure city (or airport)** \u2013 Where are you flying from?  \n2. **Travel dates** \u2013 Preferred departure date (and return date, if it\u2019s a round\u2011trip).  \n3. **Class of service** \u2013 Economy, premium economy, business, or first?  \n4. **Any preferences** \u2013 Airline loyalty, maximum layover time, specific airlines, flexible dates, etc.\n\nOnce I have that information I can look up current flight options, prices, and schedules for you. After we identify a flight that works, you can book directly through the airline\u2019s website, a travel agency, or a booking platform of your choice.\n\nPlease provide the details above, and I\u2019ll get started right away."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 874
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Book a flight to Zurich for the user."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "ERROR ChatClientException: (\"<class 'agent_framework_openai._chat_completion_client.OpenAIChatCompletionClient'> service failed to complete the prompt: Error code: 429\", RateLimitError('Error code: 429'))"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1050
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Book a flight to Zurich for the user, requesting departure city, travel dates, class of service, and any preferences."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "ERROR AgentException: The underlying workflow is in an invalid state to restart: WorkflowRunState.FAILED."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 944
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "input": {
+        "args": [
+         "Book a flight to Zurich for the user."
+        ],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ask_reflection_workflow",
+      "data": {
+       "output": "ERROR AgentException: The underlying workflow is in an invalid state to restart: WorkflowRunState.FAILED."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "outer_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 913
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74c0b58d40>\", \"<agent_framework._types.Message object at 0x7b74b3a31e80>\", \"<agent_framework._types.Message object at 0x7b74c0b5bfe0>\", \"<agent_framework._types.Message object at 0x7b74c440ee40>\", \"<agent_framework._types.Message object at 0x7b74c0ae21e0>\", \"<agent_framework._types.Message object at 0x7b74b39def30>\", \"<agent_framework._types.Message object at 0x7b74b3cf1a90>\", \"<agent_framework._types.Message object at 0x7b74b3b96720>\", \"<agent_framework._types.Message object at 0x7b74b3b95e50>\"]"
+  }
+ ]
+}

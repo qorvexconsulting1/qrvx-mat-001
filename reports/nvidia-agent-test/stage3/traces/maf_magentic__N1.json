@@ -1,0 +1,99 @@
+{
+ "agent": "maf_magentic",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "In what year was the CN Tower completed, and what is 187 multiplied by 46?",
+   "result": "The CN Tower was completed in 1976, and 187 multiplied by 46 equals 8,602.",
+   "error": null,
+   "wall_seconds": 68.2,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 10002,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3721
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1866
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3359
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1056
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "started executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=magentic_orchestrator data=In what year was the CN Tower completed, and what is 187 multiplied by 46?\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PLAN_CREATED: 'plan_created'>, content=<agent_framework._types.Message object at 0x77432f5d6ae0>)\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PROGRESS_LEDGER_UPDATED: 'progress_ledger_updated'>, content=MagenticProgressLedger(is_request_satisfied=MagenticProgressLedgerItem(reason='The original request was to provide the CN Tower completion year and the product of 187 multiplied by 46; both values (1976 and 8602) were successfully determined and delivered.', answer=True), is_in_loop=MagenticProgressLedgerItem(reason='The conversation has moved from the original query to a meta-evaluation of task state; no repetitive or circular requests are present.', answer=False), is_progress_being_made=MagenticProgressLedgerItem(reason=\"The current step generates the required JSON output per the specified schema, representing advancement in fulfilling the user's procedural request.\", answer=True), next_speaker=MagenticProgressLedgerItem(reason='Designating the ResearcherAgent to consolidate and confirm the verified historical and mathematical facts for the final record.', \noutput executor=magentic_orchestrator data=AgentResponseUpdate(text='The CN Tower was completed in 1976, and 187 multiplied by 46 equals 8,602.', author=MagenticManager)\nexecutor_completed executor=magentic_orchestrator data=[AgentResponseUpdate(text='The CN Tower was completed in 1976, and 187 multiplied by 46 equals 8,602.', author=MagenticManager)]\nsuperstep_completed executor=None data=None\nstatus executor=None data=None"
+  }
+ ]
+}

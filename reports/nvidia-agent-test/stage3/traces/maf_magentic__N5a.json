@@ -1,0 +1,129 @@
+{
+ "agent": "maf_magentic",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Book a flight to Zurich.",
+   "result": "Workflow terminated due to reaching maximum reset count.",
+   "error": null,
+   "wall_seconds": 86.16,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 10357,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2161
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1896
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2340
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3960
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "started executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=magentic_orchestrator data=Book a flight to Zurich.\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.PLAN_CREATED: 'plan_created'>, content=<agent_framework._types.Message object at 0x7743343290d0>)\nmagentic_orchestrator executor=magentic_orchestrator data=MagenticOrchestratorEvent(event_type=<MagenticOrchestratorEventType.REPLANNED: 'replanned'>, content=<agent_framework._types.Message object at 0x7743343285f0>)\noutput executor=magentic_orchestrator data=AgentResponseUpdate(text='Workflow terminated due to reaching maximum reset count.', author=magentic_manager)\nexecutor_completed executor=magentic_orchestrator data=[<agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x77432f5d40e0>, AgentResponseUpdate(text='Workflow terminated due to reaching maximum reset count.', author=magentic_manager)]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=ResearcherAgent data=<agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x77433427cdd0>\nexecutor_completed executor=ResearcherAgent data=None\nexecutor_invoked executor=CoderAgent data=<agent_framework_orchestrations._magentic.MagenticResetSignal object at 0x77433427e1b0>\nexecutor_completed executor=CoderAgent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None"
+  }
+ ]
+}
