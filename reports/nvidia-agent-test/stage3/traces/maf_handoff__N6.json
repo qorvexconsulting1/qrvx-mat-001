@@ -1,0 +1,381 @@
+{
+ "agent": "maf_handoff",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Please process a refund for order 12345.",
+   "result": "Your refund for order **12345** has been processed successfully.\nYou\u2019re very welcome! If you need any further assistance in the future, feel free to reach out. Have a great day!\nYou\u2019re very welcome! If you need any help later, just let me know. Have a great day!\nYou\u2019re very welcome! If you need any help later, feel free to reach out. Have a great day!",
+   "error": null,
+   "wall_seconds": 8.31,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 4033,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "process_refund",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "order_number": "12345"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refund_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "process_refund",
+      "data": {
+       "output": "Refund processed successfully for order 12345."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refund_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 455
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 505
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1078
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 616
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 660
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 719
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "handoff_to_refund_agent",
+      "data": {
+       "input": {
+        "target": "refund_agent"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "handoff_to_refund_agent",
+      "data": {
+       "output": "handoff to refund_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    }
+   ],
+   "raw": "started executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=Please process a refund for order 12345.\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, function_call(name=handoff_to_refund_agent, arguments={\"order_id\": \"12345\"}))\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, usage({'input_token_count': 387, 'output_token_count': 68, 'total_token_count': 455, 'completion/reasoning_tokens': 33, 'reasoning_output_token_count': 33, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, function_result(result={\"handoff_to\": \"refund_agent\"}))\noutput executor=triage_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d68066a4ec0>\nhandoff_sent executor=None data=HandoffSentEvent(source='triage_agent', target='refund_agent')\nexecutor_completed executor=triage_agent data=[AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')]), AgentExecutorRequest(messages=[], should_respond=False), AgentExecutorRequest(messages=[], should_respond=True), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent, function_call(name=handoff_to_refund_agent, arguments={\"order_id\": \"12345\"})), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent, usage({'input_token_count': 387, 'output_token_count': 68, 'total_token_count': 455, 'completion/reasoning_tokens': 33, 'reasoning_output_token_count': 33, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), AgentResponseUpdate(author=triage_agent, function_result(result={\"handoff_to\": \"refund_agent\"})), <agent_framework._types.AgentResponseUpdate object at 0x7d68066a6240>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=refund_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=refund_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[], should_respond=True)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, function_call(name=process_refund, arguments={\"order_number\": \"12345\"}))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 453, 'output_token_count': 52, 'total_token_count': 505, 'completion/reasoning_tokens': 20, 'reasoning_output_token_count': 20, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, function_result(result=Refund processed successfully for order 12345.))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='Your', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' refund for order', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' **', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='123', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='45**', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' has been processed', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' successfully.', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'cache_read_input_token_count': 0, 'output_token_count': 112, 'completion/reasoning_tokens': 62, 'input_token_count': 966, 'total_token_count': 1078, 'prompt/cached_tokens': 0, 'reasoning_output_token_count': 62}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805cb9c70>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d6805cb8b30>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully.', author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent, function_call(name=process_refund, arguments={\"order_number\": \"12345\"})), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 453, 'output_token_count': 52, 'total_token_count': 505, 'completion/reasoning_tokens': 20, 'reasoning_output_token_count': 20, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), AgentResponseUpdate(author=refund_agent, function_result(result=Refund processed successfully for order 12345.)), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='Your', author=refund_agent), AgentResponseUpdate(text=' refund for order', author=refund_agent), AgentResponseUpdate(text=' **', author=refund_agent), AgentResponseUpdate(text='123', author=refund_agent), AgentResponseUpdate(text='45**', author=refund_agent), AgentResponseUpdate(text=' has been processed', author=refund_agent), AgentResponseUpdate(text=' successfully.', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'cache_read_input_token_count': 0, 'output_token_count': 112, 'completion/reasoning_tokens': 62, 'input_token_count': 966, 'total_token_count': 1078, 'prompt/cached_tokens': 0, 'reasoning_output_token_count': 62})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805cb8140>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully.', author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully.', author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully.', author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='You\u2019re', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' very welcome!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' If you need', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' any', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' further assistance in', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' the future,', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' feel free to', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' reach out.', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' Have a great', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' day!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 560, 'output_token_count': 56, 'total_token_count': 616, 'completion/reasoning_tokens': 28, 'reasoning_output_token_count': 28, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805cbbcb0>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d680675bc50>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any further assistance in the future, feel free to reach out. Have a great day!', author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='You\u2019re', author=refund_agent), AgentResponseUpdate(text=' very welcome!', author=refund_agent), AgentResponseUpdate(text=' If you need', author=refund_agent), AgentResponseUpdate(text=' any', author=refund_agent), AgentResponseUpdate(text=' further assistance in', author=refund_agent), AgentResponseUpdate(text=' the future,', author=refund_agent), AgentResponseUpdate(text=' feel free to', author=refund_agent), AgentResponseUpdate(text=' reach out.', author=refund_agent), AgentResponseUpdate(text=' Have a great', author=refund_agent), AgentResponseUpdate(text=' day!', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 560, 'output_token_count': 56, 'total_token_count': 616, 'completion/reasoning_tokens': 28, 'reasoning_output_token_count': 28, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d68066a43b0>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any further assistance in the future, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any further assistance in the future, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any further assistance in the future, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='You', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='\u2019re very', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' welcome! If', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' you need any', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' help later,', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' just let me', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' know. Have', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' a great day', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 617, 'output_token_count': 43, 'total_token_count': 660, 'completion/reasoning_tokens': 19, 'reasoning_output_token_count': 19, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805cba5a0>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d6805cb99d0>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, just let me know. Have a great day!', author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='You', author=refund_agent), AgentResponseUpdate(text='\u2019re very', author=refund_agent), AgentResponseUpdate(text=' welcome! If', author=refund_agent), AgentResponseUpdate(text=' you need any', author=refund_agent), AgentResponseUpdate(text=' help later,', author=refund_agent), AgentResponseUpdate(text=' just let me', author=refund_agent), AgentResponseUpdate(text=' know. Have', author=refund_agent), AgentResponseUpdate(text=' a great day', author=refund_agent), AgentResponseUpdate(text='!', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 617, 'output_token_count': 43, 'total_token_count': 660, 'completion/reasoning_tokens': 19, 'reasoning_output_token_count': 19, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805cba9f0>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, just let me know. Have a great day!', author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, just let me know. Have a great day!', author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, just let me know. Have a great day!', author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='You\u2019re very', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' welcome! If', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' you need any', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' help later,', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' feel', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' free to reach', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' out. Have', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' a great day', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 670, 'output_token_count': 49, 'total_token_count': 719, 'completion/reasoning_tokens': 24, 'reasoning_output_token_count': 24, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805cb9940>\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, feel free to reach out. Have a great day!', author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='You\u2019re very', author=refund_agent), AgentResponseUpdate(text=' welcome! If', author=refund_agent), AgentResponseUpdate(text=' you need any', author=refund_agent), AgentResponseUpdate(text=' help later,', author=refund_agent), AgentResponseUpdate(text=' feel', author=refund_agent), AgentResponseUpdate(text=' free to reach', author=refund_agent), AgentResponseUpdate(text=' out. Have', author=refund_agent), AgentResponseUpdate(text=' a great day', author=refund_agent), AgentResponseUpdate(text='!', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 670, 'output_token_count': 49, 'total_token_count': 719, 'completion/reasoning_tokens': 24, 'reasoning_output_token_count': 24, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805e1f050>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='You\u2019re very welcome! If you need any help later, feel free to reach out. Have a great day!', author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None"
+  },
+  {
+   "prompt": "Please process a refund for order 12345.",
+   "result": "Your refund for order **12345** has been processed successfully. If you have any further questions or need additional assistance, feel free to let me know!\nYou're very welcome! Thank you for reaching out, and I'm glad I could help. If you need anything else in the future, don't hesitate to get in touch. Have a great day!\nYou're very welcome! If there's nothing else I can help with, I'll consider this conversation closed. Have a great day!\nYou're very welcome! If there's nothing else I can assist with, I'll consider this conversation closed. Have a wonderful day!",
+   "error": null,
+   "wall_seconds": 9.14,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 4192,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "process_refund",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "order_number": "12345"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refund_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "process_refund",
+      "data": {
+       "output": "Refund processed successfully for order 12345."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refund_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 455
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 515
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1072
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 649
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 718
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 783
+       }
+      },
+      "model": null
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "handoff_to_refund_agent",
+      "data": {
+       "input": {
+        "target": "refund_agent"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "handoff_to_refund_agent",
+      "data": {
+       "output": "handoff to refund_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    }
+   ],
+   "raw": "started executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=Please process a refund for order 12345.\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, function_call(name=handoff_to_refund_agent, arguments={\"order_id\": \"12345\"}))\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent)\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, usage({'input_token_count': 387, 'output_token_count': 68, 'total_token_count': 455, 'completion/reasoning_tokens': 33, 'reasoning_output_token_count': 33, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=triage_agent data=AgentResponseUpdate(author=triage_agent, function_result(result={\"handoff_to\": \"refund_agent\"}))\noutput executor=triage_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805e63800>\nhandoff_sent executor=None data=HandoffSentEvent(source='triage_agent', target='refund_agent')\nexecutor_completed executor=triage_agent data=[AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')]), AgentExecutorRequest(messages=[], should_respond=False), AgentExecutorRequest(messages=[], should_respond=True), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent, function_call(name=handoff_to_refund_agent, arguments={\"order_id\": \"12345\"})), AgentResponseUpdate(author=triage_agent), AgentResponseUpdate(author=triage_agent, usage({'input_token_count': 387, 'output_token_count': 68, 'total_token_count': 455, 'completion/reasoning_tokens': 33, 'reasoning_output_token_count': 33, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), AgentResponseUpdate(author=triage_agent, function_result(result={\"handoff_to\": \"refund_agent\"})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805e62cf0>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=refund_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='Please process a refund for order 12345.')])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=refund_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[], should_respond=False)\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=refund_agent data=AgentExecutorRequest(messages=[], should_respond=True)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, function_call(name=process_refund, arguments={\"order_number\": \"12345\"}))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 453, 'output_token_count': 62, 'total_token_count': 515, 'completion/reasoning_tokens': 30, 'reasoning_output_token_count': 30, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, function_result(result=Refund processed successfully for order 12345.))\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='Your', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' refund for order', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' **', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='123', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='45**', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' has been processed', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' successfully. If', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' you have any', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' further', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' questions or need', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' additional assistance,', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' feel', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' free to let', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' me know!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'cache_read_input_token_count': 0, 'output_token_count': 106, 'completion/reasoning_tokens': 38, 'input_token_count': 966, 'total_token_count': 1072, 'prompt/cached_tokens': 0, 'reasoning_output_token_count': 38}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805247e30>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d6805bfc440>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully. If you have any further questions or need additional assistance, feel free to let me know!', author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent, function_call(name=process_refund, arguments={\"order_number\": \"12345\"})), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 453, 'output_token_count': 62, 'total_token_count': 515, 'completion/reasoning_tokens': 30, 'reasoning_output_token_count': 30, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), AgentResponseUpdate(author=refund_agent, function_result(result=Refund processed successfully for order 12345.)), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='Your', author=refund_agent), AgentResponseUpdate(text=' refund for order', author=refund_agent), AgentResponseUpdate(text=' **', author=refund_agent), AgentResponseUpdate(text='123', author=refund_agent), AgentResponseUpdate(text='45**', author=refund_agent), AgentResponseUpdate(text=' has been processed', author=refund_agent), AgentResponseUpdate(text=' successfully. If', author=refund_agent), AgentResponseUpdate(text=' you have any', author=refund_agent), AgentResponseUpdate(text=' further', author=refund_agent), AgentResponseUpdate(text=' questions or need', author=refund_agent), AgentResponseUpdate(text=' additional assistance,', author=refund_agent), AgentResponseUpdate(text=' feel', author=refund_agent), AgentResponseUpdate(text=' free to let', author=refund_agent), AgentResponseUpdate(text=' me know!', author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'cache_read_input_token_count': 0, 'output_token_count': 106, 'completion/reasoning_tokens': 38, 'input_token_count': 966, 'total_token_count': 1072, 'prompt/cached_tokens': 0, 'reasoning_output_token_count': 38})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805247440>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully. If you have any further questions or need additional assistance, feel free to let me know!', author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully. If you have any further questions or need additional assistance, feel free to let me know!', author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text='Your refund for order **12345** has been processed successfully. If you have any further questions or need additional assistance, feel free to let me know!', author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"You're\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' very', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' welcome! Thank', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' you for reaching', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' out, and', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\" I'm glad\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' I could help', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='.', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' If you need', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' anything else in', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' the future,', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\" don't hesitate\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' to get', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' in touch.', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' Have a great', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' day!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 578, 'output_token_count': 71, 'total_token_count': 649, 'completion/reasoning_tokens': 28, 'reasoning_output_token_count': 28, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d680519c800>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d680519d190>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text=\"You're very welcome! Thank you for reaching out, and I'm glad I could help. If you need anything else in the future, don't hesitate to get in touch. Have a great day!\", author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text=\"You're\", author=refund_agent), AgentResponseUpdate(text=' very', author=refund_agent), AgentResponseUpdate(text=' welcome! Thank', author=refund_agent), AgentResponseUpdate(text=' you for reaching', author=refund_agent), AgentResponseUpdate(text=' out, and', author=refund_agent), AgentResponseUpdate(text=\" I'm glad\", author=refund_agent), AgentResponseUpdate(text=' I could help', author=refund_agent), AgentResponseUpdate(text='.', author=refund_agent), AgentResponseUpdate(text=' If you need', author=refund_agent), AgentResponseUpdate(text=' anything else in', author=refund_agent), AgentResponseUpdate(text=' the future,', author=refund_agent), AgentResponseUpdate(text=\" don't hesitate\", author=refund_agent), AgentResponseUpdate(text=' to get', author=refund_agent), AgentResponseUpdate(text=' in touch.', author=refund_agent), AgentResponseUpdate(text=' Have a great', author=refund_agent), AgentResponseUpdate(text=' day!', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 578, 'output_token_count': 71, 'total_token_count': 649, 'completion/reasoning_tokens': 28, 'reasoning_output_token_count': 28, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d680519f1d0>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! Thank you for reaching out, and I'm glad I could help. If you need anything else in the future, don't hesitate to get in touch. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! Thank you for reaching out, and I'm glad I could help. If you need anything else in the future, don't hesitate to get in touch. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! Thank you for reaching out, and I'm glad I could help. If you need anything else in the future, don't hesitate to get in touch. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='You', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"'re very\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' welcome! If', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' there', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"'s\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' nothing', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' else I', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' can help with', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=', I', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"'ll consider\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' this conversation', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' closed', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text='. Have a', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' great day!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 650, 'output_token_count': 68, 'total_token_count': 718, 'completion/reasoning_tokens': 39, 'reasoning_output_token_count': 39, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805e62960>\nrequest_info executor=None data=HandoffAgentUserRequest(agent_response=<agent_framework._types.AgentResponse object at 0x7d6805e627b0>)\nstatus executor=None data=None\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can help with, I'll consider this conversation closed. Have a great day!\", author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text='You', author=refund_agent), AgentResponseUpdate(text=\"'re very\", author=refund_agent), AgentResponseUpdate(text=' welcome! If', author=refund_agent), AgentResponseUpdate(text=' there', author=refund_agent), AgentResponseUpdate(text=\"'s\", author=refund_agent), AgentResponseUpdate(text=' nothing', author=refund_agent), AgentResponseUpdate(text=' else I', author=refund_agent), AgentResponseUpdate(text=' can help with', author=refund_agent), AgentResponseUpdate(text=', I', author=refund_agent), AgentResponseUpdate(text=\"'ll consider\", author=refund_agent), AgentResponseUpdate(text=' this conversation', author=refund_agent), AgentResponseUpdate(text=' closed', author=refund_agent), AgentResponseUpdate(text='. Have a', author=refund_agent), AgentResponseUpdate(text=' great day!', author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 650, 'output_token_count': 68, 'total_token_count': 718, 'completion/reasoning_tokens': 39, 'reasoning_output_token_count': 39, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805e62750>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can help with, I'll consider this conversation closed. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can help with, I'll consider this conversation closed. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can help with, I'll consider this conversation closed. Have a great day!\", author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None\nstarted executor=None data=None\nstatus executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=refund_agent data=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"You're very\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' welcome! If', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\" there's nothing\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' else I can', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' assist', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' with, I', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=\"'ll consider this\", author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' conversation closed.', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' Have a wonderful', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(text=' day!', author=refund_agent)\noutput executor=refund_agent data=AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 708, 'output_token_count': 75, 'total_token_count': 783, 'completion/reasoning_tokens': 46, 'reasoning_output_token_count': 46, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0}))\noutput executor=refund_agent data=<agent_framework._types.AgentResponseUpdate object at 0x7d6805246060>\nexecutor_completed executor=refund_agent data=[AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")]), AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can assist with, I'll consider this conversation closed. Have a wonderful day!\", author=refund_agent)]), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(author=refund_agent), AgentResponseUpdate(text=\"You're very\", author=refund_agent), AgentResponseUpdate(text=' welcome! If', author=refund_agent), AgentResponseUpdate(text=\" there's nothing\", author=refund_agent), AgentResponseUpdate(text=' else I can', author=refund_agent), AgentResponseUpdate(text=' assist', author=refund_agent), AgentResponseUpdate(text=' with, I', author=refund_agent), AgentResponseUpdate(text=\"'ll consider this\", author=refund_agent), AgentResponseUpdate(text=' conversation closed.', author=refund_agent), AgentResponseUpdate(text=' Have a wonderful', author=refund_agent), AgentResponseUpdate(text=' day!', author=refund_agent), AgentResponseUpdate(author=refund_agent, usage({'input_token_count': 708, 'output_token_count': 75, 'total_token_count': 783, 'completion/reasoning_tokens': 46, 'reasoning_output_token_count': 46, 'prompt/cached_tokens': 0, 'cache_read_input_token_count': 0})), <agent_framework._types.AgentResponseUpdate object at 0x7d6805244e00>]\nsuperstep_completed executor=None data=None\nsuperstep_started executor=None data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"Thanks, that is everything I needed for now. You're welcome to close this out.\")])\nexecutor_completed executor=return_agent data=None\nexecutor_invoked executor=triage_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can assist with, I'll consider this conversation closed. Have a wonderful day!\", author=refund_agent)])\nexecutor_completed executor=triage_agent data=None\nexecutor_invoked executor=order_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can assist with, I'll consider this conversation closed. Have a wonderful day!\", author=refund_agent)])\nexecutor_completed executor=order_agent data=None\nexecutor_invoked executor=return_agent data=AgentExecutorRequest(messages=[Message(text=\"You're very welcome! If there's nothing else I can assist with, I'll consider this conversation closed. Have a wonderful day!\", author=refund_agent)])\nexecutor_completed executor=return_agent data=None\nsuperstep_completed executor=None data=None\nstatus executor=None data=None"
+  }
+ ]
+}

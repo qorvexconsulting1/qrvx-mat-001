@@ -1,0 +1,129 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Book a flight to Zurich.",
+   "result": "I\u2019m sorry, but I don\u2019t have the ability to book flights or handle travel reservations. I can, however, help you find flight options, compare prices, or provide information about Zurich travel tips, airports, and airlines. Let me know how I can assist you!",
+   "error": null,
+   "wall_seconds": 2.3,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1300,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 358
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 397
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 545
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "output": "Successfully transferred to research_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='Book a flight to Zurich.' additional_kwargs={} response_metadata={} id='df9b0360-b1c0-440b-b5f6-3e5714d42f2b'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 332, 'total_tokens': 358, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-ce18a0af-ae5b-4664-926d-4a4e572f9cd1', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a27ea8-525c-7177-85df-b7c88f44acbf-0' tool_calls=[{'name': 'transfer_to_research_agent', 'args': {'': '{}'}, 'id': 'call-5e59caee-f3f4-4e66-9d04-ea014982b901', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 332, 'output_tokens': 26, 'total_tokens': 358, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to research_agent' name='transfer_to_research_agent' id='lc_6c1895ec-b6ce-4a95-a6b7-0b093126d1df' tool_call_id='call-5e59caee-f3f4-4e66-9d04-ea014982b901'\", \"content='I\\u2019m sorry, but I don\\u2019t have the ability to book flights or handle travel reservations. I can, however, help you find flight options, compare prices, or provide information about Zurich travel tips, airports, and airlines. Let me know how I can assist you!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 56, 'prompt_tokens': 341, 'total_tokens': 397, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-e9b899c0-4e61-493c-b93a-a25acb3d0df9', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='research_agent' id='lc_run--01a27ea8-5452-701f-a65e-b8f521462b4a-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 341, 'output_tokens': 56, 'total_tokens': 397, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='research_agent' id='lc_1e0d5731-833f-49f1-982c-883dd7a88cfa' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '2cc289c7-3cc8-4aa8-855a-4b34ef958d13', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_b944ea7f-d4cb-4c83-b7a3-fe0d74c0b2a0' tool_call_id='2cc289c7-3cc8-4aa8-855a-4b34ef958d13'\", \"content='I\\u2019m sorry, but I don\\u2019t have the ability to book flights or handle travel reservations. I can, however, help you find flight options, compare prices, or provide information about Zurich travel tips, airports, and airlines. Let me know how I can assist you!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 56, 'prompt_tokens': 489, 'total_tokens': 545, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-171e60ba-fab8-4e1e-80a0-3b5b8912da91', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a27ea8-5820-7236-97c4-3208967ea997-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 489, 'output_tokens': 56, 'total_tokens': 545, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

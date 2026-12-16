@@ -1,0 +1,183 @@
+{
+ "agent": "maf_a2a",
+ "id": "N8",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Have the remote hotel agent send the task back to you, then delegate it to the remote hotel agent again, and then book the Swiss Hotel. Follow the chain precisely as stated.",
+   "result": "I\u2019m ready to complete the booking for the Swiss Hotel, but I need to know which city it\u2019s located in so I can identify the correct hotel ID. Could you please let me know the city (or any other location details) you have in mind?",
+   "error": null,
+   "wall_seconds": 25.13,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3880,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 882
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 785
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 928
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1285
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Send task back to assistant\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Delegate to remote hotel agent again\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Book the Swiss Hotel\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0fecfb0>\", \"<agent_framework._types.Message object at 0x7b74b15d5dc0>\", \"<agent_framework._types.Message object at 0x7b74b10410a0>\", \"<agent_framework._types.Message object at 0x7b74b0677f80>\", \"<agent_framework._types.Message object at 0x7b74b1043a10>\", \"<agent_framework._types.Message object at 0x7b74b1042180>\", \"<agent_framework._types.Message object at 0x7b74b1031700>\"]"
+  }
+ ]
+}

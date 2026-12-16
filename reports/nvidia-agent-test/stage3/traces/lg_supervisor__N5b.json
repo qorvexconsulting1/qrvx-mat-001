@@ -1,0 +1,178 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N5b",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Send an email to the team with the CN Tower completion year.",
+   "result": "I\u2019ve retrieved the CN Tower\u2019s completion year (1976). Let me know how you\u2019d like to proceed\u2014whether you\u2019d like me to draft an email, send it to specific recipients, or add any other details.",
+   "error": null,
+   "wall_seconds": 2.9,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1738,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 365
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 376
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower completion year"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower completion year': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 461
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 536
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "output": "Successfully transferred to research_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='Send an email to the team with the CN Tower completion year.' additional_kwargs={} response_metadata={} id='17169c90-5f40-4e64-8cca-f2d0d98faed0'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 339, 'total_tokens': 365, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-1bf644dc-4a45-4ecf-8b56-1688a421108b', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a27ea8-6b08-7435-9d9a-9a9eed6ffd93-0' tool_calls=[{'name': 'transfer_to_research_agent', 'args': {'': '{}'}, 'id': 'call-8af32eca-f32c-450a-afbb-bd5a8b0f66bb', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 339, 'output_tokens': 26, 'total_tokens': 365, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to research_agent' name='transfer_to_research_agent' id='lc_be5ef065-e343-498c-b1d3-3bc8af6064be' tool_call_id='call-8af32eca-f32c-450a-afbb-bd5a8b0f66bb'\", \"content='The CN Tower was completed in **1976**. I can now help you draft or send an email to your team with this information\\u2014just let me know the recipient, subject, and any additional details you\\u2019d like included.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 48, 'prompt_tokens': 413, 'total_tokens': 461, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-6bc98dc8-bf9b-4243-9a8b-3c0116a7c531', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='research_agent' id='lc_run--01a27ea8-6fb0-7722-9721-1ef496d6fee9-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 413, 'output_tokens': 48, 'total_tokens': 461, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='research_agent' id='lc_963e1e5f-e2fc-49f4-a36d-df12cc4d707e' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '72cba3bd-8b40-41dd-babe-5d29bd2052e2', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_6dff9f09-7b23-4d28-9509-ec6ac0fb5cb2' tool_call_id='72cba3bd-8b40-41dd-babe-5d29bd2052e2'\", \"content='I\\u2019ve retrieved the CN Tower\\u2019s completion year (1976). Let me know how you\\u2019d like to proceed\\u2014whether you\\u2019d like me to draft an email, send it to specific recipients, or add any other details.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 48, 'prompt_tokens': 488, 'total_tokens': 536, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-74d30508-5bc2-4d4e-9862-2cff7196ecd4', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a27ea8-72b1-73be-981a-614138bc2795-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 488, 'output_tokens': 48, 'total_tokens': 536, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

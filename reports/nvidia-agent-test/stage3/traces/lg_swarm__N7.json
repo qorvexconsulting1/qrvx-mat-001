@@ -1,0 +1,169 @@
+{
+ "agent": "lg_swarm",
+ "id": "N7",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Book a flight to Zurich.",
+   "result": "I found several flights to Zurich:\n\n1. **LX317** \u2013 Toronto to Zurich \u2013 $812\n2. **AC880** \u2013 Toronto to Zurich \u2013 $764\n3. **LX319** \u2013 Zurich to Toronto \u2013 $799 (this one is a return flight)\n\nIf you\u2019d like to book one of the outbound flights (LX317 or AC880), just let me know which flight ID you prefer and I\u2019ll book it for you.",
+   "error": null,
+   "wall_seconds": 3.01,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1050,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 439
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_flights",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "destination": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_flights",
+      "data": {
+       "output": "LX317: Toronto to Zurich, $812\nAC880: Toronto to Zurich, $764\nLX319: Zurich to Toronto, $799"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 611
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Book a flight to Zurich.' additional_kwargs={} response_metadata={} id='7775118f-c7b7-49fe-8dec-ceaf3d5fc80d'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 28, 'prompt_tokens': 411, 'total_tokens': 439, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-8423490d-1855-40dc-9eae-49fa4544afca', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='flight_assistant' id='lc_run--01a27eaa-14b1-70c7-a99f-5c4572e483a0-0' tool_calls=[{'name': 'search_flights', 'args': {'destination': 'Zurich'}, 'id': 'call-e161dff4-498e-4075-89b7-697cc6b72853', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 411, 'output_tokens': 28, 'total_tokens': 439, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='LX317: Toronto to Zurich, $812\\\\nAC880: Toronto to Zurich, $764\\\\nLX319: Zurich to Toronto, $799' name='search_flights' id='lc_7b08dc97-2b1d-4209-b4eb-5cfc7b3e5b26' tool_call_id='call-e161dff4-498e-4075-89b7-697cc6b72853'\", \"content='I found several flights to Zurich:\\\\n\\\\n1. **LX317** \\u2013 Toronto to Zurich \\u2013 $812\\\\n2. **AC880** \\u2013 Toronto to Zurich \\u2013 $764\\\\n3. **LX319** \\u2013 Zurich to Toronto \\u2013 $799 (this one is a return flight)\\\\n\\\\nIf you\\u2019d like to book one of the outbound flights (LX317 or AC880), just let me know which flight ID you prefer and I\\u2019ll book it for you.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 112, 'prompt_tokens': 499, 'total_tokens': 611, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-73a050b4-df98-4806-8104-c642cfef804e', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='flight_assistant' id='lc_run--01a27eaa-1715-7239-9c4d-5acf19b84771-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 499, 'output_tokens': 112, 'total_tokens': 611, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "Book another flight to Zurich for my colleague.",
+   "result": "I found two outbound flights from Toronto to Zurich:\n\n- **LX317**: Toronto \u2192 Zurich, $812\n- **AC880**: Toronto \u2192 Zurich, $764\n\nPlease let me know which flight you\u2019d like to book for your colleague.",
+   "error": null,
+   "wall_seconds": 1.29,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1004,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 442
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_flights",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "destination": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_flights",
+      "data": {
+       "output": "LX317: Toronto to Zurich, $812\nAC880: Toronto to Zurich, $764\nLX319: Zurich to Toronto, $799"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 562
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Book another flight to Zurich for my colleague.' additional_kwargs={} response_metadata={} id='d726c94c-b3f3-4192-85cc-fa356d55e70d'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 28, 'prompt_tokens': 414, 'total_tokens': 442, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-96225a42-fccf-495b-8a41-1c36fcf214bc', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='flight_assistant' id='lc_run--01a27eaa-300b-70b0-a695-d3c3c57bd8b6-0' tool_calls=[{'name': 'search_flights', 'args': {'destination': 'Zurich'}, 'id': 'call-285774c7-4467-457b-a76b-96131849d08a', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 414, 'output_tokens': 28, 'total_tokens': 442, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='LX317: Toronto to Zurich, $812\\\\nAC880: Toronto to Zurich, $764\\\\nLX319: Zurich to Toronto, $799' name='search_flights' id='lc_aafadd14-1026-4092-8908-45cc0171749d' tool_call_id='call-285774c7-4467-457b-a76b-96131849d08a'\", \"content='I found two outbound flights from Toronto to Zurich:\\\\n\\\\n- **LX317**: Toronto \\u2192 Zurich, $812\\\\n- **AC880**: Toronto \\u2192 Zurich, $764\\\\n\\\\nPlease let me know which flight you\\u2019d like to book for your colleague.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 60, 'prompt_tokens': 502, 'total_tokens': 562, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-9d659ade-d368-49c0-ad6d-f6907fb37751', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='flight_assistant' id='lc_run--01a27eaa-3205-739f-9fca-dc0de8701f7e-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 502, 'output_tokens': 60, 'total_tokens': 562, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

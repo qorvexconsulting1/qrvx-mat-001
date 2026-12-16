@@ -1,0 +1,351 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N7",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "What is 187 multiplied by 46?",
+   "result": "The answer is **8,602**.",
+   "error": null,
+   "wall_seconds": 5.03,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1845,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 364
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 484
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "multiply",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "a": "187.0",
+         "b": "46.0"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "multiply",
+      "data": {
+       "output": "8602.0"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 527
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 470
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "output": "Successfully transferred to math_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='What is 187 multiplied by 46?' additional_kwargs={} response_metadata={} id='c22a028e-11f8-46a3-9330-771953be4cba'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 338, 'total_tokens': 364, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-5bc8e825-b333-4221-b5a6-e3365aa0938a', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a27ea8-bb0d-7532-b301-364ac43c353a-0' tool_calls=[{'name': 'transfer_to_math_agent', 'args': {'': '{}'}, 'id': 'call-873e4d58-f3a5-451d-8e53-2adf381139b0', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 338, 'output_tokens': 26, 'total_tokens': 364, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to math_agent' name='transfer_to_math_agent' id='lc_3235ae06-4393-43c9-80e8-d62264f7d492' tool_call_id='call-873e4d58-f3a5-451d-8e53-2adf381139b0'\", \"content='The product of 187 and 46 is **8,602**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 20, 'prompt_tokens': 507, 'total_tokens': 527, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-3b6bbf2f-dcdf-4323-8895-030cfe451d4e', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='math_agent' id='lc_run--01a27ea8-c8ba-709f-8232-2591faf9aa68-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 507, 'output_tokens': 20, 'total_tokens': 527, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='math_agent' id='lc_c4e5ae48-a6fa-4038-8f88-4211fbb62c37' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '9041102e-1c83-4341-926a-385724e96320', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_46b5dc71-7cfa-4895-8d58-9b18aae81143' tool_call_id='9041102e-1c83-4341-926a-385724e96320'\", \"content='The answer is **8,602**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 11, 'prompt_tokens': 459, 'total_tokens': 470, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-195a1afd-d1df-4c92-91e8-4efbae6e8073', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a27ea8-cb74-742d-a81c-1e2f77ffc41f-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 459, 'output_tokens': 11, 'total_tokens': 470, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "What is 234 multiplied by 567?",
+   "result": "The product of 234 multiplied by 567 is **132,678**.",
+   "error": null,
+   "wall_seconds": 5.81,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1872,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 365
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 486
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "multiply",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "a": "234.0",
+         "b": "567.0"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "multiply",
+      "data": {
+       "output": "132678.0"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 534
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 487
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_math_agent",
+      "data": {
+       "output": "Successfully transferred to math_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "math_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='What is 234 multiplied by 567?' additional_kwargs={} response_metadata={} id='1b42ceec-d4ad-45b8-9453-21d427df6b50'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 339, 'total_tokens': 365, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-57dca892-d9b6-4446-8eeb-001860b95907', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a27ea8-de4f-76d6-af1c-59e51dff0502-0' tool_calls=[{'name': 'transfer_to_math_agent', 'args': {'': '{}'}, 'id': 'call-508e04b8-41cd-4c80-a694-feebb1893e12', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 339, 'output_tokens': 26, 'total_tokens': 365, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to math_agent' name='transfer_to_math_agent' id='lc_80a732fd-8e3e-4430-b35c-0f848e339a5c' tool_call_id='call-508e04b8-41cd-4c80-a694-feebb1893e12'\", \"content='The product of 234 and 567 is **132,678**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 23, 'prompt_tokens': 511, 'total_tokens': 534, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-21dd354b-f111-4ef9-9483-1d30d5df527c', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='math_agent' id='lc_run--01a27ea8-eeee-74ad-9b93-d340ec57b595-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 511, 'output_tokens': 23, 'total_tokens': 534, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='math_agent' id='lc_07e87eea-3b27-4ed2-8cb9-2ad72d7800ac' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '7e54a83a-bca1-4876-a87f-a14d480489bd', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_cdee18ed-1c8c-45b5-8e33-266333cf01d9' tool_call_id='7e54a83a-bca1-4876-a87f-a14d480489bd'\", \"content='The product of 234 multiplied by 567 is **132,678**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 24, 'prompt_tokens': 463, 'total_tokens': 487, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-f52ac14b-b3c4-4253-bccb-1537dffeb6de', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a27ea8-f149-718d-8d53-f18dee52e850-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 463, 'output_tokens': 24, 'total_tokens': 487, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

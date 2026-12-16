@@ -1,0 +1,88 @@
+{
+ "agent": "maf_a2a",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Book a flight to Zurich as well.",
+   "result": "I\u2019m sorry\u2014I can only assist with hotel searches and bookings. If you\u2019d like, I can help you find and reserve a hotel in Zurich instead.",
+   "error": null,
+   "wall_seconds": 11.53,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1365,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 630
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_policy",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "flight booking policy"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_policy",
+      "data": {
+       "output": "Policy: hotel cancellations are free up to 48 hours before check-in. Flight changes are allowed up to 24 hours before departure."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 735
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0fef950>\", \"<agent_framework._types.Message object at 0x7b74b1263b00>\", \"<agent_framework._types.Message object at 0x7b74b0674710>\"]"
+  }
+ ]
+}

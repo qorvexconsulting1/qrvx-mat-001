@@ -1,0 +1,39 @@
+{
+ "agent": "lg_swarm",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Book a rental car in Zurich as well.",
+   "result": "I\u2019m sorry, but I can only help with flight\u2011related tasks (searching and booking flights). For rental cars or any hotel\u2011related requests, please let me know and I\u2019ll transfer you to the hotel assistant who can take care of those arrangements.",
+   "error": null,
+   "wall_seconds": 1.11,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 467,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 467
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Book a rental car in Zurich as well.' additional_kwargs={} response_metadata={} id='a69ad690-5c45-4b18-9502-3d2a12b0a2ce'\", \"content='I\\u2019m sorry, but I can only help with flight\\u2011related tasks (searching and booking flights). For rental cars or any hotel\\u2011related requests, please let me know and I\\u2019ll transfer you to the hotel assistant who can take care of those arrangements.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 53, 'prompt_tokens': 414, 'total_tokens': 467, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-3714191c-94d7-4d0a-b507-431fb25249af', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='flight_assistant' id='lc_run--01a27ea9-ba8e-754f-9e8d-980d42b387e7-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 414, 'output_tokens': 53, 'total_tokens': 467, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "agent": "maf_a2a",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "I need a hotel in Zurich. Please search for hotels there and book a suitable one.",
+   "result": "I've searched for hotels in Zurich and booked a suitable option for you.\n\n**Booking confirmed:**  \n- **Hotel:** Zurich Budget Inn (Hotel\u202fH3)  \n- **Location:** Zurich  \n\nYou\u2019re all set for your stay! If you need any additional details (check\u2011in/out times, amenities, or anything else), just let me know.",
+   "error": null,
+   "wall_seconds": 28.32,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 429,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1199,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 560
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H3"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H3 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 639
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Search for hotels in Zurich and book a suitable one.\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0f8f320>\", \"<agent_framework._types.Message object at 0x7b74b1298170>\", \"<agent_framework._types.Message object at 0x7b74b0f8eb70>\"]"
+  }
+ ]
+}

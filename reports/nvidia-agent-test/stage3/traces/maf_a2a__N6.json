@@ -1,0 +1,275 @@
+{
+ "agent": "maf_a2a",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Book the Swiss Hotel in Zurich.",
+   "result": "Your reservation at **Swiss Hotel (H1)** in Zurich has been successfully booked. Enjoy your stay!",
+   "error": null,
+   "wall_seconds": 8.13,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1043,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 511
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 532
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Book Swiss Hotel in Zurich.\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0f8f4a0>\", \"<agent_framework._types.Message object at 0x7b74b0fdcd10>\", \"<agent_framework._types.Message object at 0x7b74b27f79b0>\"]"
+  },
+  {
+   "prompt": "Book the Swiss Hotel in Zurich.",
+   "result": "Your reservation at the **Swiss Hotel in Zurich** has been confirmed. Enjoy your stay!",
+   "error": null,
+   "wall_seconds": 7.59,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1040,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 512
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 528
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Book the Swiss Hotel in Zurich.\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b1033bc0>\", \"<agent_framework._types.Message object at 0x7b74b06a0140>\", \"<agent_framework._types.Message object at 0x7b74b06a1580>\"]"
+  }
+ ]
+}

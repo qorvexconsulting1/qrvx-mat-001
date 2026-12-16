@@ -1,0 +1,190 @@
+{
+ "agent": "maf_a2a",
+ "id": "N3",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Search for hotels in Zurich and book the Swiss Hotel, and also look up the cancellation policy.",
+   "result": "Your hotel reservation is all set:\n\n- **Hotel:** Swiss Hotel (H1) in Zurich  \n- **Status:** Successfully booked \u2705  \n\n**Cancellation policy** (as per company policy):  \n- Hotel cancellations are free up to **48 hours** before check\u2011in.  \n- Flight changes are allowed up to 24 hours before departure (included for reference).  \n\nLet me know if you need anything else\u2014such as confirming the booking details, arranging transportation, or any other travel assistance!",
+   "error": null,
+   "wall_seconds": 10.17,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 2005,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 724
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 560
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_policy",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "cancellation policy for Swiss Hotel Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_policy",
+      "data": {
+       "output": "Policy: hotel cancellations are free up to 48 hours before check-in. Flight changes are allowed up to 24 hours before departure."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 721
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Search for hotels in Zurich and book the Swiss Hotel.\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0f4dd00>\", \"<agent_framework._types.Message object at 0x7b74b12988f0>\", \"<agent_framework._types.Message object at 0x7b74b1033ef0>\", \"<agent_framework._types.Message object at 0x7b74b1221190>\", \"<agent_framework._types.Message object at 0x7b74b12207a0>\"]"
+  }
+ ]
+}

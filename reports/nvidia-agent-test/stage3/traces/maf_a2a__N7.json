@@ -1,0 +1,173 @@
+{
+ "agent": "maf_a2a",
+ "id": "N7",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Book the Swiss Hotel in Zurich.",
+   "result": "Your booking for the **Swiss Hotel** in Zurich has been confirmed (Hotel ID: H1). Enjoy your stay!",
+   "error": null,
+   "wall_seconds": 12.07,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1078,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 511
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "remote_hotel_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 567
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "input": "{\"task\": \"Book Swiss Hotel in Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "HotelSearchAndBook",
+      "data": {
+       "output": "delegated over A2A"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "a2a_coordinator"
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b1032240>\", \"<agent_framework._types.Message object at 0x7b74b06a11c0>\", \"<agent_framework._types.Message object at 0x7b74b27f79b0>\"]"
+  },
+  {
+   "prompt": "Book another hotel in Zurich for my colleague.",
+   "result": "I\u2019m happy to book a hotel in Zurich for your colleague. To make sure I find the right option, could you please provide a few details:\n\n- **Travel dates** (check\u2011in and check\u2011out)  \n- **Number of rooms/guests**  \n- **Preferred price range** (or budget per night)  \n- **Any specific preferences** (e.g., star rating, neighborhood, amenities, accessible rooms, etc.)\n\nOnce I have those, I\u2019ll pass the full request to the hotel\u2011search and booking agent.",
+   "error": null,
+   "wall_seconds": 8.08,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 796,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 796
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0fb4e90>\"]"
+  }
+ ]
+}

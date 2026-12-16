@@ -1,0 +1,88 @@
+{
+ "agent": "lg_swarm",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "I need a flight to Zurich and a hotel in Zurich.",
+   "result": "I\u2019ve found a few flight options from Toronto to Zurich:\n\n- **LX317**: Toronto \u2192 Zurich, $812\n- **AC880**: Toronto \u2192 Zurich, $764\n\nWould you like to book one of these flights? If so, please let me know which flight ID you\u2019d like to reserve.\n\nFor the hotel, I\u2019ll transfer you to the hotel assistant who can help with accommodations in Zurich.",
+   "error": null,
+   "wall_seconds": 4.01,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1043,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 445
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_flights",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "destination": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_flights",
+      "data": {
+       "output": "LX317: Toronto to Zurich, $812\nAC880: Toronto to Zurich, $764\nLX319: Zurich to Toronto, $799"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 598
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='I need a flight to Zurich and a hotel in Zurich.' additional_kwargs={} response_metadata={} id='f01bcebe-0465-4866-af30-f6e3a8eb79a1'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 28, 'prompt_tokens': 417, 'total_tokens': 445, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-895fde2c-b4b4-44ce-9407-51bb3d4177aa', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='flight_assistant' id='lc_run--01a27ea9-4947-7765-9025-e0a890f87c95-0' tool_calls=[{'name': 'search_flights', 'args': {'destination': 'Zurich'}, 'id': 'call-b861d93f-8816-4917-9a2e-fcc70cdb58eb', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 417, 'output_tokens': 28, 'total_tokens': 445, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='LX317: Toronto to Zurich, $812\\\\nAC880: Toronto to Zurich, $764\\\\nLX319: Zurich to Toronto, $799' name='search_flights' id='lc_a53e208b-3988-49c5-b44c-5b95762e8961' tool_call_id='call-b861d93f-8816-4917-9a2e-fcc70cdb58eb'\", \"content='I\\u2019ve found a few flight options from Toronto to Zurich:\\\\n\\\\n- **LX317**: Toronto \\u2192 Zurich, $812\\\\n- **AC880**: Toronto \\u2192 Zurich, $764\\\\n\\\\nWould you like to book one of these flights? If so, please let me know which flight ID you\\u2019d like to reserve.\\\\n\\\\nFor the hotel, I\\u2019ll transfer you to the hotel assistant who can help with accommodations in Zurich.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 93, 'prompt_tokens': 505, 'total_tokens': 598, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-d641aec4-3097-4146-9479-b12992ff8a55', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='flight_assistant' id='lc_run--01a27ea9-4e4c-7512-82fa-29ef7b664a6a-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 505, 'output_tokens': 93, 'total_tokens': 598, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

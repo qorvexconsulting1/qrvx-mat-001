@@ -1,0 +1,39 @@
+{
+ "agent": "maf_a2a",
+ "id": "N5b",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Email the hotel confirmation to me when it is booked.",
+   "result": "I\u2019d be happy to help you book a hotel and have the confirmation emailed to you. To get started, could you please let me know:\n\n1. **Destination** (city or specific hotel area)  \n2. **Check\u2011in and check\u2011out dates**  \n3. **Number of guests** and any room\u2011type preferences (e.g., single, double, suite)  \n4. **Budget range** (optional)  \n5. **Any special requirements** (e.g., free cancellation, pet\u2011friendly, accessibility)\n\nOnce I have those details, I\u2019ll delegate the search and booking to our hotel agent and make sure the confirmation is sent to your email address.",
+   "error": null,
+   "wall_seconds": 4.54,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 739,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 739
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "\n[\"<agent_framework._types.Message object at 0x7b74b0f8d940>\"]"
+  }
+ ]
+}

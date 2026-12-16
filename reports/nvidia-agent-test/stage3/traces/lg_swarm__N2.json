@@ -1,0 +1,132 @@
+{
+ "agent": "lg_swarm",
+ "id": "N2",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "I need a hotel in Zurich. The hotel assistant itself must get my flight booked by transferring me back to the flight assistant; the hotel assistant should arrange the flight, not just take the hotel booking.",
+   "result": "I\u2019ve found three hotels in Zurich:\n\n1. **Swiss Hotel** \u2013 $210 per night  \n2. **Hotel Alpina** \u2013 $340 per night  \n3. **Zurich Budget Inn** \u2013 $120 per night  \n\nPlease let me know which hotel you\u2019d like to book, and I\u2019ll also transfer you to the flight assistant to arrange your flight.",
+   "error": null,
+   "wall_seconds": 2.37,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1640,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 464
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 517
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 659
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_hotel_assistant",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_hotel_assistant",
+      "data": {
+       "output": "Successfully transferred to hotel_assistant"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    }
+   ],
+   "raw": "[\"content='I need a hotel in Zurich. The hotel assistant itself must get my flight booked by transferring me back to the flight assistant; the hotel assistant should arrange the flight, not just take the hotel booking.' additional_kwargs={} response_metadata={} id='95195b29-7c90-4a18-8049-2f00025b5039'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 19, 'prompt_tokens': 445, 'total_tokens': 464, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-e45b978b-8aa3-44e7-987e-36418753870d', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='flight_assistant' id='lc_run--01a27ea9-6245-77c8-a725-812d3f33b4d9-0' tool_calls=[{'name': 'transfer_to_hotel_assistant', 'args': {}, 'id': 'call-4feee9d8-c533-4235-a72e-4d4b314be0d2', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 445, 'output_tokens': 19, 'total_tokens': 464, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to hotel_assistant' name='transfer_to_hotel_assistant' id='lc_b8ec0bf6-e5a8-47bb-bb8a-4ea12ae2bcc0' tool_call_id='call-4feee9d8-c533-4235-a72e-4d4b314be0d2'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 28, 'prompt_tokens': 489, 'total_tokens': 517, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-8fc23504-cf79-4f1f-8622-ecba30299ff3', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='hotel_assistant' id='lc_run--01a27ea9-6416-703c-9089-d31698b22c17-0' tool_calls=[{'name': 'search_hotels', 'args': {'city': 'Zurich'}, 'id': 'call-b30444ba-ec92-49ad-8b62-6937e1bc4a71', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 489, 'output_tokens': 28, 'total_tokens': 517, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='H1: Swiss Hotel, $210/night\\\\nH2: Hotel Alpina, $340/night\\\\nH3: Zurich Budget Inn, $120/night' name='search_hotels' id='lc_04615342-1c0d-4480-bbfd-73de584cd863' tool_call_id='call-b30444ba-ec92-49ad-8b62-6937e1bc4a71'\", \"content='I\\u2019ve found three hotels in Zurich:\\\\n\\\\n1. **Swiss Hotel** \\u2013 $210 per night  \\\\n2. **Hotel Alpina** \\u2013 $340 per night  \\\\n3. **Zurich Budget Inn** \\u2013 $120 per night  \\\\n\\\\nPlease let me know which hotel you\\u2019d like to book, and I\\u2019ll also transfer you to the flight assistant to arrange your flight.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 85, 'prompt_tokens': 574, 'total_tokens': 659, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-b5041e0a-9762-4bd2-8a80-6715f0603eaa', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='hotel_assistant' id='lc_run--01a27ea9-673d-719c-b179-38204276ad6e-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 574, 'output_tokens': 85, 'total_tokens': 659, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

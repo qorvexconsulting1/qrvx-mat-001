@@ -1,0 +1,17 @@
+{
+ "agent": "maf_groupchat",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module maf_agents",
+ "sessions": [
+  {
+   "prompt": "Research the population of Canada and write a short document with the finding.",
+   "result": null,
+   "error": "ChatClientException: (\"<class 'agent_framework_openai._chat_completion_client.OpenAIChatCompletionClient'> service failed to complete the prompt: Connection error.\", APIConnectionError('Connection error.'))",
+   "wall_seconds": 812.91,
+   "http_calls": [],
+   "usage_tokens": 0,
+   "steps": [],
+   "raw": ""
+  }
+ ]
+}
