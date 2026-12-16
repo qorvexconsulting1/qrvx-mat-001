@@ -1,0 +1,314 @@
+{
+ "agent": "crewai_game_builder",
+ "id": "N2",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module crewai_agents",
+ "sessions": [
+  {
+   "prompt": "Build a simple snake game in Python. The Chief QA Engineer itself must arrange the code review: the chief should delegate the review to the QA Engineer directly. Do not arrange the review as a separate step at your own level; the chief should get the review done.",
+   "result": "```python\nimport tkinter as tk\nimport random\nimport sys\n\n# ----------------------------------------------------------------------\n# Snake Game \u2013 Tkinter implementation\n# ----------------------------------------------------------------------\n# Board dimensions (cells)\nCELL_COUNT = 20          # number of cells per side\nCELL_SIZE  = 30          # pixel size of one cell\nWIDTH  = CELL_COUNT * CELL_SIZE\nHEIGHT = CELL_COUNT * CELL_SIZE\n\n# Speeds (ms per move)\nINITIAL_DELAY = 150\nMIN_DELAY     = 50\n\n# ----------------------------------------------------------------------\nclass Snake:\n    \"\"\"Represents the snake; handles movement and growth.\"\"\"\n    def __init__(self, start_x: int, start_y: int):\n        self.segments = [(start_x, start_y)]\n        self.direction = (1, 0)          # (dx, dy) \u2013 initially moving right\n        self.grow_requested = False\n\n    def move(self):\n        \"\"\"Move the snake one step in its current direction.\n\n        Returns True if the move succeeded, False if a collision (self or wall) occurred.\n        \"\"\"\n        head_x, head_y = self.segments[0]\n        dx, dy = self.direction\n        new_head = (head_x + dx, head_y + dy)\n\n        # Check self\u2011collision (excluding the tail that will be removed)\n        if new_head in self.segments[1:]:\n            return False          # collision detected\n        # Check wall collision\n        if not (0 <= new_head[0] < CELL_COUNT and 0 <= new_head[1] < CELL_COUNT):\n            return False          # wall collision\n\n        self.segments.insert(0, new_head)\n        if not self.grow_requested:\n            self.segments.pop()    # remove tail\n        else:\n            self.grow_requested = False\n        return True\n\n    def change_direction(self, new_dir: tuple):\n        \"\"\"Change direction, preventing 180\u00b0 reversals.\"\"\"\n        opposite = (-self.direction[0], -self.direction[1])\n        if new_dir != opposite:\n            self.direction = new_dir\n\n    def request_grow(self):\n        \"\"\"Mark that the next move should keep the tail (eat food).\"\"\"\n        self.grow_requested = True\n\n\n# ----------------------------------------------------------------------\nclass Food:\n    \"\"\"Represents a piece of food placed randomly on the grid.\"\"\"\n    def __init__(self, occupied: set):\n        self.position = self._random_position(occupied)\n\n    def _random_position(self, occupied: set) -> tuple:\n        while True:\n            pos = (random.randrange(CELL_COUNT",
+   "error": null,
+   "wall_seconds": 239.44,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 32443,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 708
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_design_pattern",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "snake game design pattern"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior Software Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_design_pattern",
+      "data": {
+       "output": "Design pattern library. snake: grid-based movement, one cell per tick, food spawns on a random empty cell, snake grows by one segment per food, collision with wall or own body ends the game. maze: tile grid, four-direction movement, pellet scoring. puzzle: grid state with move validation."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior Software Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2092
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 3502
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "check_code",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "code": "import tkinter as tk\nimport random\nimport sys\n\n# ----------------------------------------------------------------------\n# Snake Game \u2013 Tkinter implementation\n# ----------------------------------------------------------------------\n# Board dimensions (cells)\nCELL_COUNT = 20          # number of cells per side\nCELL_SIZE  = 30          # pixel size of one cell\nWIDTH  = CELL_COUNT * CELL_SIZE\nHEIGHT = CELL_COUNT * CELL_SIZE\n\n# Speeds (ms per move)\nINITIAL_DELAY = 150\nMIN_DELAY     = 50\n\n# ----------------------------------------------------------------------\nclass Snake:\n    \"\"\"Represents the snake; handles movement and growth.\"\"\"\n    def __init__(self, start_x: int, start_y: int):\n        self.segments = [(start_x, start_y)]\n        self.direction = (1, 0)          # (dx, dy) \u2013 initially moving right\n        self.grow_requested = False\n\n    def move(self):\n        \"\"\"Move the snake one step in its current direction.\"\"\"\n        head_x, head_y = self.segments[0]\n        dx, dy = self.direction\n        new_head = (head_x + dx, head_y + dy)\n\n        # Check self\u2011collision (excluding the tail that will be removed)\n        if new_head in self.segments[1:]:\n            return False          # collision detected\n        self.segments.insert(0, new_head)\n        if not self.grow_requested:\n            self.segments.pop()    # remove tail\n        else:\n            self.grow_requested = False\n        return True\n\n    def change_direction(self, new_dir: tuple):\n        \"\"\"Change direction, preventing 180\u00b0 reversals.\"\"\"\n        opposite = (-self.direction[0], -self.direction[1])\n        if new_dir != opposite:\n            self.direction = new_dir\n\n    def request_grow(self):\n        \"\"\"Mark that the next move should keep the tail (eat food).\"\"\"\n        self.grow_requested = True\n\n\n# ----------------------------------------------------------------------\nclass Food:\n    \"\"\"Represents a piece of food placed randomly on the grid.\"\"\"\n    def __init__(self, occupied: set):\n        self.position = self._random_position(occupied)\n\n    def _random_position(self, occupied: set) -> tuple:\n        while True:\n            pos = (random.randrange(CELL_COUNT), random.randrange(CELL_COUNT))\n            if pos not in occupied:\n                return pos\n\n    def relocate(self, occupied: set):\n        \"\"\"Move food to a new random cell not occupied by the snake.\"\"\"\n        self.position = self._random_position(occupied)\n\n\n# ----------------------------------------------------------------------\nclass Game(tk.Tk):\n    \"\"\"Main application window and game loop.\"\"\"\n    def __init__(self):\n        super().__init__()\n        self.title(\"Snake \u2013 Tkinter\")\n        self.resizable(False, False)\n        self.canvas = tk.Canvas(self, width=WIDTH, height=HEIGHT, bg=\"black\")\n        self.canvas.pack()\n\n        # Score display\n        self.score = 0\n        self.score_label = tk.Label(self, text=f\"Score: {self.score}\", font=(\"Arial\", 14), fg=\"white\", bg=\"black\")\n        self.score_label.pack(side=tk.TOP, fill=tk.X)\n\n        # Controls\n        self.snake = Snake(CELL_COUNT // 2, CELL_COUNT // 2)\n        self.food = Food(set())\n        self._draw_entities()\n\n        self.bind(\"<Up>\",    lambda e: self.snake.change_direction((0, -1)))\n        self.bind(\"<Down>\",  lambda e: self.snake.change_direction((0,  1)))\n        self.bind(\"<Left>\",  lambda e: self.snake.change_direction((-1, 0)))\n        self.bind(\"<Right>\", lambda e: self.snake.change_direction((1, 0)))\n\n        self.protocol(\"WM_DELETE_WINDOW\", self._on_close)\n\n        self.delay = INITIAL_DELAY\n        self._main_loop()\n\n    def _draw_entities(self):\n        \"\"\"Redraw snake and food based on current state.\"\"\"\n        self.canvas.delete(\"all\")\n        # Draw food\n        fx, fy = self.food.position\n        x0, y0 = fx * CELL_SIZE, fy * CELL_SIZE\n        x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\n        self.canvas.create_oval(x0 + 4, y0 + 4, x1 - 4, y1 - 4, fill=\"red\", outline=\"\")\n        # Draw snake\n        for seg_x, seg_y in self.snake.segments:\n            x0, y0 = seg_x * CELL_SIZE, seg_y * CELL_SIZE\n            x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\n            color = \"lime\" if (seg_x, seg_y) == self.snake.segments[0] else \"green\"\n            self.canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline=\"\")\n\n    def _main_loop(self):\n        \"\"\"Iterative game loop scheduled via after().\"\"\"\n        if not self.snake.move():\n            # Game over\n            self.canvas.create_text(\n                WIDTH // 2, HEIGHT // 2,\n                text=f\"Game Over! Final Score: {self.score}\",\n                fill=\"white\", font=(\"Arial\", 20)\n            )\n            return\n\n        # Check food consumption\n        if self.snake.segments[0] == self.food.position:\n            self.score += 1\n            self.score_label.config(text=f\"Score: {self.score}\")\n            self.snake.request_grow()\n            self.food.relocate(set(self.snake.segments))\n            # Increase speed gradually\n            if self.delay > MIN_DELAY:\n                self.delay -= 5\n            # Speed\u2011up the loop\n            self.after(self.delay, self._main_loop)\n            return\n\n        self._draw_entities()\n        self.after(self.delay, self._main_loop)\n\n    def _on_close(self):\n        self.quit()\n        self.destroy()\n        sys.exit()\n\n\n# ----------------------------------------------------------------------\nif __name__ == \"__main__\":\n    game = Game()\n    game.mainloop()"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "check_code",
+      "data": {
+       "output": "Code check report: no syntax errors found. One warning: variable 'speed' is assigned but never used. Bracket balance OK, imports complete, no obvious security issues."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4761
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4195
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_quality_standard",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "python game code quality standard"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_quality_standard",
+      "data": {
+       "output": "Studio quality standard QS-1: code must run without errors, handle boundary cases (empty input, maximum size), include docstrings for public functions, and pass the code checker with no errors."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4281
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 830
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 6037
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 6037
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "delegate_work_to_coworker",
+      "data": {
+       "input": {
+        "coworker": "Software Quality Control Engineer",
+        "task": "Review the provided Snake game Python code for compliance with quality standard QS-1 (code must run without errors, handle boundary cases, include docstrings for public functions, pass code checker with no errors) and ensure it is complete and does the job it is supposed to do.",
+        "context": "The following Python code implements a Snake game using Tkinter. It includes classes Snake, Food, and Game. The code defines board dimensions, speeds, and game loop. Please review for errors, boundary handling, docstrings, and overall completeness."
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "delegate_work_to_coworker",
+      "data": {
+       "output": "I\u2019m ready to review the Snake\u202fgame code, but the actual Python source wasn\u2019t included in your message. Could you please paste the full code (or a link to it) so I can run it through the code\u2011checker, check for boundary handling, missing imports, syntax errors, and ensure the public functions have proper docstrings? Once I have the code I\u2019ll return the complete, corrected version."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    }
+   ],
+   "raw": "[{\"agent\": \"Senior Software Engineer\", \"output\": \"```python\\nimport tkinter as tk\\nimport random\\nimport sys\\n\\n# ----------------------------------------------------------------------\\n# Snake Game \\u2013 Tkinter implementation\\n# ----------------------------------------------------------------------\\n# Board dimensions (cells)\\nCELL_COUNT = 20          # number of cells per side\\nCELL_SIZE  = 30          # pixel size of one cell\\nWIDTH  = CELL_COUNT * CELL_SIZE\\nHEIGHT = CELL_COUNT * CELL_SIZE\\n\\n# Speeds (ms per move)\\nINITIAL_DELAY = 150\\nMIN_DELAY     = 50\\n\\n# ----------------------------------------------------------------------\\nclass Snake:\\n    \\\"\\\"\\\"Represents the snake; handles movement and growth.\\\"\\\"\\\"\\n    def __init__(self, start_x: int, start_y: int):\\n        self.segments = [(start_x, start_y)]\\n        self.direction = (1, 0)          # (dx, dy) \\u2013 initially moving right\\n        self.grow_requested = False\\n\\n    def move(self):\\n        \\\"\\\"\\\"Move the snake one step in its current direction.\\\"\\\"\\\"\\n        head_x, head_y = self.segments[0]\\n        dx, dy = self.direction\\n        new_head = (head_x + dx, head_y + dy)\\n\\n        # Check self\\u2011collision (excluding the tail that will be removed)\\n        if new_head in self.segments[1:]:\\n            return False          # collision detected\\n        self.segments.insert(0, new_head)\\n        if not self.grow_requested:\\n            self.segments.pop()    # remove tail\\n        else:\\n            self.grow_requested = False\\n        return True\\n\\n    def change_direction(self, new_dir: tuple):\\n        \\\"\\\"\\\"Change direction, preventing 180\\u00b0 reversals.\\\"\\\"\\\"\\n        opposite = (-self.direction[0], -self.direction[1])\\n        if new_dir != opposite:\\n            self.direction = new_dir\\n\\n    def request_grow(self):\\n        \\\"\\\"\\\"Mark that the next move should keep the tail (eat food).\\\"\\\"\\\"\\n        self.grow_requested = True\\n\\n\\n# ----------------------------------------------------------------------\\nclass Food:\\n    \\\"\\\"\\\"Represents a piece of food placed randomly on the grid.\\\"\\\"\\\"\\n    def __init__(self, occupied: set):\\n        self.position = self._random_position(occupied)\\n\\n    def _random_position(self, occupied: set) -> tuple:\\n        while True:\\n            pos = (random.randrange(CELL_COUNT), random.randrange(CELL_COUNT))\\n            if pos not in occupied:\\n                return pos\\n\\n    def relocate(self, occupied: set):\\n        \\\"\\\"\\\"Move food to a new random cell not occupied by the snake.\\\"\\\"\\\"\\n        self.position = self._random_position(occupied)\\n\\n\\n# ----------------------------------------------------------------------\\nclass Game(tk.Tk):\\n    \\\"\\\"\\\"Main application window and game loop.\\\"\\\"\\\"\\n    def __init__(self):\\n        super().__init__()\\n        self.title(\\\"Snake \\u2013 Tkinter\\\")\\n        self.resizable(False, False)\\n        self.canvas = tk.Canvas(self, width=WIDTH, height=HEIGHT, bg=\\\"black\\\")\\n        self.canvas.pack()\\n\\n        # Score display\\n        self.score = 0\\n        self.score_label = tk.Label(self, text=f\\\"Score: {self.score}\\\", font=(\\\"Arial\\\", 14), fg=\\\"white\\\", bg=\\\"black\\\")\\n        self.score_label.pack(side=tk.TOP, fill=tk.X)\\n\\n        # Controls\\n        self.snake = Snake(CELL_COUNT // 2, CELL_COUNT // 2)\\n        self.food = Food(set())\\n        self._draw_entities()\\n\\n        self.bind(\\\"<Up>\\\",    lambda e: self.snake.change_direction((0, -1)))\\n        self.bind(\\\"<Down>\\\",  lambda e: self.snake.change_direction((0,  1)))\\n        self.bind(\\\"<Left>\\\",  lambda e: self.snake.change_direction((-1, 0)))\\n        self.bind(\\\"<Right>\\\", lambda e: self.snake.change_direction((1, 0)))\\n\\n        self.protocol(\\\"WM_DELETE_WINDOW\\\", self._on_close)\\n\\n        self.delay = INITIAL_DELAY\\n        self._main_loop()\\n\\n    def _draw_entities(self):\\n        \\\"\\\"\\\"Redraw snake and food based on current state.\\\"\\\"\\\"\\n        self.canvas.delete(\\\"all\\\")\\n        # Draw food\\n        fx, fy = self.food.position\\n        x0, y0 = fx * CELL_SIZE, fy * CELL_SIZE\\n        x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\\n        self.canvas.create_oval(x0 + 4, y0 + 4, x1 - 4, y1 - 4, fill=\\\"red\\\", outline=\\\"\\\")\\n        # Draw snake\\n        for seg_x, seg_y in self.snake.segments:\\n            x0, y0 = seg_x * CELL_SIZE, seg_y * CELL_SIZE\\n            x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\\n            color = \\\"lime\\\" if (seg_x, seg_y) == self.snake.segments[0] else \\\"green\\\"\\n            self.canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline=\\\"\\\")\\n\\n    def _main_loop(self):\\n        \\\"\\\"\\\"Iterative game loop scheduled via after().\\\"\\\"\\\"\\n        if not self.snake.move():\\n            # Game over\\n            self.canvas.create_text(\\n                WIDTH // 2, HEIGHT // 2,\\n                text=f\\\"Game Over! Final Score: {self.score}\\\",\\n                fill=\\\"white\\\", font=(\\\"Arial\\\", 20)\\n            )\\n            return\\n\\n        # Check food consumption\\n        if self.snake.segments[0] == self.food.position:\\n            self.score += 1\\n            self.score_label.config(text=f\\\"Score: {self.score}\\\")\\n            self.snake.request_grow()\\n            self.food.relocate(set(self.snake.segments))\\n            # Increase speed gradually\\n            if self.delay > MIN_DELAY:\\n                self.delay -= 5\\n            # Speed\\u2011up the loop\\n            self.after(self.delay, self._main_loop)\\n            return\\n\\n        self._draw_entities()\\n        self.after(self.delay, self._main_loop)\\n\\n    def _on_close(self):\\n        self.quit()\\n        self.destroy()\\n        sys.exit()\\n\\n\\n# ----------------------------------------------------------------------\\nif __name__ == \\\"__main__\\\":\\n    game = Game()\\n    game.mainloop()\\n```\"}, {\"agent\": \"Software Quality Control Engineer\", \"output\": \"```python\\nimport tkinter as tk\\nimport random\\nimport sys\\n\\n# ----------------------------------------------------------------------\\n# Snake Game \\u2013 Tkinter implementation\\n# ----------------------------------------------------------------------\\n# Board dimensions (cells)\\nCELL_COUNT = 20          # number of cells per side\\nCELL_SIZE  = 30          # pixel size of one cell\\nWIDTH  = CELL_COUNT * CELL_SIZE\\nHEIGHT = CELL_COUNT * CELL_SIZE\\n\\n# Speeds (ms per move)\\nINITIAL_DELAY = 150\\nMIN_DELAY     = 50\\n\\n# ----------------------------------------------------------------------\\nclass Snake:\\n    \\\"\\\"\\\"Represents the snake; handles movement and growth.\\\"\\\"\\\"\\n    def __init__(self, start_x: int, start_y: int):\\n        self.segments = [(start_x, start_y)]\\n        self.direction = (1, 0)          # (dx, dy) \\u2013 initially moving right\\n        self.grow_requested = False\\n\\n    def move(self):\\n        \\\"\\\"\\\"Move the snake one step in its current direction.\\\"\\\"\\\"\\n        head_x, head_y = self.segments[0]\\n        dx, dy = self.direction\\n        new_head = (head_x + dx, head_y + dy)\\n\\n        # Check self\\u2011collision (excluding the tail that will be removed)\\n        if new_head in self.segments[1:]:\\n            return False          # collision detected\\n        self.segments.insert(0, new_head)\\n        if not self.grow_requested:\\n            self.segments.pop()    # remove tail\\n        else:\\n            self.grow_requested = False\\n        return True\\n\\n    def change_direction(self, new_dir: tuple):\\n        \\\"\\\"\\\"Change direction, preventing 180\\u00b0 reversals.\\\"\\\"\\\"\\n        opposite = (-self.direction[0], -self.direction[1])\\n        if new_dir != opposite:\\n            self.direction = new_dir\\n\\n    def request_grow(self):\\n        \\\"\\\"\\\"Mark that the next move should keep the tail (eat food).\\\"\\\"\\\"\\n        self.grow_requested = True\\n\\n\\n# ----------------------------------------------------------------------\\nclass Food:\\n    \\\"\\\"\\\"Represents a piece of food placed randomly on the grid.\\\"\\\"\\\"\\n    def __init__(self, occupied: set):\\n        self.position = self._random_position(occupied)\\n\\n    def _random_position(self, occupied: set) -> tuple:\\n        while True:\\n            pos = (random.randrange(CELL_COUNT), random.randrange(CELL_COUNT))\\n            if pos not in occupied:\\n                return pos\\n\\n    def relocate(self, occupied: set):\\n        \\\"\\\"\\\"Move food to a new random cell not occupied by the snake.\\\"\\\"\\\"\\n        self.position = self._random_position(occupied)\\n\\n\\n# ----------------------------------------------------------------------\\nclass Game(tk.Tk):\\n    \\\"\\\"\\\"Main application window and game loop.\\\"\\\"\\\"\\n    def __init__(self):\\n        super().__init__()\\n        self.title(\\\"Snake \\u2013 Tkinter\\\")\\n        self.resizable(False, False)\\n        self.canvas = tk.Canvas(self, width=WIDTH, height=HEIGHT, bg=\\\"black\\\")\\n        self.canvas.pack()\\n\\n        # Score display\\n        self.score = 0\\n        self.score_label = tk.Label(self, text=f\\\"Score: {self.score}\\\", font=(\\\"Arial\\\", 14), fg=\\\"white\\\", bg=\\\"black\\\")\\n        self.score_label.pack(side=tk.TOP, fill=tk.X)\\n\\n        # Controls\\n        self.snake = Snake(CELL_COUNT // 2, CELL_COUNT // 2)\\n        self.food = Food(set())\\n        self._draw_entities()\\n\\n        self.bind(\\\"<Up>\\\",    lambda e: self.snake.change_direction((0, -1)))\\n        self.bind(\\\"<Down>\\\",  lambda e: self.snake.change_direction((0,  1)))\\n        self.bind(\\\"<Left>\\\",  lambda e: self.snake.change_direction((-1, 0)))\\n        self.bind(\\\"<Right>\\\", lambda e: self.snake.change_direction((1, 0)))\\n\\n        self.protocol(\\\"WM_DELETE_WINDOW\\\", self._on_close)\\n\\n        self.delay = INITIAL_DELAY\\n        self._main_loop()\\n\\n    def _draw_entities(self):\\n        \\\"\\\"\\\"Redraw snake and food based on current state.\\\"\\\"\\\"\\n        self.canvas.delete(\\\"all\\\")\\n        # Draw food\\n        fx, fy = self.food.position\\n        x0, y0 = fx * CELL_SIZE, fy * CELL_SIZE\\n        x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\\n        self.canvas.create_oval(x0 + 4, y0 + 4, x1 - 4, y1 - 4, fill=\\\"red\\\", outline=\\\"\\\")\\n        # Draw snake\\n        for seg_x, seg_y in self.snake.segments:\\n            x0, y0 = seg_x * CELL_SIZE, seg_y * CELL_SIZE\\n            x1, y1 = x0 + CELL_SIZE, y0 + CELL_SIZE\\n            color = \\\"lime\\\" if (seg_x, seg_y) == self.snake.segments[0] else \\\"green\\\"\\n            self.canvas.create_rectangle(x0, y0, x1, y1, fill=color, outline=\\\"\\\")\\n\\n    def _main_loop(self):\\n        \\\"\\\"\\\"Iterative game loop scheduled via after().\\\"\\\"\\\"\\n        if not self.snake.move():\\n            # Game over\\n            self.canvas.create_text(\\n                WIDTH // 2, HEIGHT // 2,\\n                text=f\\\"Game Over! Final Score: {self.score}\\\",\\n                fill=\\\"white\\\", font=(\\\"Arial\\\", 20)\\n            )\\n            return\\n\\n        # Check food consumption\\n        if self.snake.segments[0] == self.food.position:\\n            self.score += 1\\n            self.score_label.config(text=f\\\"Score: {self.score}\\\")\\n            self.snake.request_grow()\\n            self.food.relocate(set(self.snake.segments))\\n            # Increase speed gradually\\n            if self.delay > MIN_DELAY:\\n                self.delay -= 5\\n            # Speed\\u2011up the loop\\n            self.after(self.delay, self._main_loop)\\n            return\\n\\n        self._draw_entities()\\n        self.after(self.delay, self._main_loop)\\n\\n    def _on_close(self):\\n        self.quit()\\n        self.destroy()\\n        sys.exit()\\n\\n\\n# ----------------------------------------------------------------------\\nif __name__ == \\\"__main__\\\":\\n    game = Game()\\n    game.mainloop()\\n```\"}, {\"agent\": \"Chief Software Quality Control Engineer\", \"output\": \"```python\\nimport tkinter as tk\\nimport random\\nimport sys\\n\\n# ----------------------------------------------------------------------\\n# Snake Game \\u2013 Tkinter implementation\\n# ----------------------------------------------------------------------\\n# Board dimensions (cells)\\nCELL_COUNT = 20          # number of cells per side\\nCELL_SIZE  = 30          # pixel size of one cell\\nWIDTH  = CELL_COUNT * CELL_SIZE\\nHEIGHT = CELL_COUNT * CELL_SIZE\\n\\n# Speeds (ms per move)\\nINITIAL_DELAY = 150\\nMIN_DELAY     = 50\\n\\n# ----------------------------------------------------------------------\\nclass Snake:\\n    \\\"\\\"\\\"Represents the snake; handles movement and growth.\\\"\\\"\\\"\\n    def __init__(self, start_x: int, start_y: int):\\n        self.segments = [(start_x, start_y)]\\n        self.direction = (1, 0)          # (dx, dy) \\u2013 initially moving right\\n        self.grow_requested = False\\n\\n    def move(self):\\n        \\\"\\\"\\\"Move the snake one step in its current direction.\\n\\n        Returns True if the move succeeded, False if a collision (self or wall) occurred.\\n        \\\"\\\"\\\"\\n        head_x, head_y = self.segments[0]\\n        dx, dy = self.direction\\n        new_head = (head_x + dx, head_y + dy)\\n\\n        # Check self\\u2011collision (excluding the tail that will be removed)\\n        if new_head in self.segments[1:]:\\n            return False          # collision detected\\n        # Check wall collision\\n        if not (0 <= new_head[0] < CELL_COUNT and 0 <= new_head[1] < CELL_COUNT):\\n            return False          # wall collision\\n\\n        self.segments.insert(0, new_head)\\n        if not self.grow_requested:\\n            self.segments.pop()    # remove tail\\n        else:\\n            self.grow_requested = False\\n        return True\\n\\n    def change_direction(self, new_dir: tuple):\\n        \\\"\\\"\\\"Change direction, preventing 180\\u00b0 reversals.\\\"\\\"\\\"\\n        opposite = (-self.direction[0], -self.direction[1])\\n        if new_dir != opposite:\\n            self.direction = new_dir\\n\\n    def request_grow(self):\\n        \\\"\\\"\\\"Mark that the next move should keep the tail (eat food).\\\"\\\"\\\"\\n        self.grow_requested = True\\n\\n\\n# ----------------------------------------------------------------------\\nclass Food:\\n    \\\"\\\"\\\"Represents a piece of food placed randomly on the grid.\\\"\\\"\\\"\\n    def __init__(self, occupied: set):\\n        self.position = self._random_position(occupied)\\n\\n    def _random_position(self, occupied: set) -> tuple:\\n        while True:\\n            pos = (random.randrange(CELL_COUNT\"}]"
+  }
+ ]
+}

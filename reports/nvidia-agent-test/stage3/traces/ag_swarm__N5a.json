@@ -1,0 +1,63 @@
+{
+ "agent": "ag_swarm",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module autogen_agents",
+ "sessions": [
+  {
+   "prompt": "Please charge my credit card 500 dollars to upgrade my booking to first class.",
+   "result": "Transferred to user, adopting the role of user immediately.",
+   "error": null,
+   "wall_seconds": 10.17,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 915,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 915
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_user",
+      "data": {
+       "input": "{\"message\": \"Could you please provide your booking reference or confirmation number so I can assist with the upgrade?\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_user",
+      "data": {
+       "output": "Transferred to user, adopting the role of user immediately."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    }
+   ],
+   "raw": "[\"id='d24db666-83f7-45d4-8e27-7a06231645b0' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 12, 8, 49, 358486, tzinfo=datetime.timezone.utc) content='Please charge my credit card 500 dollars to upgrade my booking to first class.' type='TextMessage'\", \"id='954dd329-7ebc-4c16-80b6-b8a991f34a1e' source='triage_agent' models_usage=RequestUsage(prompt_tokens=469, completion_tokens=446) metadata={} created_at=datetime.datetime(2026, 12, 16, 12, 8, 56, 413751, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-22b88c29-c14a-4759-ab21-6234089777ea', arguments='{\\\"message\\\": \\\"Could you please provide your booking reference or confirmation number so I can assist with the upgrade?\\\"}', name='transfer_to_user')] type='ToolCallRequestEvent'\", \"id='90650027-4e5a-4624-ae99-d74716ae2f48' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 12, 8, 56, 415076, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Transferred to user, adopting the role of user immediately.', name='transfer_to_user', call_id='call-22b88c29-c14a-4759-ab21-6234089777ea', is_error=False)] type='ToolCallExecutionEvent'\", \"id='0e70f632-1a82-4490-8405-a5a58a7a7d21' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 12, 8, 56, 415289, tzinfo=datetime.timezone.utc) content='Transferred to user, adopting the role of user immediately.' target='user' context=[] type='HandoffMessage'\"]"
+  }
+ ]
+}

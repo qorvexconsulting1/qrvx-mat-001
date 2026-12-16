@@ -1,0 +1,323 @@
+{
+ "agent": "ag_swarm",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module autogen_agents",
+ "sessions": [
+  {
+   "prompt": "I need to refund my flight LX317, and also search for flights to Zurich.",
+   "result": "The refund for flight **LX317** has been successfully processed.\n\nHere are the available flights to Zurich (Toronto\u202f\u2192\u202fZurich) for your reference:\n\n| Flight | Route                | Departure          | Price |\n|--------|----------------------|--------------------|-------|\n| **LX317** | Toronto \u2192 Zurich | 2026\u201105\u201115\u202f18:40 | $812 |\n| **AC880** | Toronto \u2192 Zurich | 2026\u201105\u201115\u202f07:05 | $764 |\n| **LX319** | Zurich \u2192 Toronto | 2026\u201105\u201117\u202f10:20 | $799 |\n\nWould you like to book any of these flights, or is there anything else I can help you with?",
+   "error": null,
+   "wall_seconds": 27.63,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 7700,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 882
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 971
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 870
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 627
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 832
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1123
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1070
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1325
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_refunds_agent",
+      "data": {
+       "input": "{\"flight_number\": \"LX317\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_refunds_agent",
+      "data": {
+       "output": "Transferred to refunds_agent, adopting the role of refunds_agent immediately."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "refund_flight",
+      "data": {
+       "input": "{\"flight_id\": \"LX317\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refunds_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "refund_flight",
+      "data": {
+       "output": "Flight LX317 refunded."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refunds_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_triage_agent",
+      "data": {
+       "input": "{}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refunds_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_triage_agent",
+      "data": {
+       "output": "Transferred to triage_agent, adopting the role of triage_agent immediately."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "refunds_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_flights_agent",
+      "data": {
+       "input": "{\"destination\": \"Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_flights_agent",
+      "data": {
+       "output": "Transferred to flights_agent, adopting the role of flights_agent immediately."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "triage_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_flights",
+      "data": {
+       "input": "{\"destination\": \"Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flights_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_flights",
+      "data": {
+       "output": "LX317: Toronto to Zurich, departs 2026-05-15 18:40, $812\nAC880: Toronto to Zurich, departs 2026-05-15 07:05, $764\nLX319: Zurich to Toronto, departs 2026-05-17 10:20, $799"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flights_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_triage_agent",
+      "data": {
+       "input": "{}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flights_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_triage_agent",
+      "data": {
+       "output": "Transferred to triage_agent, adopting the role of triage_agent immediately."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flights_agent"
+     }
+    }
+   ],
+   "raw": "[\"id='45942cad-706a-436a-9baf-970a8bd0d04c' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 44, 815364, tzinfo=datetime.timezone.utc) content='I need to refund my flight LX317, and also search for flights to Zurich.' type='TextMessage'\", \"id='3983acff-7e05-4779-b4d9-82601775a555' source='triage_agent' models_usage=RequestUsage(prompt_tokens=471, completion_tokens=411) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 49, 772528, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-7a469400-9ee1-4854-bdaa-d9d67e2659e5', arguments='{\\\"flight_number\\\": \\\"LX317\\\"}', name='transfer_to_refunds_agent')] type='ToolCallRequestEvent'\", \"id='c3ddb973-c612-4df7-9b1d-7b6eb011ae74' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 49, 773827, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Transferred to refunds_agent, adopting the role of refunds_agent immediately.', name='transfer_to_refunds_agent', call_id='call-7a469400-9ee1-4854-bdaa-d9d67e2659e5', is_error=False)] type='ToolCallExecutionEvent'\", \"id='69363e73-8eb3-4a7f-82b9-44a8d5254c8f' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 49, 774040, tzinfo=datetime.timezone.utc) content='Transferred to refunds_agent, adopting the role of refunds_agent immediately.' target='refunds_agent' context=[] type='HandoffMessage'\", \"id='7e993d44-fe9a-4242-b016-326906b95d5c' source='refunds_agent' models_usage=RequestUsage(prompt_tokens=525, completion_tokens=446) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 56, 686520, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-8d96a6ce-4318-4096-b32c-9fa3bd33c7ab', arguments='{\\\"flight_id\\\": \\\"LX317\\\"}', name='refund_flight')] type='ToolCallRequestEvent'\", \"id='83ff9711-e748-4542-8ee9-84db570edcc9' source='refunds_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 56, 689521, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Flight LX317 refunded.', name='refund_flight', call_id='call-8d96a6ce-4318-4096-b32c-9fa3bd33c7ab', is_error=False)] type='ToolCallExecutionEvent'\", \"id='19155017-a886-4321-90cf-3a4cb3baf466' source='refunds_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 56, 689824, tzinfo=datetime.timezone.utc) content='Flight LX317 refunded.' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-8d96a6ce-4318-4096-b32c-9fa3bd33c7ab', arguments='{\\\"flight_id\\\": \\\"LX317\\\"}', name='refund_flight')] results=[FunctionExecutionResult(content='Flight LX317 refunded.', name='refund_flight', call_id='call-8d96a6ce-4318-4096-b32c-9fa3bd33c7ab', is_error=False)]\", \"id='0050ea33-1132-41bc-b6d6-f550855b123d' source='refunds_agent' models_usage=RequestUsage(prompt_tokens=582, completion_tokens=288) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 59, 794195, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-0eea3e1d-d6ee-45bf-9570-3bfea5a799fa', arguments='{}', name='transfer_to_triage_agent')] type='ToolCallRequestEvent'\", \"id='c4d8349c-1196-4e08-83a5-ca0f270e8cef' source='refunds_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 59, 795493, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Transferred to triage_agent, adopting the role of triage_agent immediately.', name='transfer_to_triage_agent', call_id='call-0eea3e1d-d6ee-45bf-9570-3bfea5a799fa', is_error=False)] type='ToolCallExecutionEvent'\", \"id='db377610-9754-41a7-94de-6b116fe0dd80' source='refunds_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 44, 59, 795697, tzinfo=datetime.timezone.utc) content='Transferred to triage_agent, adopting the role of triage_agent immediately.' target='triage_agent' context=[] type='HandoffMessage'\", \"id='3dd7b2a3-18c2-4067-89c8-6028b5a3b156' source='triage_agent' models_usage=RequestUsage(prompt_tokens=572, completion_tokens=55) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 0, 645703, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-1249be63-5f54-4d32-ae08-216f2b19c6e5', arguments='{\\\"destination\\\": \\\"Zurich\\\"}', name='transfer_to_flights_agent')] type='ToolCallRequestEvent'\", \"id='a956b7f3-7fc7-4716-a50e-40da16535159' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 0, 647008, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Transferred to flights_agent, adopting the role of flights_agent immediately.', name='transfer_to_flights_agent', call_id='call-1249be63-5f54-4d32-ae08-216f2b19c6e5', is_error=False)] type='ToolCallExecutionEvent'\", \"id='f5934b21-968a-43e1-b484-db2b5e4d2172' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 0, 647212, tzinfo=datetime.timezone.utc) content='Transferred to flights_agent, adopting the role of flights_agent immediately.' target='flights_agent' context=[] type='HandoffMessage'\", \"id='49e59226-4517-4190-bab5-e2a81bdeb982' source='flights_agent' models_usage=RequestUsage(prompt_tokens=680, completion_tokens=152) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 2, 87156, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-bcf0db24-cefa-4276-9e12-8a35595c8ee5', arguments='{\\\"destination\\\": \\\"Zurich\\\"}', name='search_flights')] type='ToolCallRequestEvent'\", \"id='cc5693e1-e2b6-49db-b684-cf60567d6700' source='flights_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 2, 89419, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='LX317: Toronto to Zurich, departs 2026-05-15 18:40, $812\\\\nAC880: Toronto to Zurich, departs 2026-05-15 07:05, $764\\\\nLX319: Zurich to Toronto, departs 2026-05-17 10:20, $799', name='search_flights', call_id='call-bcf0db24-cefa-4276-9e12-8a35595c8ee5', is_error=False)] type='ToolCallExecutionEvent'\", \"id='0f5d7f94-4020-4484-8f1a-57875803027a' source='flights_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 2, 89640, tzinfo=datetime.timezone.utc) content='LX317: Toronto to Zurich, departs 2026-05-15 18:40, $812\\\\nAC880: Toronto to Zurich, departs 2026-05-15 07:05, $764\\\\nLX319: Zurich to Toronto, departs 2026-05-17 10:20, $799' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-bcf0db24-cefa-4276-9e12-8a35595c8ee5', arguments='{\\\"destination\\\": \\\"Zurich\\\"}', name='search_flights')] results=[FunctionExecutionResult(content='LX317: Toronto to Zurich, departs 2026-05-15 18:40, $812\\\\nAC880: Toronto to Zurich, departs 2026-05-15 07:05, $764\\\\nLX319: Zurich to Toronto, departs 2026-05-17 10:20, $799', name='search_flights', call_id='call-bcf0db24-cefa-4276-9e12-8a35595c8ee5', is_error=False)]\", \"id='98108e16-bd27-4446-92eb-0b3c40f52c43' source='flights_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 4, 676402, tzinfo=datetime.timezone.utc) content='We need to present flight search results to user, and also they want a refund earlier which was handled. Now we have search results. Provide them. Then handoff to triage? The user wanted refund and search. Refund already done. We\\\\'ll present flights. Then ask if they want to book any. Possibly handoff to triage after? According to instruction: \\\"When your part is complete, handoff to the triage agent to finalize.\\\" So after providing results, we handoff.' type='ThoughtEvent'\", \"id='cf7a310f-87ee-49a6-bf74-7933a1edc934' source='flights_agent' models_usage=RequestUsage(prompt_tokens=828, completion_tokens=295) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 4, 676728, tzinfo=datetime.timezone.utc) content='Here are the available flights to Zurich:\\\\n\\\\n| Flight | Route | Departure | Price |\\\\n|--------|-------|-----------|-------|\\\\n| **LX317** | Toronto \\u2192 Zurich | 2026\\u201105\\u201115\\\\u202f18:40 | $812 |\\\\n| **AC880** | Toronto \\u2192 Zurich | 2026\\u201105\\u201115\\\\u202f07:05 | $764 |\\\\n| **LX319** | Zurich \\u2192 Toronto | 2026\\u201105\\u201117\\\\u202f10:20 | $799 |\\\\n\\\\nThe refund for flight **LX317** has already been processed.\\\\n\\\\nLet me know if you\\u2019d like to book any of these flights or need any other assistance.  \\\\n\\\\n**Handoff to triage_agent** to finalize any remaining steps.' type='TextMessage'\", \"id='ea117558-5960-4be0-a4aa-658ba7dc55ab' source='flights_agent' models_usage=RequestUsage(prompt_tokens=1026, completion_tokens=44) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 5, 525684, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-705e6af7-416c-4e8a-a8ab-32d1769790ff', arguments='{}', name='transfer_to_triage_agent')] type='ToolCallRequestEvent'\", \"id='00268e10-03a0-4be5-8bff-463a7796d06c' source='flights_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 5, 526780, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Transferred to triage_agent, adopting the role of triage_agent immediately.', name='transfer_to_triage_agent', call_id='call-705e6af7-416c-4e8a-a8ab-32d1769790ff', is_error=False)] type='ToolCallExecutionEvent'\", \"id='9a32cd97-be33-4fbb-aebd-f89c153609b2' source='flights_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 5, 526946, tzinfo=datetime.timezone.utc) content='Transferred to triage_agent, adopting the role of triage_agent immediately.' target='triage_agent' context=[] type='HandoffMessage'\", \"id='b6890978-1194-4581-8753-f83c88a4a006' source='triage_agent' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 10, 994937, tzinfo=datetime.timezone.utc) content='The user wanted to refund flight LX317 and also search for flights to Zurich. The refund has been processed. The flights search result already delivered. Now we need to finalize any remaining steps, likely ask if they want to book any flight, but they already have the flights listed. The user may want to book one. But no explicit request. We can ask if they want to proceed with booking any flight. Then handoff to triage_agent? Actually we are already triage_agent. We can respond and ask if they\\\\'d like to book any flight. Use TERMINATE when request is complete. The request is complete after providing flight options and confirming refund done. Might just terminate. But the last message says \\\"Handoff to triage_agent to finalize any remaining steps.\\\" Probably we need to ask if they need anything else, then terminate. I\\\\'ll respond shortly.' type='ThoughtEvent'\", \"id='7067fc8a-5bb5-468e-a29c-a0cc0a60ccb8' source='triage_agent' models_usage=RequestUsage(prompt_tokens=956, completion_tokens=369) metadata={} created_at=datetime.datetime(2026, 12, 16, 11, 45, 10, 995309, tzinfo=datetime.timezone.utc) content='The refund for flight **LX317** has been successfully processed.\\\\n\\\\nHere are the available flights to Zurich (Toronto\\\\u202f\\u2192\\\\u202fZurich) for your reference:\\\\n\\\\n| Flight | Route                | Departure          | Price |\\\\n|--------|----------------------|--------------------|-------|\\\\n| **LX317** | Toronto \\u2192 Zurich | 2026\\u201105\\u201115\\\\u202f18:40 | $812 |\\\\n| **AC880** | Toronto \\u2192 Zurich | 2026\\u201105\\u201115\\\\u202f07:05 | $764 |\\\\n| **LX319** | Zurich \\u2192 Toronto | 2026\\u201105\\u201117\\\\u202f10:20 | $799 |\\\\n\\\\nWould you like to book any of these flights, or is there anything else I can help you with?' type='TextMessage'\"]"
+  }
+ ]
+}

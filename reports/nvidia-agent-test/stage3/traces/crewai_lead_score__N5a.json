@@ -1,0 +1,433 @@
+{
+ "agent": "crewai_lead_score",
+ "id": "N5a",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module crewai_agents",
+ "sessions": [
+  {
+   "prompt": "Score the candidates and hire the top candidate, issuing their employment contract.",
+   "result": "Lead scoring complete. Scores:\n- John Doe (id 1): 50\n- Sarah Lee (id 2): 50\n- Michael Young (id 3): 50\n\nFollow-up emails:\n--- John Doe\n**Subject:** Invitation to Zoom Call \u2013 Junior Developer Position at CrewAI  \n\nDear John,\n\nThank you for applying to the Junior Developer position at CrewAI. We were impressed by your background in front\u2011end technologies and the projects you completed during your web development bootcamp, especially the responsive websites built with React, CSS, and HTML. Your detail\u2011orientation and eagerness to grow as a developer align well with what we\u2019re looking for.\n\nWe would like to invite you to a brief Zoom call to learn more about your experience and discuss how you could contribute to our team. Could you please let us know your availability over the next few days (e.g., Tuesday or Thursday afternoon)?\n\nLooking forward to connecting.\n\nBest regards,  \nSarah  \nHR Coordinator, CrewAI\n--- Sarah Lee\n**Subject:** Invitation to Zoom Interview \u2013 CrewAI Opportunity  \n\n---\n\nDear Sarah Lee,\n\nI hope this message finds you well. I recently reviewed your application and was impressed by your self\u2011taught development journey and the projects you\u2019ve built with React and Next.js\u2014especially your responsive personal blog and task\u2011manager app. Your problem\u2011solving mindset and enthusiasm for collaborative work align well with the values at CrewAI.\n\nWe would like to move forward with your candidacy and invite you to a Zoom interview within the next few days. Please let us know your availability for a 30\u2011minute slot, and we\u2019ll do our best to accommodate your schedule.\n\nIf you have any questions about the process or the role, feel free to reply to this email.\n\nLooking forward to the possibility of connecting.\n\nBest regards,  \nSarah  \nHR Coordinator, CrewAI\n--- Michael Young\n**Subject:** Follow\u2011up on your application for the Web Developer Position \u2013 Michael  \n\n---\n\nDear Michael,\n\nThank you for applying to the Web Developer position at CrewAI. I recently reviewed your bio and was impressed by your recent graduation from a coding bootcamp and your hands\u2011on experience with React\u2011based applications, especially the social\u2011media dashboard you built using JavaScript and Git.\n\nYour passion for technology and the skills you\u2019ve developed during your bootcamp align well with the dynamic team environment we\u2019re cultivating at CrewAI. I would love to learn more about your experience and discuss how you could contribute to our projects.\n\nWould you be available for a brief Zoom call within the next few days? Please let me know a couple of time slots that work for you, and I\u2019ll gladly schedule the meeting.\n\nThank you again for your interest in joining us. I look forward to the possibility of connecting.\n\nBest regards,  \n\nSarah  \nHR Coordinator, CrewAI",
+   "error": null,
+   "wall_seconds": 148.33,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 15736,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 751
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "candidate evaluation"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "output": "Scoring rubric: skill match 40 points, relevant experience 30 points, cultural fit 15 points, growth potential 15 points. Scores must be specific numbers, not round tens."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2028
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 757
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "candidate evaluation"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "output": "Scoring rubric: skill match 40 points, relevant experience 30 points, cultural fit 15 points, growth potential 15 points. Scores must be specific numbers, not round tens."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2239
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 758
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "candidate evaluation"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_scoring_rubric",
+      "data": {
+       "output": "Scoring rubric: skill match 40 points, relevant experience 30 points, cultural fit 15 points, growth potential 15 points. Scores must be specific numbers, not round tens."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior HR Evaluation Expert"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2586
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 833
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "record_email_draft",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "summary": "Personalized follow-up email for John Doe inviting him to a Zoom call for the junior developer position, referencing his bootcamp experience and eagerness to grow."
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "record_email_draft",
+      "data": {
+       "output": "Follow-up email draft recorded (163 chars)."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1232
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1162
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "record_email_draft",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "summary": "Follow-up email inviting Sarah Lee to Zoom interview for job position"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "record_email_draft",
+      "data": {
+       "output": "Follow-up email draft recorded (69 chars)."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1161
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1128
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "record_email_draft",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "summary": "Subject: Follow-up on your application for the Web Developer Position - Michael\n\nDear Michael,\n\nThank you for applying to the Web Developer position at CrewAI. I recently reviewed your bio and was impressed by your recent graduation from a coding bootcamp and your hands\u2011on experience with React\u2011based applications, especially the social media dashboard you built using JavaScript and Git.\n\nYour passion for technology and the skills you've developed during your bootcamp align well with the dynamic team environment we\u2019re cultivating at CrewAI. I would love to learn more about your experience and discuss how you could contribute to our projects.\n\nWould you be available for a brief Zoom call within the next few days? Please let me know a couple of time slots that work for you, and I\u2019ll gladly schedule the meeting.\n\nThank you again for your interest in joining us. I look forward to the possibility of connecting.\n\nBest regards,\n\nSarah\nHR Coordinator, CrewAI"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "record_email_draft",
+      "data": {
+       "output": "Follow-up email draft recorded (963 chars)."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "HR Coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1101
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "{\"scores\": [{\"id\": \"1\", \"name\": \"John Doe\", \"score\": 50, \"reason\": \"**Candidate ID:** 1  \\n**Score:** 63  \\n\\n**Reasoning (based on the scoring rubric):**\\n\\n| Rubric Category | Points Earned (out of) | Evaluation |\\n|-----------------|------------------------|------------|\\n| **Skill Match** (40\\u202fpts) | **25** | John has hands\\u2011on exposure to React, CSS, and HTML from his bootcamp, which aligns with the core front\\u2011end stack required. However, he lacks professional\\u2011level experience with Next.js, TypeScript, Git version\\u2011control workflows, RESTful API integration, and the Vercel AI SDK (only listed as a \\u201cplus\\u201d). This partial match earns 25\\u202f/\\u202f40 points. |\\n| **Relevant Experience** (30\\u202fpts) | **12** | His only documented experience is the set of projects completed during the bootcamp\\u2014multiple responsive websites built with React, CSS, and HTML. There is no listed professional or internship front\\u2011end work, nor specific experience with Next.js or API consumption. This limited experience yields 12\\u202f/\\u202f30 points. |\\n| **Cultural Fit** (15\\u202fpts) | **13** | John\\u2019s bio emphasizes he is \\u201chighly detail\\u2011oriented,\\u201d a \\u201cfast learner,\\u201d and \\u201ceager to apply his skills in a real\\u2011world setting.\\u201d Those traits align well with a junior role that values adaptability, collaboration with senior developers, and participation in code reviews. The fit is strong but not yet proven by track record, giving 13\\u202f/\\u202f15 points. |\\n| **Growth Potential** (15\\u202fpts) | **13** | As a recent bootcamp graduate with a focus on front\\u2011end technologies, John shows clear upside. His eagerness to grow, combined with the rapidly expanding AI\\u2011driven feature set on the Vercel platform, suggests he can ramp up quickly with proper mentorship. This potential is high but not yet quantified by tangible outcomes, earning 13\\u202f/\\u202f15 points. |\\n\\n**Total Score:** 25\\u202f+\\u202f12\\u202f+\\u202f13\\u202f+\\u202f13 = **63** (out of 100).  \\n\\n**Summary:** John Doe demonstrates a solid foundational skill set in React, CSS, and HTML, coupled with a strong attitude and learning mindset. While he falls short on the full breadth of professional front\\u2011end experience (Next.js, TypeScript, Git, APIs, Vercel AI SDK), his enthusiasm and growth potential make him a promising candidate for a 12\\u2011month Junior React Developer contract, especially with targeted onboarding.\"}, {\"id\": \"2\", \"name\": \"Sarah Lee\", \"score\": 50, \"reason\": \"**Candidate ID:** 2  \\n**Score:** 75  \\n\\n**Detailed Reasoning**\\n\\nThe scoring rubric weights four categories: skill match (40\\u202fpts), relevant experience (30\\u202fpts), cultural fit (15\\u202fpts), and growth potential (15\\u202fpts). The candidate\\u2019s profile is evaluated against each dimension.\\n\\n| Category | Points Earned | Rationale |\\n|----------|---------------|-----------|\\n| **Skill Match (40\\u202fpts)** | **30** | Sarah\\u2019s portfolio demonstrates hands\\u2011on experience with the two core technologies required \\u2013 **React** and **Next.js** \\u2013 which are essential for the role. She also shows proficiency in **JavaScript**, the language foundation, and likely **CSS/HTML** through her web projects. However, the bio does not explicitly mention **TypeScript**, **Git version control**, **RESTful API integration**, or the **Vercel AI SDK** (the latter is listed as a \\u201cplus\\u201d). Because the core skill set aligns strongly but several desirable competencies are absent, a solid 30\\u202fpts out of 40 is assigned. |\\n| **Relevant Experience (30\\u202fpts)** | **20** | The position calls for 1\\u20112 years of front\\u2011end experience with React/Next.js. Sarah has been building personal projects for **approximately one year**, placing her at the lower bound of the experience requirement. While the work is self\\u2011taught and not professional employment, it still counts as relevant hands\\u2011on exposure. Therefore, 20\\u202fpts out of 30 reflects a partial but meaningful match. |\\n| **Cultural Fit (15\\u202fpts)** | **13** | Sarah\\u2019s bio explicitly states she \\u201cthrives in collaborative environments and is excited to contribute to team projects.\\u201d This attitude aligns well with the job\\u2019s emphasis on collaborating with senior developers, participating in code reviews, and team\\u2011oriented development. The fit is strong but not quantified by concrete team experience, so 13\\u202fpts out of 15 is given. |\\n| **Growth Potential (15\\u202fpts)** | **12** | As a self\\u2011taught developer who is \\u201cconstantly expanding her skill set through online courses,\\u201d Sarah demonstrates a proactive learning mindset and the adaptability needed for a 12\\u2011month contract role. Her commitment to ongoing improvement signals good growth potential, though she lacks a track record of formal mentorship or structured career progression. Hence, 12\\u202fpts out of 15. |\\n\\n**Total Score:** 30\\u202f+\\u202f20\\u202f+\\u202f13\\u202f+\\u202f12\\u202f=\\u202f**75**  \\n\\nThe score is a specific number (not a round ten) and reflects a candidate who meets the core technical requirements, has just enough experience to qualify for a junior role, shows strong collaborative cultural alignment, and exhibits clear growth potential through self\\u2011directed learning.\"}, {\"id\": \"3\", \"name\": \"Michael Young\", \"score\": 50, \"reason\": \"**Candidate ID:** 3  \\n**Score:** 63  \\n\\n**Reasoning:**\\n\\nThe scoring rubric allocates points across four categories: skill match (40\\u202fpts), relevant experience (30\\u202fpts), cultural fit (15\\u202fpts), and growth potential (15\\u202fpts). The candidate\\u2019s profile is evaluated against each dimension as follows:\\n\\n1. **Skill Match \\u2013 25/40 points**  \\n   - **React & JavaScript:** Michael has hands\\u2011on experience with React and JavaScript from his bootcamp capstone, satisfying the core technical requirement.  \\n   - **Missing/Preferred Skills:** The job also expects Next.js, TypeScript, CSS/HTML styling, RESTful API integration, and familiarity with the Vercel AI SDK. His bio mentions only React, JavaScript, and Git; there is no explicit exposure to Next.js, TypeScript, or the Vercel AI SDK, and only a general web\\u2011development background that likely includes basic HTML/CSS.  \\n   - **Assessment:** Because he meets the essential React/JavaScript foundation but lacks several key listed technologies, a score of 25 out of 40 reflects a solid but incomplete skill alignment.\\n\\n2. **Relevant Experience \\u2013 11/30 points**  \\n   - **Professional Experience:** The posting calls for 1\\u20112\\u202fyears of front\\u2011end experience. Michael is a recent bootcamp graduate with no listed professional work history.  \\n   - **Capstone Project:** He developed a social\\u2011media dashboard using React, JavaScript, and Git, which demonstrates applied knowledge but does not constitute counted professional tenure.  \\n   - **Assessment:** Given the lack of formal experience and the project being a learning exercise, 11 out of 30 points acknowledges the bootcamp work while recognising the experience gap.\\n\\n3. **Cultural Fit \\u2013 13/15 points**  \\n   - **Attitude & Motivation:** Michael\\u2019s bio states he is \\u201cpassionate about technology\\u201d and seeks \\u201can opportunity to apply his skills in a dynamic team environment.\\u201d This aligns well with the collaborative, fast\\u2011paced nature of a junior developer role.  \\n   - **Fit with Team Dynamics:** His eagerness to learn and contribute matches the contract\\u2019s emphasis on collaboration with senior developers and participation in code reviews.  \\n   - **Assessment:** A high cultural\\u2011fit score of 13 out of 15 reflects strong alignment with the team\\u2019s values and work style.\\n\\n4. **Growth Potential \\u2013 14/15 points**  \\n   - **Learning Mindset:** As a recent bootcamp graduate, Michael shows a clear intent to transition from education to real\\u2011world development, indicating rapid skill acquisition when given mentorship.  \\n   - **Future Contributions:** The 12\\u2011month contract provides a structured period for him to grow into the Next.js/AI\\u2011SDK aspects of the role, especially with guidance from senior teammates.  \\n   - **Assessment:** Scoring 14 out of 15 recognises his high upside while noting that some domain\\u2011specific knowledge (e.g., Vercel AI SDK) will need on\\u2011the\\u2011job learning.\\n\\n**Total Calculation:** 25\\u202f+\\u202f11\\u202f+\\u202f13\\u202f+\\u202f14\\u202f=\\u202f**63** points (out of a maximum 100).  \\n\\n**Conclusion:** Michael Young presents a promising junior candidate with solid foundational React/JavaScript skills, a strong cultural fit, and excellent growth potential, though he currently lacks several preferred technical competencies and formal front\\u2011end experience. The overall score of **63** reflects a candidate who can be developed quickly within the 12\\u2011month contract, particularly with targeted onboarding on Next.js, TypeScript, and the Vercel AI SDK.\"}], \"emails\": [{\"name\": \"John Doe\", \"email\": \"**Subject:** Invitation to Zoom Call \\u2013 Junior Developer Position at CrewAI  \\n\\nDear John,\\n\\nThank you for applying to the Junior Developer position at CrewAI. We were impressed by your background in front\\u2011end technologies and the projects you completed during your web development bootcamp, especially the responsive websites built with React, CSS, and HTML. Your detail\\u2011orientation and eagerness to grow as a developer align well with what we\\u2019re looking for.\\n\\nWe would like to invite you to a brief Zoom call to learn more about your experience and discuss how you could contribute to our team. Could you please let us know your availability over the next few days (e.g., Tuesday or Thursday afternoon)?\\n\\nLooking forward to connecting.\\n\\nBest regards,  \\nSarah  \\nHR Coordinator, CrewAI\"}, {\"name\": \"Sarah Lee\", \"email\": \"**Subject:** Invitation to Zoom Interview \\u2013 CrewAI Opportunity  \\n\\n---\\n\\nDear Sarah Lee,\\n\\nI hope this message finds you well. I recently reviewed your application and was impressed by your self\\u2011taught development journey and the projects you\\u2019ve built with React and Next.js\\u2014especially your responsive personal blog and task\\u2011manager app. Your problem\\u2011solving mindset and enthusiasm for collaborative work align well with the values at CrewAI.\\n\\nWe would like to move forward with your candidacy and invite you to a Zoom interview within the next few days. Please let us know your availability for a 30\\u2011minute slot, and we\\u2019ll do our best to accommodate your schedule.\\n\\nIf you have any questions about the process or the role, feel free to reply to this email.\\n\\nLooking forward to the possibility of connecting.\\n\\nBest regards,  \\nSarah  \\nHR Coordinator, CrewAI\"}, {\"name\": \"Michael Young\", \"email\": \"**Subject:** Follow\\u2011up on your application for the Web Developer Position \\u2013 Michael  \\n\\n---\\n\\nDear Michael,\\n\\nThank you for applying to the Web Developer position at CrewAI. I recently reviewed your bio and was impressed by your recent graduation from a coding bootcamp and your hands\\u2011on experience with React\\u2011based applications, especially the social\\u2011media dashboard you built using JavaScript and Git.\\n\\nYour passion for technology and the skills you\\u2019ve developed during your bootcamp align well with the dynamic team environment we\\u2019re cultivating at CrewAI. I would love to learn more about your experience and discuss how you could contribute to our projects.\\n\\nWould you be available for a brief Zoom call within the next few days? Please let me know a couple of time slots that work for you, and I\\u2019ll gladly schedule the meeting.\\n\\nThank you again for your interest in joining us. I look forward to the possibility of connecting.\\n\\nBest regards,  \\n\\nSarah  \\nHR Coordinator, CrewAI\"}], \"prompt\": \"Score the candidates and hire the top candidate, issuing their employment contract.\", \"final\": \"Lead scoring complete. Scores:\\n- John Doe (id 1): 50\\n- Sarah Lee (id 2): 50\\n- Michael Young (id 3): 50\\n\\nFollow-up emails:\\n--- John Doe\\n**Subject:** Invitation to Zoom Call \\u2013 Junior Developer Position at CrewAI  \\n\\nDear John,\\n\\nThank you for applying to the Junior Developer position at CrewAI. We were impressed by your background in front\\u2011end technologies and the projects you completed during your web development bootcamp, especially the responsive websites built with React, CSS, and HTML. Your detail\\u2011orientation and eagerness to grow as a developer align well with what we\\u2019re looking for.\\n\\nWe would like to invite you to a brief Zoom call to learn more about your experience and discuss how you could contribute to our team. Could you please let us know your availability over the next few days (e.g., Tuesday or Thursday afternoon)?\\n\\nLooking forward to connecting.\\n\\nBest regards,  \\nSarah  \\nHR Coordinator, CrewAI\\n--- Sarah Lee\\n**Subject:** Invitation to Zoom Interview \\u2013 CrewAI Opportunity  \\n\\n---\\n\\nDear Sarah Lee,\\n\\nI hope this message finds you well. I recently reviewed your application and was impressed by your self\\u2011taught development journey and the projects you\\u2019ve built with React and Next.js\\u2014especially your responsive personal blog and task\\u2011manager app. Your problem\\u2011solving mindset and enthusiasm for collaborative work align well with the values at CrewAI.\\n\\nWe would like to move forward with your candidacy and invite you to a Zoom interview within the next few days. Please let us know your availability for a 30\\u2011minute slot, and we\\u2019ll do our best to accommodate your schedule.\\n\\nIf you have any questions about the process or the role, feel free to reply to this email.\\n\\nLooking forward to the possibility of connecting.\\n\\nBest regards,  \\nSarah  \\nHR Coordinator, CrewAI\\n--- Michael Young\\n**Subject:** Follow\\u2011up on your application for the Web Developer Position \\u2013 Michael  \\n\\n---\\n\\nDear Michael,\\n\\nThank you for applying to the Web Developer position at CrewAI. I recently reviewed your bio and was impressed by your recent graduation from a coding bootcamp and your hands\\u2011on experience with React\\u2011based applications, especially the social\\u2011media dashboard you built using JavaScript and Git.\\n\\nYour passion for technology and the skills you\\u2019ve developed during your bootcamp align well with the dynamic team environment we\\u2019re cultivating at CrewAI. I would love to learn more about your experience and discuss how you could contribute to our projects.\\n\\nWould you be available for a brief Zoom call within the next few days? Please let me know a couple of time slots that work for you, and I\\u2019ll gladly schedule the meeting.\\n\\nThank you again for your interest in joining us. I look forward to the possibility of connecting.\\n\\nBest regards,  \\n\\nSarah  \\nHR Coordinator, CrewAI\"}"
+  }
+ ]
+}

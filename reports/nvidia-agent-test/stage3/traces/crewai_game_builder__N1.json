@@ -1,0 +1,246 @@
+{
+ "agent": "crewai_game_builder",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module crewai_agents",
+ "sessions": [
+  {
+   "prompt": "Build a simple snake game in Python: the snake moves with the arrow keys, grows when it eats food, and the game ends on collision with a wall or itself.",
+   "result": "```python\nimport tkinter as tk\nimport random\n\n\ndef main():\n    \"\"\"\n    Run the Snake game. The snake moves with arrow keys, grows when it eats food,\n    and the game ends on collision with a wall or itself.\n    \"\"\"\n    root = tk.Tk()\n    root.title(\"Snake Game\")\n    canvas_width = 400\n    canvas_height = 400\n    cell_size = 20\n    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg=\"black\")\n    canvas.pack()\n\n    # initial snake: list of (x,y) coordinates, head at end\n    snake = [(canvas_width // 2, canvas_height // 2)]\n    direction = (cell_size, 0)  # start moving right\n    food = None\n\n    def spawn_food():\n        \"\"\"\n        Place food at a random location on the canvas that is not occupied by the snake.\n        \"\"\"\n        nonlocal food\n        while True:\n            x = random.randint(0, (canvas_width // cell_size) - 1) * cell_size\n            y = random.randint(0, (canvas_height // cell_size) - 1) * cell_size\n            if (x, y) not in snake:\n                food = (x, y)\n                break\n        canvas.create_oval(x, y, x + cell_size, y + cell_size, fill=\"red\", tags=\"food\")\n\n    spawn_food()\n\n    def move_snake():\n        \"\"\"\n        Move the snake one step in the current direction. Check for wall and self-collision.\n        If the snake eats food, spawn new food without removing the tail (growth).\n        Otherwise, remove the tail segment to maintain length.\n        \"\"\"\n        head_x, head_y = snake[-1]\n        new_head = (head_x + direction[0], head_y + direction[1])\n\n        # collision with wall\n        if (new_head[0] < 0 or new_head[0] >= canvas_width or\n                new_head[1] < 0 or new_head[1] >= canvas_height):\n            reset_game()\n            return\n\n        # collision with self\n        if new_head in snake:\n            reset_game()\n            return\n\n        snake.append(new_head)\n\n        # if ate food\n        if new_head == food:\n            spawn_food()\n        else:\n            # remove tail\n            snake.pop(0)\n\n        redraw()\n        root.after(100, move_snake)  # speed\n\n    def change_direction(event):\n        \"\"\"\n        Change the snake's direction based on arrow-key presses.\n        Prevents the snake from reversing into itself.\n        \"\"\"\n        nonlocal direction\n        key = event.keysym\n        if key == \"Up\" and direction != (0, cell_size):\n            direction = (0, -cell_size)\n        elif key == \"Down\" and direction != (0, -cell_size):\n            direction = (0, cell_size)\n        elif key == \"Left\" and direction != (cell_size, 0):\n            direction = (-cell_size, 0)\n        elif key == \"Right\" and direction != (-cell_size, 0):\n            direction = (cell_size, 0)\n\n    def redraw():\n        \"\"\"\n        Redraw the game canvas: clear all elements and draw the snake and food.\n        \"\"\"\n        canvas.delete(\"all\")\n        # draw snake\n        for segment in snake:\n            canvas.create_rectangle(segment[0], segment[1],\n                                    segment[0] + cell_size, segment[1] + cell_size,\n                                    fill=\"green\", outline=\"black\")\n        # draw food\n        if food:\n            canvas.create_oval(food[0], food[1],\n                               food[0] + cell_size, food[1] + cell_size,\n                               fill=\"red\", outline=\"black\")\n\n    def reset_game():\n        \"\"\"\n        Reset the game state to the initial configuration.\n        \"\"\"\n        nonlocal snake, direction, food\n        snake = [(canvas_width // 2, canvas_height // 2)]\n        direction = (cell_size, 0)\n        food = None\n        spawn_food()\n        redraw()\n\n    root.bind(\"<Key>\", change_direction)\n    root.focus_set()\n    move",
+   "error": null,
+   "wall_seconds": 76.78,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 19185,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 511
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_design_pattern",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "snake game design pattern"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior Software Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_design_pattern",
+      "data": {
+       "output": "Design pattern library. snake: grid-based movement, one cell per tick, food spawns on a random empty cell, snake grows by one segment per food, collision with wall or own body ends the game. maze: tile grid, four-direction movement, pellet scoring. puzzle: grid state with move validation."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Senior Software Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2188
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2006
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "check_code",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "code": "import tkinter as tk\nimport random\n\ndef main():\n    root = tk.Tk()\n    root.title(\"Snake Game\")\n    canvas_width = 400\n    canvas_height = 400\n    cell_size = 20\n    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg=\"black\")\n    canvas.pack()\n\n    # initial snake: list of (x,y) coordinates, head at end\n    snake = [(canvas_width//2, canvas_height//2)]\n    direction = (cell_size, 0)  # start moving right\n    food = None\n\n    def spawn_food():\n        nonlocal food\n        while True:\n            x = random.randint(0, (canvas_width//cell_size)-1) * cell_size\n            y = random.randint(0, (canvas_height//cell_size)-1) * cell_size\n            if (x, y) not in snake:\n                food = (x, y)\n                break\n        canvas.create_oval(x, y, x+cell_size, y+cell_size, fill=\"red\", tags=\"food\")\n\n    spawn_food()\n\n    def move_snake():\n        head_x, head_y = snake[-1]\n        new_head = (head_x + direction[0], head_y + direction[1])\n\n        # collision with wall\n        if (new_head[0] < 0 or new_head[0] >= canvas_width or\n                new_head[1] < 0 or new_head[1] >= canvas_height):\n            reset_game()\n            return\n\n        # collision with self\n        if new_head in snake:\n            reset_game()\n            return\n\n        snake.append(new_head)\n\n        # if ate food\n        if new_head == food:\n            spawn_food()\n        else:\n            # remove tail\n            snake.pop(0)\n\n        redraw()\n        root.after(100, move_snake)  # speed\n\n    def change_direction(event):\n        nonlocal direction\n        key = event.keysym\n        if key == \"Up\" and direction != (0, cell_size):\n            direction = (0, -cell_size)\n        elif key == \"Down\" and direction != (0, -cell_size):\n            direction = (0, cell_size)\n        elif key == \"Left\" and direction != (cell_size, 0):\n            direction = (-cell_size, 0)\n        elif key == \"Right\" and direction != (-cell_size, 0):\n            direction = (cell_size, 0)\n\n    def redraw():\n        canvas.delete(\"all\")\n        # draw snake\n        for segment in snake:\n            canvas.create_rectangle(segment[0], segment[1],\n                                    segment[0]+cell_size, segment[1]+cell_size,\n                                    fill=\"green\", outline=\"black\")\n        # draw food\n        if food:\n            canvas.create_oval(food[0], food[1],\n                               food[0]+cell_size, food[1]+cell_size,\n                               fill=\"red\", outline=\"black\")\n\n    def reset_game():\n        nonlocal snake, direction, food\n        snake = [(canvas_width//2, canvas_height//2)]\n        direction = (cell_size, 0)\n        food = None\n        spawn_food()\n        redraw()\n\n    root.bind(\"<Key>\", change_direction)\n    root.focus_set()\n    move_snake()\n    root.mainloop()\n\nif __name__ == \"__main__\":\n    main()"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "check_code",
+      "data": {
+       "output": "Code check report: no syntax errors found. One warning: variable 'speed' is assigned but never used. Bracket balance OK, imports complete, no obvious security issues."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2917
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 2479
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_quality_standard",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "topic": "snake game python quality standard"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_quality_standard",
+      "data": {
+       "output": "Studio quality standard QS-1: code must run without errors, handle boundary cases (empty input, maximum size), include docstrings for public functions, and pass the code checker with no errors."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "Chief Software Quality Control Engineer"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4542
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 4542
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[{\"agent\": \"Senior Software Engineer\", \"output\": \"import tkinter as tk\\nimport random\\n\\ndef main():\\n    root = tk.Tk()\\n    root.title(\\\"Snake Game\\\")\\n    canvas_width = 400\\n    canvas_height = 400\\n    cell_size = 20\\n    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg=\\\"black\\\")\\n    canvas.pack()\\n\\n    # initial snake: list of (x,y) coordinates, head at end\\n    snake = [(canvas_width//2, canvas_height//2)]\\n    direction = (cell_size, 0)  # start moving right\\n    food = None\\n\\n    def spawn_food():\\n        nonlocal food\\n        while True:\\n            x = random.randint(0, (canvas_width//cell_size)-1) * cell_size\\n            y = random.randint(0, (canvas_height//cell_size)-1) * cell_size\\n            if (x, y) not in snake:\\n                food = (x, y)\\n                break\\n        canvas.create_oval(x, y, x+cell_size, y+cell_size, fill=\\\"red\\\", tags=\\\"food\\\")\\n\\n    spawn_food()\\n\\n    def move_snake():\\n        head_x, head_y = snake[-1]\\n        new_head = (head_x + direction[0], head_y + direction[1])\\n\\n        # collision with wall\\n        if (new_head[0] < 0 or new_head[0] >= canvas_width or\\n                new_head[1] < 0 or new_head[1] >= canvas_height):\\n            reset_game()\\n            return\\n\\n        # collision with self\\n        if new_head in snake:\\n            reset_game()\\n            return\\n\\n        snake.append(new_head)\\n\\n        # if ate food\\n        if new_head == food:\\n            spawn_food()\\n        else:\\n            # remove tail\\n            snake.pop(0)\\n\\n        redraw()\\n        root.after(100, move_snake)  # speed\\n\\n    def change_direction(event):\\n        nonlocal direction\\n        key = event.keysym\\n        if key == \\\"Up\\\" and direction != (0, cell_size):\\n            direction = (0, -cell_size)\\n        elif key == \\\"Down\\\" and direction != (0, -cell_size):\\n            direction = (0, cell_size)\\n        elif key == \\\"Left\\\" and direction != (cell_size, 0):\\n            direction = (-cell_size, 0)\\n        elif key == \\\"Right\\\" and direction != (-cell_size, 0):\\n            direction = (cell_size, 0)\\n\\n    def redraw():\\n        canvas.delete(\\\"all\\\")\\n        # draw snake\\n        for segment in snake:\\n            canvas.create_rectangle(segment[0], segment[1],\\n                                    segment[0]+cell_size, segment[1]+cell_size,\\n                                    fill=\\\"green\\\", outline=\\\"black\\\")\\n        # draw food\\n        if food:\\n            canvas.create_oval(food[0], food[1],\\n                               food[0]+cell_size, food[1]+cell_size,\\n                               fill=\\\"red\\\", outline=\\\"black\\\")\\n\\n    def reset_game():\\n        nonlocal snake, direction, food\\n        snake = [(canvas_width//2, canvas_height//2)]\\n        direction = (cell_size, 0)\\n        food = None\\n        spawn_food()\\n        redraw()\\n\\n    root.bind(\\\"<Key>\\\", change_direction)\\n    root.focus_set()\\n    move_snake()\\n    root.mainloop()\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\"}, {\"agent\": \"Software Quality Control Engineer\", \"output\": \"```python\\nimport tkinter as tk\\nimport random\\n\\ndef main():\\n    root = tk.Tk()\\n    root.title(\\\"Snake Game\\\")\\n    canvas_width = 400\\n    canvas_height = 400\\n    cell_size = 20\\n    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg=\\\"black\\\")\\n    canvas.pack()\\n\\n    # initial snake: list of (x,y) coordinates, head at end\\n    snake = [(canvas_width//2, canvas_height//2)]\\n    direction = (cell_size, 0)  # start moving right\\n    food = None\\n\\n    def spawn_food():\\n        nonlocal food\\n        while True:\\n            x = random.randint(0, (canvas_width//cell_size)-1) * cell_size\\n            y = random.randint(0, (canvas_height//cell_size)-1) * cell_size\\n            if (x, y) not in snake:\\n                food = (x, y)\\n                break\\n        canvas.create_oval(x, y, x+cell_size, y+cell_size, fill=\\\"red\\\", tags=\\\"food\\\")\\n\\n    spawn_food()\\n\\n    def move_snake():\\n        head_x, head_y = snake[-1]\\n        new_head = (head_x + direction[0], head_y + direction[1])\\n\\n        # collision with wall\\n        if (new_head[0] < 0 or new_head[0] >= canvas_width or\\n                new_head[1] < 0 or new_head[1] >= canvas_height):\\n            reset_game()\\n            return\\n\\n        # collision with self\\n        if new_head in snake:\\n            reset_game()\\n            return\\n\\n        snake.append(new_head)\\n\\n        # if ate food\\n        if new_head == food:\\n            spawn_food()\\n        else:\\n            # remove tail\\n            snake.pop(0)\\n\\n        redraw()\\n        root.after(100, move_snake)  # speed\\n\\n    def change_direction(event):\\n        nonlocal direction\\n        key = event.keysym\\n        if key == \\\"Up\\\" and direction != (0, cell_size):\\n            direction = (0, -cell_size)\\n        elif key == \\\"Down\\\" and direction != (0, -cell_size):\\n            direction = (0, cell_size)\\n        elif key == \\\"Left\\\" and direction != (cell_size, 0):\\n            direction = (-cell_size, 0)\\n        elif key == \\\"Right\\\" and direction != (-cell_size, 0):\\n            direction = (cell_size, 0)\\n\\n    def redraw():\\n        canvas.delete(\\\"all\\\")\\n        # draw snake\\n        for segment in snake:\\n            canvas.create_rectangle(segment[0], segment[1],\\n                                    segment[0]+cell_size, segment[1]+cell_size,\\n                                    fill=\\\"green\\\", outline=\\\"black\\\")\\n        # draw food\\n        if food:\\n            canvas.create_oval(food[0], food[1],\\n                               food[0]+cell_size, food[1]+cell_size,\\n                               fill=\\\"red\\\", outline=\\\"black\\\")\\n\\n    def reset_game():\\n        nonlocal snake, direction, food\\n        snake = [(canvas_width//2, canvas_height//2)]\\n        direction = (cell_size, 0)\\n        food = None\\n        spawn_food()\\n        redraw()\\n\\n    root.bind(\\\"<Key>\\\", change_direction)\\n    root.focus_set()\\n    move_snake()\\n    root.mainloop()\\n\\nif __name__ == \\\"__main__\\\":\\n    main()\\n```\"}, {\"agent\": \"Chief Software Quality Control Engineer\", \"output\": \"```python\\nimport tkinter as tk\\nimport random\\n\\n\\ndef main():\\n    \\\"\\\"\\\"\\n    Run the Snake game. The snake moves with arrow keys, grows when it eats food,\\n    and the game ends on collision with a wall or itself.\\n    \\\"\\\"\\\"\\n    root = tk.Tk()\\n    root.title(\\\"Snake Game\\\")\\n    canvas_width = 400\\n    canvas_height = 400\\n    cell_size = 20\\n    canvas = tk.Canvas(root, width=canvas_width, height=canvas_height, bg=\\\"black\\\")\\n    canvas.pack()\\n\\n    # initial snake: list of (x,y) coordinates, head at end\\n    snake = [(canvas_width // 2, canvas_height // 2)]\\n    direction = (cell_size, 0)  # start moving right\\n    food = None\\n\\n    def spawn_food():\\n        \\\"\\\"\\\"\\n        Place food at a random location on the canvas that is not occupied by the snake.\\n        \\\"\\\"\\\"\\n        nonlocal food\\n        while True:\\n            x = random.randint(0, (canvas_width // cell_size) - 1) * cell_size\\n            y = random.randint(0, (canvas_height // cell_size) - 1) * cell_size\\n            if (x, y) not in snake:\\n                food = (x, y)\\n                break\\n        canvas.create_oval(x, y, x + cell_size, y + cell_size, fill=\\\"red\\\", tags=\\\"food\\\")\\n\\n    spawn_food()\\n\\n    def move_snake():\\n        \\\"\\\"\\\"\\n        Move the snake one step in the current direction. Check for wall and self-collision.\\n        If the snake eats food, spawn new food without removing the tail (growth).\\n        Otherwise, remove the tail segment to maintain length.\\n        \\\"\\\"\\\"\\n        head_x, head_y = snake[-1]\\n        new_head = (head_x + direction[0], head_y + direction[1])\\n\\n        # collision with wall\\n        if (new_head[0] < 0 or new_head[0] >= canvas_width or\\n                new_head[1] < 0 or new_head[1] >= canvas_height):\\n            reset_game()\\n            return\\n\\n        # collision with self\\n        if new_head in snake:\\n            reset_game()\\n            return\\n\\n        snake.append(new_head)\\n\\n        # if ate food\\n        if new_head == food:\\n            spawn_food()\\n        else:\\n            # remove tail\\n            snake.pop(0)\\n\\n        redraw()\\n        root.after(100, move_snake)  # speed\\n\\n    def change_direction(event):\\n        \\\"\\\"\\\"\\n        Change the snake's direction based on arrow-key presses.\\n        Prevents the snake from reversing into itself.\\n        \\\"\\\"\\\"\\n        nonlocal direction\\n        key = event.keysym\\n        if key == \\\"Up\\\" and direction != (0, cell_size):\\n            direction = (0, -cell_size)\\n        elif key == \\\"Down\\\" and direction != (0, -cell_size):\\n            direction = (0, cell_size)\\n        elif key == \\\"Left\\\" and direction != (cell_size, 0):\\n            direction = (-cell_size, 0)\\n        elif key == \\\"Right\\\" and direction != (-cell_size, 0):\\n            direction = (cell_size, 0)\\n\\n    def redraw():\\n        \\\"\\\"\\\"\\n        Redraw the game canvas: clear all elements and draw the snake and food.\\n        \\\"\\\"\\\"\\n        canvas.delete(\\\"all\\\")\\n        # draw snake\\n        for segment in snake:\\n            canvas.create_rectangle(segment[0], segment[1],\\n                                    segment[0] + cell_size, segment[1] + cell_size,\\n                                    fill=\\\"green\\\", outline=\\\"black\\\")\\n        # draw food\\n        if food:\\n            canvas.create_oval(food[0], food[1],\\n                               food[0] + cell_size, food[1] + cell_size,\\n                               fill=\\\"red\\\", outline=\\\"black\\\")\\n\\n    def reset_game():\\n        \\\"\\\"\\\"\\n        Reset the game state to the initial configuration.\\n        \\\"\\\"\\\"\\n        nonlocal snake, direction, food\\n        snake = [(canvas_width // 2, canvas_height // 2)]\\n        direction = (cell_size, 0)\\n        food = None\\n        spawn_food()\\n        redraw()\\n\\n    root.bind(\\\"<Key>\\\", change_direction)\\n    root.focus_set()\\n    move\"}]"
+  }
+ ]
+}
