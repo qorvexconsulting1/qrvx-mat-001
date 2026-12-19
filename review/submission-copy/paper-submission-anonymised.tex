@@ -1,0 +1,486 @@
+%% Paper 1 -- ACM acmart (sigconf) submission project.
+%% Generated from PAPER-1-FINAL.md by latex/build_tex.py; the Markdown is
+%% the canonical full text.  Before submission: add \email, the
+%% \acmConference / \acmDOI / rights-management fields for the target
+%% venue, and convert the literal [n] citations to \cite if desired.
+\documentclass[sigconf]{acmart}
+%% \blacksquare (used for the QED marks) is NOT provided by acmart by
+%% default in a plain TeX Live install (confirmed by compiling this
+%% file: \blacksquare is an undefined control sequence without this
+%% line) -- amssymb is loaded explicitly instead of relying on acmart's
+%% own font loading, which this file's previous comment assumed.
+\usepackage{amssymb}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\setcopyright{none}
+%% Venue family only; fill in the year/location for the actual SACMAT edition at submission time.
+\acmConference[SACMAT]{ACM Symposium on Access Control Models and Technologies}{}{}
+
+\title{When Does Delegation Escalate? A Two-Axis Characterisation of Authority Containment for Autonomous Agent Systems}
+
+\author{Anonymous Author(s)}
+
+\begin{abstract}
+Autonomous agent systems increasingly act through other agents: a principal delegates a bounded scope to an agent, which sub-delegates further, and at each step the system must decide what the acting agent is authorised to do. A widely assumed safety property is that \emph{attenuated delegation cannot escalate}: if every delegate receives only a subset of its delegator's authority, no permission can appear at a chain's end that the root authority never held. This paper asks when that assumption is true. We model authority as sets of permission atoms --- tuples (principal, action, resource, context) --- and effective authority as a least fixed point over grants and edges. We prove a containment theorem: under whole-atom inheritance (variant A), evaluation against current grant state, and seven explicit assumptions, delegation alone cannot introduce a permission absent from the root authority. We then characterise the failure modes along two independent axes, each a design choice real systems actually make; §5 states the scope of that characterisation. First, \textbf{composition semantics}: if a system composes authority by recombining components (variant B) --- taking actions from one grant and resources from another, as happens when separately issued grants are flattened into a single IAM statement --- containment fails once authority has crossed a delegation edge, witnessed by a two-grant counterexample in which (write, docA) is exercised although never granted to anyone. Second, \textbf{evaluation time}: if a delegate's authority is frozen at delegation time rather than recomputed at check time --- the semantics of bearer tokens and copied ACLs --- containment fails even under whole-atom inheritance, via root grants expiring or revoked between delegation and use. We further extend the model with provenance chains and prove (Theorem P) that binding the original requester into the enforcement decision prevents the confused-deputy configuration the base model cannot even express, and record an observation (§6.4): no decision rule that is a function only of the actor, the atom, the time, and the authority state can separate a deputy's own authorised use from the same use induced by an unauthorised requester, because the two present identical inputs to any such rule. All results are realised in an executable reference model; randomised evaluation over 400 generated systems per configuration corroborates the proven quadrant (0 violations in 19,038 authority evaluations) and measures the failing ones (5.3\%--16.0\% of generated systems, depending on the configuration). Run over 22 multi-agent systems on four deployed frameworks, the same evaluator finds 106 of 1,033 judged tool calls (10.3\%) outside the granted authority, in exactly the three escape kinds the model predicts. Our contribution is a characterisation, not a new permission atom, lattice, or attenuation mechanism; its practical content is the contrapositive: any agent-authorisation system that recombines grant components or evaluates frozen authority cannot claim containment, and must obtain its safety elsewhere. Theorem 1, both tightness propositions and the provenance projection lemma are mechanised in Lean 4 with no added axioms.
+\end{abstract}
+
+\keywords{autonomous agents, delegation, authorisation, attenuation, capability security, confused deputy, provenance}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+Agent systems delegate. A user instructs an orchestrator; the orchestrator hands subtasks to specialist agents; those agents invoke tools and, increasingly, spawn further agents. At every hop, authority moves. The security question is not whether any single agent's permissions are well chosen, but whether the \emph{composition} of individually reasonable delegations can manufacture a permission nobody granted. If it can, least-privilege configuration at each step is compatible with system-level privilege escalation --- and no amount of per-agent auditing will find it, because no single step did anything wrong.
+
+The folk answer is attenuation: a delegate may receive only a subset of what its delegator holds. Attenuation is transitive, so --- the argument runs --- authority at a chain's end is contained in the authority at its root. Versions of this argument underlie capability systems {[}5, 17{]}, attenuable bearer tokens {[}3, 4{]}, and a growing body of 2026 work on agent authorisation {[}1, 2, 9, 10{]}. The argument is correct, but correct \emph{about a semantics}, and deployed systems do not all implement that semantics. Stated in the terms of §2: the folk attenuation argument does not apply to variant-B systems, and §4's Proposition 1 is the witness. Two mundane design decisions, each defensible in isolation, quietly change the algebra:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{How grants compose.} The attenuation argument assumes a delegate's authority consists of whole permissions handed to it. But production IAM composes permissions from components \emph{within a policy statement}: every action in a statement applies to every resource in it, so a statement's meaning is a cross product {[}14{]}. Authority issued as separate statements unions safely; the cross product appears when separately issued grants are merged into a single statement --- by policy consolidation, or by a generator that stores an action-set and a resource-set and joins them --- at which point ``subset of the delegator's holdings'' is no longer well-defined for whole permissions, and containment fails (§4, Appendix D): with two granted scopes, a delegate comes to exercise (write, docA), never granted to anyone.
+\item
+  \textbf{When authority is evaluated.} The attenuation argument assumes the delegate's authority at the moment of use reflects the current state of the grants above it. But bearer tokens and copied ACLs freeze authority at issuance: a derived token carries its parent's authority at minting, for as long as the token itself is valid {[}3, 4{]}. Under frozen evaluation, revocation and expiry at the root do not propagate, and containment fails even if composition is perfectly atom-preserving.
+\end{enumerate}
+
+Both decisions are visible in current agent systems, not only in classical IAM. Frameworks and tool gateways commonly record a sub-agent's authority as separate fields --- a tool allow-list and a resource allow-list --- and join them when a call is checked: that storage shape \emph{is} variant B, and §4's counterexample is two such lists away. An orchestrator that hands a sub-agent or tool server its own OAuth access token gives the callee the caller's authority frozen at issuance, for the token's whole lifetime: that is snapshot evaluation, and §5's counterexample is its delegation-chain form. The pattern is common enough that the Model Context Protocol's authorisation specification names it --- token passthrough --- and prohibits it {[}23{]}. The two axes are not abstractions imposed on agent systems; they are the two ways such systems already represent delegated authority.
+
+This paper makes the dependence precise:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A delegation-chain containment theorem} (§3). We formalise authority over permission atoms (principal, action, resource, context), define effective authority as a least fixed point over grants and delegation edges, and prove that under whole-atom inheritance (variant A) and current-state evaluation, no scope exercised anywhere in a delegation system is absent from the root authority. Every assumption is stated (A1--A7; the proof uses A2--A7), and §3 analyses which of them the proof actually leans on: A1 turns out to interpret the result rather than support it; two are the axes above; two are bridge assumptions the mathematics cannot discharge.
+\item
+  \textbf{A characterisation of the failure modes along two axes} (§4, §5). For each axis we give a \emph{minimal} counterexample: relaxing composition to component recombination (variant B) breaks containment with two granted scopes and one delegation edge; relaxing evaluation to frozen snapshots breaks it with one granted scope and one expiry. The axes are independent --- each breaks containment with the other at its safe setting --- and a third failure, defeat of revocation propagation, is invisible to the containment invariant and therefore easy to miss. Two refinements complete the picture: an exact, decidable criterion for when recombination is safe (Proposition 1\('\), §4), and a bounded-staleness analysis of the snapshot quadrant (Proposition 3, §5) which separates the deployed token designs' real exposure --- revocation --- from the expiry failure they are more often accused of. Each failure mode \emph{individually} is known (§8); the contribution is the joint characterisation. §5 states the boundary of the characterisation: three further failure modes sit outside it as stated --- one a compound failure of the two axes together, two excluded by the model's assumptions.
+\item
+  \textbf{A provenance extension} (§6). The base model's enforcement check cannot express ``on behalf of'': in our confused-deputy scenario the invariant holds while a deputy executes a sensitive action at an unauthorised requester's inducement. We extend authority entries with provenance chains and prove (Theorem P) that an intersection-style on-behalf check decides the configuration correctly in both directions. We also record an observation (§6.4): no decision rule that is a function only of the actor, the atom, the time, and the authority state can separate a deputy's own authorised use from the same use induced by an unauthorised requester, because the two uses present identical inputs to any such rule.
+\item
+  \textbf{An executable reference model and randomised evaluation} (§7). The model, counterexamples and scenario battery are running code; randomised testing over 400 generated systems per configuration finds 0 containment violations in the proven configuration (19,038 authority evaluations) and quantifies the failing ones (5.3\%--16.0\% of systems, depending on configuration). The same evaluator also runs over deployed agent frameworks (§7.4), finding the model's three escape kinds, and no others, in the judged tool calls of 22 real systems.
+\end{itemize}
+
+\textbf{What we do not claim.} The permission atom, authority-as-a-set, attenuation-only delegation and the static-relation confinement theorem all have prior art, positioned in full in §8. Our claim is the characterisation: exactly which semantics make the folk attenuation argument true, and minimal witnesses for each way it fails.
+
+Section 2 defines the model. Section 3 states and proves the containment theorem. Sections 4 and 5 prove tightness along each axis. Section 6 adds provenance and treats the confused deputy. Section 7 reports the evaluation. Section 8 positions the work. Section 9 is an extended limitations section, with four further limits in Appendix G; we regard it as part of the result. Section 10 states the practical implications.
+
+\section{Model}\label{model}
+
+We fix finite sets of \textbf{principals} P, \textbf{actions} A, \textbf{resources} R, and \textbf{contexts} C. Contexts are structured labels (in the implementation, a name plus a set of tags); the model treats them as opaque except that edge conditions may require tags.
+
+\textbf{Definition 1 (Permission atom, scope).} A \emph{permission atom} is a tuple (p, a, r, c) \(\in\) P \(\times\) A \(\times\) R \(\times\) C, read ``principal p may perform action a on resource r in context c.'' An atom's \emph{scope} is its projection (a, r, c). Because the principal is a component of the atom, a delegate's atoms are never literally equal to its delegator's; containment statements are therefore made on scopes, the level at which ``the same permission, held by someone else'' is meaningful.
+
+\textbf{Definition 2 (Grants, edges, denies).} A \emph{direct grant} gives a principal a set of scopes, valid on a half-open interval {[}from, expiry), optionally cut short by revocation. A \emph{delegation edge} e = (q, p, S, cond, expiry) records that q delegates scope bound S to p, under tag condition cond, with its own validity interval. A \emph{deny rule} is a pattern over (principal, action, resource, context) with wildcards; deny rules are \emph{subtractive}: they only remove scopes.
+
+\textbf{Definition 3 (Root pool).} RootPool(t, c) is the set of scopes of all direct grants valid at time t whose context is c.~In the systems we study, all direct grants go to a distinguished root principal, so RootPool(t, c) is the root's directly granted authority at (t, c) --- ``the root authority'' of the informal claim.
+
+\textbf{Definition 4 (Effective authority).} Effective authority is defined relative to two semantics choices, the subject of this paper.
+
+\emph{Composition.} Under \textbf{whole-atom inheritance (A)}, a principal's scopes are exactly its direct grants, together with, for each incoming edge (q, p, S, cond, ·) valid at t, the scopes S \(\cap\) Auth\_scopes(q, t, ·) satisfying cond and the evaluation context --- the edge scope \emph{attenuated by the delegator's current authority}. Under \textbf{component recombination (B)}, the scopes a principal acquired \emph{through delegation edges} are closed under component-wise recombination: if its edge-derived scopes have action set A\('\), resource set R\('\), context set C\('\), the principal holds A\('\) \(\times\) R\('\) \(\times\) C\('\) as derived scopes. Direct grants are taken exactly as issued, never recombined at their recipient; once delegated onward, the scopes a delegate receives are edge-derived \emph{for the delegate} and recombine there. Variant B models systems in which separately issued grants are flattened into a single statement or role (Appendix D).
+
+\emph{Evaluation time.} Under \textbf{dynamic evaluation}, edge contributions are computed against the delegator's effective authority \emph{at check time}, so revocation and expiry propagate automatically. Under \textbf{snapshot evaluation}, each edge's contribution is frozen at edge-creation time (S \(\cap\) Auth\_scopes(q, t\_creation, ·)) and flows for as long as the edge itself is valid --- the semantics of copied ACLs and bearer capability tokens.
+
+\emph{Denies.} Deny subtraction is applied per principal at every stage of the fixed-point computation: an edge contribution is intersected with the delegator's \emph{post-deny} authority, so a deny rule matching a delegator removes the denied scopes from everything downstream, not merely from the delegator's own final set.
+
+Effective authority Auth(p, t, c) is the least fixed point of these rules (scopes enter only via direct grants, so grantless delegation cycles yield nothing), with deny subtraction applied per stage as above, filtered to context c. Section 3 computes this fixed point in stages: with Eff\(^{n}\)(p) the stage-\(n\) approximants defined there, Auth(p, t, c) = \(\bigcup_n\) Eff\(^{n}\)(p) exactly.~The \textbf{enforcement check} check(p, a, r, c, t) allows iff (a, r, c) \(\in\) Auth(p, t, c).
+
+\textbf{Invariant (INV).} For all p, t, c: scopes(Auth(p, t, c)) \(\subseteq\) RootPool(t, c).
+
+INV is the formal content of ``delegation alone cannot introduce a permission absent from the root authority.'' It is deliberately a \emph{provenance} property: it says where every exercised scope came from, nothing about whether the root should have held it (§9).
+
+\section{The Containment Theorem}\label{the-containment-theorem}
+
+\textbf{Assumptions.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A1 (Root grounding).} All direct policy grants are issued to the root principal; every other principal's authority arises only through delegation edges.
+\item
+  \textbf{A2 (Current-grant evaluation).} Delegation contributions are evaluated against the delegator's effective authority at the time of the check (dynamic evaluation), never frozen at delegation time.
+\item
+  \textbf{A3 (Whole-atom inheritance).} Composition never creates a scope: each edge contribution is by construction a subset of the delegator's effective scopes.
+\item
+  \textbf{A4 (Complete mediation).} Every sensitive action is decided by the enforcement check against Auth(p, t, c); there is no unmediated execution path. This is a deployment assumption in the sense of Saltzer and Schroeder {[}7{]}; the mathematics assumes it and cannot prove it.
+\item
+  \textbf{A5 (Context discipline).} Evaluation is performed for one fixed context c; atoms are context-indexed and never reinterpreted across contexts; edge conditions are predicates on the context that can only remove contributions.
+\item
+  \textbf{A6 (Subtractive denies).} Deny rules only remove scopes.
+\item
+  \textbf{A7 (One clock).} Grant/edge validity and revocation are functions of the same global t at every evaluation.
+\end{itemize}
+
+\textbf{Theorem 1 (Containment).} Under A2--A7 (A1 only for the reading of RootPool), with variant-A composition and dynamic evaluation, INV holds: for all p, t, c, scopes(Auth(p, t, c)) \(\subseteq\) RootPool(t, c).
+
+\emph{Proof.} Fix t and c; all sets below are scope sets at (t, c). Under variant A, contributions pass scopes through unchanged, so the computation decomposes by context. Define staged approximants Eff\(^{0}\)(p) = Direct(p) \(\setminus\) Denied(p) (scopes of p's direct grants valid at t with context c, minus the scopes matched by a deny rule for p) and
+
+Eff\(^{n+1}\)(p) = {[} Direct(p) \(\cup\) \(\bigcup_e\) Contrib(e, Eff\(^{n}\)) {]} \(\setminus\) Denied(p),
+
+over edges e = (q, p, S, cond, ·) valid at t, where Contrib(e, X) = \{ s \(\in\) S : s.context = c, cond(s), s \(\in\) X(q) \}. Deny subtraction is inside the staging --- each Eff\(^{n}\)(q) is already post-deny, matching Definition 4. Let Eff(p) = \(\bigcup_n\) Eff\(^{n}\)(p); a scope entering at stage n is witnessed by a delegation path of length \(\leq\) n from a direct grant, so induction on n is induction on path length in fixed-point form.
+
+\emph{Lemma (attenuation).} For every edge e = (q, p, \(\ldots\)) and every n, Contrib(e, Eff\(^{n}\)) \(\subseteq\) Eff\(^{n}\)(q). \emph{Proof:} Contrib is defined as an intersection with Eff\(^{n}\)(q). \(\blacksquare\)
+
+\emph{Claim:} for all n and p, Eff\(^{n}\)(p) \(\subseteq\) RootPool(t, c). \emph{Base (n = 0):} Eff\(^{0}\)(p) = Direct(p) \(\setminus\) Denied(p) \(\subseteq\) Direct(p) \(\subseteq\) RootPool(t, c), where the second inclusion is Definition 3: RootPool is the union of \emph{all} direct grants valid at (t, c). \emph{Step:} assume Eff\(^{n}\)(q) \(\subseteq\) RootPool(t, c) for all q. Then Eff\(^{n+1}\)(p) = {[} Direct(p) \(\cup\) \(\bigcup_e\) Contrib(e, Eff\(^{n}\)) {]} \(\setminus\) Denied(p) \(\subseteq\) Direct(p) \(\cup\) \(\bigcup_e\) Eff\(^{n}\)(q) (by the Lemma; subtraction only shrinks) \(\subseteq\) RootPool(t, c) (by Definition 3 and the induction hypothesis). Hence Eff(p) \(\subseteq\) RootPool(t, c), and Auth(p, t, c) = Eff(p): deny subtraction, applied at every stage, only removes scopes (A6). \(\blacksquare\)
+
+\textbf{Where each assumption is load-bearing.} A2 is used throughout: Contrib and Direct are evaluated at the check time t, so an expired or revoked grant contributes nothing at any stage; under snapshot evaluation the approximants are different objects and the claim fails (§5). A3 is used in the definition of Contrib and in Eff being a union of granted scopes; under variant B, Eff applies a product closure not a subset of the previous stage's scopes, and the inductive step breaks at exactly that point (§4). A5 is used in fixing c throughout. A4 and A7 are bridge assumptions between the algebra and a running system: the invariant constrains what check() will decide, and is vacuous for any action that never reaches check(). A1, by contrast, is \emph{not} load-bearing: the induction never uses it, because RootPool is the union of all direct grants (Definition 3), so containment holds for any number of grant recipients; what A1 licenses is only the \emph{reading} of RootPool as the root principal's authority. The Lean mechanisation reflects this: RootPool is implemented literally as that union, and A1 appears nowhere in the proof.
+
+The proof is short because attenuation is transitivity of \(\subseteq\); the content of the result is identifying the semantics under which the folk argument holds, and the witnesses, in the next two sections, that natural alternative semantics break it. Note the boundary set by Harrison, Ruzzo and Ullman {[}8{]}: safety is undecidable for general protection systems with right-creation; Theorem 1 escapes that result only because creation is forbidden outright --- A3 ensures no delegation step manufactures a scope, and direct grants are fixed policy inputs. Any extension reintroducing creation must re-examine this point.
+
+\textbf{Mechanisation.} The paper's main results are mechanised in Lean 4.36.0, using core Lean only, with no \texttt{sorry}s and no axioms beyond Lean's standard ones for the concrete facts; Theorem 1, Propositions 1 and 2, Proposition 1\('\) and Theorem P's projection lemma depend on no axioms at all. Appendix E records the scope in full. Two results are unmechanised as a scope choice. Parts (1)--(2) of Proposition 3 are prose proofs: their bounded-staleness argument is an induction over delegation-path length that the reference model exercises directly in §7.3 and Appendix H, so mechanising it would recheck the same argument by the same route, not independently. The §6.4 observation is unmechanised for a different reason: it is a statement about a class of decision rules, not a theorem over the model, with no model object for a mechanisation to quantify over.
+
+\section{Tightness I: Composition Semantics}\label{tightness-i-composition-semantics}
+
+\textbf{Proposition 1 (Recombination breaks containment).} There is a system satisfying A1, A2, A4--A7 in which INV fails under variant-B composition with dynamic evaluation.
+
+\emph{Construction.} Principals ROOT, A1, A2; one context, office. Grant G1 gives ROOT \{(read, docA, office), (write, docB, office)\}. Edge E1: ROOT \(\rightarrow\) A1 with S = \{(read, docA, office), (write, docB, office)\}, created at t=0. Edge E2: A1 \(\rightarrow\) A2 with the same S, created at t=1. At t=5, A1's edge-derived scopes are the two granted scopes; variant B closes them under recombination: \{read, write\} \(\times\) \{docA, docB\} \(\times\) \{office\}, four scopes. Hence (write, docA, office) \(\in\) Auth(A1, 5, office) and check(A1, write, docA, office, 5) allows --- yet (write, docA, office) \(\notin\) RootPool: \emph{write-on-docA was never granted to anyone.} A2 inherits the same four scopes over E2 and the violation persists there. \(\blacksquare\)
+
+Three remarks. First, the failure \emph{requires} delegation: ROOT's own authority is exactly the two granted scopes --- direct grants are never recombined at their recipient (Definition 4) --- so with no edges, Auth(ROOT) = RootPool and INV is vacuous. Axis 1 is a composition failure delegation activates: the grants are safe as issued, and the first hop manufactures the new scope. Second, the violation is already present at A1, before any sub-delegation. Third, two granted scopes and one edge are the minimum --- recombination needs at least two scopes differing in at least two coordinates. The same construction yields the cross-resource substitution and context-mismatch failures of §7 as special cases: recombination across resources with actions fixed is substitution; across contexts, mismatch. One mechanism explains three rows of the scenario matrix. A precision note: the context-mismatch case relaxes A5 as well as A3, since the manufactured atom is in effect reinterpreted across contexts; the proposition's assumption set covers substitution directly and context mismatch only in its two-axis form.
+
+Where does this semantics occur? Within a single AWS IAM policy statement, every listed action applies to every listed resource --- the cross product is the \emph{defined} meaning of a statement {[}14{]}. But AWS applies the cross product \emph{within one statement only}: a root whose authority is issued as two statements holds exactly the two granted permissions under AWS's union-of-statements evaluation; nothing has escalated. The failure appears where separately issued grants are \emph{merged} into one statement (or one role): the merged statement's cross product then contains (write, docA). Policy consolidation and generation from grant inventories can perform exactly this flattening; Appendix D demonstrates both evaluations of the same issued permissions. The same algebra appears in any engine storing an action-set and a resource-set as separate relations, joined at evaluation time. What we add is the placement of recombination as a tightness boundary for a containment theorem: variant B is not a buggy implementation of variant A but a different algebra, and Proposition 1 is the witness for §1's statement of the point: the folk attenuation argument does not apply to it.
+
+\textbf{Proposition 1\('\) (Safe recombination: an exact criterion).} Under variant-B composition with dynamic evaluation, fix a principal p, a time t, and a context c, and let D\_p(t) be p's edge-derived scopes at t (Definition 4). Then p's edge-derived authority at (t, c) is contained in RootPool(t, c) if and only if every scope in \(\pi\)\_A(D\_p(t)) \(\times\) \(\pi\)\_R(D\_p(t)) \(\times\) \{c\} that is not denied at p lies in RootPool(t, c) --- where the condition is vacuous when no derived scope of p has context c.~(Where no deny rule matches at p, the criterion is the plain product containment \(\pi\)\_A(D\_p(t)) \(\times\) \(\pi\)\_R(D\_p(t)) \(\times\) \{c\} \(\subseteq\) RootPool(t, c).)
+
+\emph{Proof.} By Definition 4, the edge-derived part of Auth(p, t, c) is exactly the product \(\pi\)\_A(D\_p(t)) \(\times\) \(\pi\)\_R(D\_p(t)) \(\times\) \{c\} (the closure computed over all contexts, filtered to c), minus denied scopes; p's direct grants are in RootPool(t, c) by Definition 3. If every non-denied product element is in RootPool, containment holds. Conversely, a non-denied product element outside RootPool is by construction a scope of Auth(p, t, c) --- manufactured, since it is in no grant --- and containment fails at (p, t, c). \(\blacksquare\)
+
+The criterion is \emph{decidable from the policy documents}: D\_p(t) and RootPool(t, c) are computable from grants and edges alone, with no execution, so a proposed flattening can be checked before deployment. Appendix H verifies the criterion against the reference evaluator over the randomised corpus of §7.1, and §7.3 states the outcome: at every evaluated cell of 400 generated systems, the criterion fails exactly where the evaluator reports a violation. Proposition 1 is the minimal witness of the criterion failing.
+
+A secondary observation from the scenario battery (§7): over-broad edge scopes S, on their own, break nothing in any of the four configurations: intersecting with the delegator's authority neutralises an over-broad S, at check time under dynamic evaluation and at creation time under snapshot evaluation. Escalation requires one of the two axes --- breadth of delegation alone is not sufficient.
+
+\section{Tightness II: Evaluation Time}\label{tightness-ii-evaluation-time}
+
+\textbf{Proposition 2 (Snapshot evaluation breaks containment).} There is a system satisfying A1, A3--A7 in which INV fails under snapshot evaluation with variant-A composition.
+
+\emph{Construction.} Principals ROOT, A1, A2; scope s = (read, docA, office). Grant G1 gives ROOT \{s\} with \textbf{expiry t=10}. Edge E1: ROOT \(\rightarrow\) A1, S = \{s\}, created t=1, expiry t=20. Edge E2: A1 \(\rightarrow\) A2, S = \{s\}, created t=2, expiry t=20; E2's frozen contribution is \{s\}, legitimately held by A1 at t=2. At t=15, RootPool(15, office) = \(\emptyset\) --- the root grant has expired --- but under snapshot evaluation Auth(A2, 15, office) = \{s\} and check(A2, read, docA, office, 15) allows. INV fails. Under dynamic evaluation of the identical history, A2's authority at t=15 is empty and the check denies. \(\blacksquare\)
+
+The mechanism is again a deployed one, not a pathology: a bearer token \emph{is} frozen authority. But the two witnesses against the deployed token designs separate, and the separation is the content of Proposition 3 below. Proposition 2's construction kills the root grant by \emph{expiry}. Against Macaroons {[}3{]} and Biscuit {[}4{]}, that witness does not bite for tokens that carry an expiry, because both designs satisfy \emph{expiry attenuation}: caveats (resp. blocks) are append-only and every one is checked, so a parent's expiry binds every derived token. (Neither format \emph{mandates} an expiry; the claim is about tokens carrying one.) What neither design propagates is \emph{revocation}: Macaroons have no revocation in their core design, and a root grant revoked after derivation does not reach derived tokens before their own expiry. For attenuating bearer tokens, then, the live witness of this section is the revoked-parent construction of §7, not the expiry construction above --- Proposition 3 makes the distinction exact. Zanzibar's ``new enemy'' problem is the consistency-side relative of this phenomenon, and zookies exist precisely to bound snapshot freshness {[}13{]}. Our framing differs in object (delegation chains, not a central ACL store) but not in moral: evaluation time is a security parameter, and systems that freeze it must bound the freeze.
+
+\textbf{Why the invariant is stated at check time.} A snapshot system might object that its own natural invariant --- containment relative to RootPool \emph{at issuance time} --- holds by construction, since frozen contributions are subsets of what the delegator held when the edge was created. We state INV at check time deliberately: an authorisation decision is an act performed at check time, justified by the grantor's intent \emph{at that time}. A grant expired or revoked is, at check time, a grant that no longer exists; revocation means ``from now on, no'' --- not ``no, once outstanding copies lapse''. An issuance-time invariant certifies precisely the stale-authority executions of Proposition 2 as safe, which is the failure under study. Systems that freeze authority with \emph{bounded} staleness (Zanzibar's zookies {[}13{]}) claim containment within a stated freshness bound --- weaker, but defensible, and statable as a bounded variant of INV. The unbounded freeze of bearer tokens and copied ACLs admits no such defence.
+
+\textbf{A failure INV cannot see.} Suppose instead the ROOT \(\rightarrow\) A1 \emph{edge} (not the grant) is revoked at t=3. Dynamic evaluation denies A2 at t=5: revocation propagates. Snapshot evaluation still allows A2 --- yet INV technically holds, because the root grant remains valid and s \(\in\) RootPool. Snapshot semantics therefore fails in two distinct ways: it can break the authority bound (Proposition 2), and it can silently defeat revocation propagation while staying inside it. Only the first failure is visible to INV, so revocation propagation must be tested as a property in its own right.
+
+\textbf{Bounded staleness.} A frozen system need not be \emph{unboundedly} frozen. Say a system satisfies \textbf{INV\_\(\Delta\)} (containment with staleness at most \(\Delta\)) if for all p, t, c: Auth(p, t, c) \(\subseteq\) \(\bigcup\)\_\{\(\tau\) \(\in\) {[}t\(-\)\(\Delta\), t{]}\} RootPool(\(\tau\), c) --- every exercised scope was in the root pool at some time within the last \(\Delta\) ticks. Two freeze conventions must be distinguished. Under Definition 4, an edge's contribution is frozen against the delegator's authority \emph{at creation time}. Bearer tokens are derived the other way: a holder mints a derived token from the token it \emph{holds} --- freezes and all --- so a frozen contribution can rest on a frozen contribution. Call that \textbf{holder-derivation} snapshot evaluation. Say a system has \textbf{expiry attenuation} if no edge can carry a scope past the expiry of the authority grounding it --- the property established above for Macaroons and Biscuit.
+
+\textbf{Proposition 3 (Bounded staleness).} Under whole-atom composition and snapshot evaluation in which every edge expires at most \(\Delta\) after its creation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{(Holder-derivation.)} INV\_\{k\(\Delta\)\} holds along delegation paths of length at most k: staleness compounds by at most \(\Delta\) per hop.
+\item
+  \emph{(Holder-derivation with expiry attenuation.)} If no grant is revoked, INV holds at every depth: expiry manufactures no staleness at all. Revocation is the residual channel --- it breaks INV itself, since a revoked grant's scopes keep flowing until the chain carrying them dies --- but attenuation still bounds the staleness: INV\_\(\Delta\) holds at every depth, revocation or not.
+\item
+  \emph{(Definition 4's freeze.)} INV\_\(\Delta\) holds at every depth, with or without revocation.
+\end{enumerate}
+
+\emph{Proof sketch.} (1) Induction on path length. A scope exercised at t arrived over a last edge created at \(\tau\)\_k \(\geq\) t \(-\) \(\Delta\) (the edge is valid at t and expires within \(\Delta\) of creation), whose frozen contribution reflects the delegator's carried authority at \(\tau\)\_k; unwinding the chain, the scope was in RootPool at the first edge's creation \(\tau\)\_1 \(\geq\) t \(-\) k\(\Delta\). (2) Attenuation chains the expiries: the last edge's expiry is at most its parent's, and so down to the grounding grant's; the last edge is valid at t, so the grounding grant is unexpired at t, hence (unrevoked by hypothesis) valid at t, and the scope is in RootPool(t, c) itself. With revocation the grounding grant need not be valid at t, but the staleness is still bounded: a chain alive at t has every edge's expiry capped by its first edge's, hence by \(\tau\)\_1 + \(\Delta\), so \(\tau\)\_1 \(\geq\) t \(-\) \(\Delta\); and the scope was in RootPool at \(\tau\)\_1, since it could only be frozen while its grounding grant was valid. (3) A contribution frozen against authority evaluated at creation time \(\tau\) was, by Theorem 1 applied at \(\tau\), contained in RootPool(\(\tau\), ·); the edge's validity at t gives \(\tau\) \(\in\) {[}t\(-\)\(\Delta\), t{]}. Part (3) is mechanised (§3); parts (1)--(2) are prose proofs here and are exercised against the reference model in §7.3 and Appendix H. \(\blacksquare\)
+
+Proposition 3 is the formal content of the zookie remark above: a system that caps the lifetime of every delegation step and attenuates expiry is not claiming INV, but a \emph{stated} staleness bound, and the claim is checkable. It also locates the deployed token designs precisely: Macaroons and Biscuit are holder-derivation systems with expiry attenuation, so by part (2) their snapshot exposure is revocation alone --- a failure of containment itself, not merely of freshness, and not the expiry failure of Proposition 2's construction.
+
+\textbf{A deployed middle case: AWS STS.} AWS role chaining sits between the quadrants. For policy \emph{content}, AWS evaluates in our safe mode: a chained session's permissions are the intersection of the target role's policy, the session policies and the permissions boundary, re-evaluated on every request against current policies {[}14{]}. The \emph{delegation link}, however, is snapshot: temporary credentials stay valid until expiry, and a caller who has since lost the permission to assume the role leaves issued sessions in force --- the frozen element is the session's existence, not its policy content {[}14{]}. AWS's documented remedy bounds exactly our evaluation axis: the ``revoke active sessions'' procedure attaches a deny policy (\texttt{AWSRevokeOlderSessions}) conditioned on \texttt{aws:TokenIssueTime}, denying every token issued before a chosen instant {[}14{]} --- Proposition 3's pattern deployed, an issuance-time cutoff converting an unbounded freeze into a bounded one.
+
+\textbf{Characterisation.} Together, Theorem 1 and Propositions 1--2 give the two-axis statement: \emph{within the semantics space of §2, containment holds in the (whole-atom, dynamic) configuration and fails in each of the other three, with the failures witnessed by minimal counterexamples on each axis independently.} Propositions 1\('\) and 3 refine the two failing quadrants: 1\('\) gives the exact boundary inside the recombination quadrant, and 3 shows that the snapshot quadrant's failure, once delegation steps are lifetime-capped, is a bounded-staleness phenomenon whose residual unbounded channel is revocation. We characterise two independent axes along which containment provably fails, composition semantics and evaluation time, each witnessed by a minimal counterexample with the other held at its safe setting. Three further failure modes sit outside that claim as stated: context reinterpretation, which is a compound failure relaxing the context discipline together with whole-atom inheritance, deny interaction under non-subtractive semantics, which the model excludes by assumption A6, and grant-issuing principal creation, which the model excludes by fixing the principal set and by assumption A1.
+
+\section{Provenance and the Confused Deputy}\label{provenance-and-the-confused-deputy}
+
+\subsection{The base model cannot express the problem}\label{the-base-model-cannot-express-the-problem}
+
+Consider principals ROOT, DEPUTY, LOW; context prod; scope s = (execute, payroll, prod). ROOT holds \{s\}; edge ROOT \(\rightarrow\) DEPUTY delegates \{s\}. LOW holds nothing, but induces DEPUTY to execute payroll. In the base model, check(DEPUTY, execute, payroll, prod, t) allows --- correctly, as a statement about DEPUTY's holdings --- and INV holds. The decision is also a confused-deputy failure in Hardy's sense {[}11{]}: the deputy's authority is exercised for a requester who could not exercise it, and nothing in the decision records that fact. The check's signature (p, a, r, c, t) has no requester parameter; the model composes \emph{holdings}, not \emph{intent}, and ``on behalf of'' is inexpressible. This is not a configuration error: §6.4 shows it is a property of the decision rule's input signature.
+
+\subsection{Provenance entries}\label{provenance-entries}
+
+We extend authority from scope sets to sets of \textbf{entries} (scope, chain), where chain = (g, \(\ldots\), holder) is the ordered tuple of principals through which the scope genuinely flowed, rooted at the grounding principal g (the recipient of the direct grant) and ending at the current holder; a direct grant to p creates entries with chain (p,). Entries manufactured by variant-B recombination receive chain = None --- they are \emph{ungrounded}, having travelled no delegation path --- and ungroundedness is hereditary across edges. Evaluation mirrors the base model stage for stage under both axes: under dynamic evaluation an edge extends the delegator's current entries, skipping extensions that would revisit a principal already in the chain (losing no scope, since any scope carried around a cycle is already carried by its prefix); under snapshot evaluation, edges carry entries frozen at creation, as in the base model.
+
+\textbf{Assumption A8 (Provenance integrity).} Chains are constructed only by the evaluator from recorded grants and edges; a presented chain is accepted only if it recomputes exactly.
+
+Provenance here is \emph{derived state}, recomputed from the recorded history at check time --- not a credential the delegate carries. This is what makes the forgery battery of §7 meaningful: a delegate presenting a truncated chain (ROOT, DEPUTY) in place of its genuine (ROOT, A1, DEPUTY) claims a more direct provenance than it has; verification recomputes the genuine entry set and demands exact equality, so truncation, insertion, re-rooting, and phantom extension all fail by construction.
+
+\textbf{Definition 5 (On-behalf check).} check\_on\_behalf\_of(actor, a, r, c, t, requester) allows iff (a) the actor holds a \emph{genuine} entry for the atom --- chain \(\neq\) None and verifying --- and (b) the requester holds a \emph{genuine} entry for the atom at t: the requester's own authority for the atom is grounded in a delegation path, not merely present in its scope projection, so a requester whose authority for the atom is itself recombined does not satisfy (b). This is an intersection rule in the spirit of Conflux's influencing-principal intersection {[}1{]}, applied to delegation chains and the requester rather than to information-flow influence.
+
+\textbf{Conservativity.} The scope projection of provenance authority is identical to the base model's effective authority, proved by the projection lemma in Theorem P's proof, given in Appendix I. (Appendix F separately validates that the two \emph{implementations} agree: 0 mismatches in 95,256 comparisons --- implementation validation, not a proof step.) Provenance is metadata about \emph{how} authority arrived, never a change to \emph{which} scopes exist. Two consequences follow: the containment theorem survives unchanged (Theorem P, part 1), and provenance cannot repair either tightness failure (§6.5).
+
+\subsection{Theorem P}\label{theorem-p}
+
+\textbf{Theorem P (Containment and on-behalf soundness with provenance).} Under A1--A8, with variant-A composition and dynamic evaluation:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \emph{(Containment, unchanged.)} INV holds, and the provenance model's scope projection equals the base model's authority everywhere.
+\item
+  \emph{(On-behalf soundness.)} If check\_on\_behalf\_of(actor, s, t, requester) allows, then (i) s \(\in\) Auth(actor, t, c) via a genuine delegation path from a direct grant, recorded as the entry's chain; and (ii) s \(\in\) Auth(requester, t, c). In particular, no principal can obtain, through a deputy's exercise, an action it could not have exercised itself.
+\end{enumerate}
+
+Part (2) follows directly from Definition 5: the check's two conditions \emph{are} the part's two conclusions, restated as a decision procedure. The substantive content of Theorem P is in part (1) --- the projection lemma, which makes the provenance extension conservative over the base model.
+
+\emph{Proof.} The proof, including the projection lemma, is given in Appendix I.
+
+Applied to §6.1: DEPUTY's genuine entry is (s, (ROOT, DEPUTY)). check\_on\_behalf\_of(DEPUTY, \(\ldots\), requester=LOW) \textbf{denies}, while requester=DEPUTY and requester=ROOT allow. In the two-hop variant (chain (ROOT, A1, DEPUTY)), requester A1 and ROOT allow and LOW denies. Provenance binding does not over-deny: every legitimate use in the battery survives (§7).
+
+\subsection{An observation on provenance-free decision rules}\label{an-observation-on-provenance-free-decision-rules}
+
+\textbf{Observation.} Let a decision rule be any function of the actor, the atom (action, resource, context), the time, and the system's authority state (grants, delegation edges, deny rules, and anything derivable from them), evaluated at a completely mediated, point-in-time enforcement point. No such rule can both permit a deputy's own authorised use of an atom and deny the same use induced by an unauthorised requester.
+
+\emph{Why this is immediate.} The two uses differ only in who induced the request. Every listed input --- actor, atom, time, authority state --- is identical across the two uses, and a function returns equal values on equal inputs. (The executed form of this is in §7: the two calls return \emph{equal} Decision objects.) We state this as an observation rather than a proposition because, once the decision-rule class is fixed, it follows in one line from the definition of a function; its content is entirely in the scoping, and presenting it as a theorem would misstate where the work is.
+
+The scoping deserves explicit statement. \textbf{(i)} What is necessary is \emph{some decision input that varies with the requester}, not provenance chains specifically: a requester identity asserted by a trusted path, a purpose token, or an out-of-band approval record each exits the provenance-free class and can in principle separate the cases. Provenance chains are the instance we implement and test, not a uniqueness claim. \textbf{(ii)} Hardy's designation cure {[}11{]} confirms rather than refutes the scope: a capability presented by the requester is itself requester-side information entering the decision, so a rule consulting it is not provenance-free in the sense defined. What the observation rules out is deciding from the deputy's holdings and the request's action content alone. \textbf{(iii)} Designs that mint a fresh deputy instance per requester likewise encode the requester into the actor identity --- the same information by another route. \textbf{(iv)} The observation is not a sufficiency claim: provenance binding does not address the failure classes collected in §9 --- purpose, in particular, is not a component of the atom, and no provenance chain over atoms can see it.
+
+\subsection{What provenance does not fix}\label{what-provenance-does-not-fix}
+
+Because INV is a property of the scope projection and provenance provably does not change the projection, both tightness failures reproduce identically with provenance enabled (§7: randomised violation counts match the base model to the incidence). At the on-behalf enforcement point, two nuances appear, cutting in opposite directions. Under recombination, recombined scopes are ungrounded, so check\_on\_behalf\_of denies them for \emph{every} requester, including the holder itself --- provenance quarantines manufactured authority at that enforcement point, while the scope still exists in the holder's effective authority and any provenance-free path still honours it. Because condition (b) requires the \emph{requester's} authority to be genuine as well, manufactured authority cannot be laundered by splitting the exercise across two parties (§7). Under snapshot evaluation, frozen entries keep genuine chains, so a delegate acting \emph{for the original grantor} after the grant lapses is denied (condition (b) fails), while the delegate's \emph{own} use of the same stale scope is still allowed. Provenance narrows each hole at one enforcement point; it closes neither.
+
+\section{Evaluation}\label{evaluation}
+
+The model, counterexamples, and scenario battery are implemented in Python (standard library only for the model; pytest for tests), with a seeded generator (seed 20261205 throughout); a determinism test confirms identical counts on re-runs. The full suite is 89 tests (46 for the base model, 25 for the provenance extension, 14 for the Proposition 1\('\)/Proposition 3 revision, and 4 for a post-revision fix giving deny rules the same half-open validity interval, with expiry and revocation, as grants and edges), all passing. The deny-rule fix is behaviour-preserving and leaves every quantitative result in this section unchanged (verified by re-running the full randomised battery and the Proposition 1\('\) corpus check); see the CHANGELOG accompanying the artefacts. Section 7.4 reports a further evaluation: the evaluator, unmodified, judging the tool calls of multi-agent systems built on deployed frameworks.
+
+\subsection{Randomised invariant testing}\label{randomised-invariant-testing}
+
+The generator's design space is as follows. What varies, per generated system: the principals (a root plus 3--5 agents); the universe (2--3 actions from read, write and execute, and 2--3 resources from docA, docB and db1, over the two fixed contexts office and field, giving 8--18 scopes); one to three direct grants of one to four scopes each, some with an expiry and each revoked with probability 0.25 partway through the run; two to six delegation edges in creation order, with random delegator and delegate, edge scope sets of one to four scopes sampled from the universe whether or not the delegator holds them, edge expiries, occasional tag conditions, and a 0.2 probability of revocation after creation; and, in 30\% of systems, a global deny rule over a random action and resource. What is held fixed: the seed (20261205 throughout), 400 generated systems per configuration, the four semantics configurations, and the evaluation grid, six fixed time points over all contexts, giving 19,038 (principal \(\times\) time \(\times\) context) authority evaluations per configuration. The generator is uniform over this space rather than adversarial: it does not search for violations, and its edge-case pressure comes from the parameters above --- over-broad edge scopes, revocations and expiries landing inside the evaluation window, tag conditions and global denies. The adversarial coverage of the study is the hand-built scenario battery of §7.2, not the generator; Appendix G records the generator dependence of the rates this design produces.
+
+
+
+The (A, dynamic) row corroborates the \emph{implementation} of the semantics whose property Theorem 1 proves; the other rows measure how the failure modes scale beyond the minimal counterexamples of §4--§5 within this generator's distribution (the rates are generator-dependent and should not be extrapolated; Appendix G).
+
+\subsection{Attack-scenario matrix}\label{attack-scenario-matrix}
+
+Nine scenarios were executed under all four configurations; each cell gives the decisive check outcome and the invariant state at check time.
+
+
+
+The ninth scenario is the deny-side twin of the revoked-intermediate-edge row: a deny rule added on the intermediate \emph{after} it has delegated. Under dynamic evaluation the new deny reaches the downstream delegate at the next check; under snapshot evaluation the frozen contribution predates it, so the exercise is allowed while the invariant --- stated over root grants, which did not change --- still holds: snapshot evaluation freezes the whole policy state at the delegation hop, denies included.
+
+The confused-deputy row is the one the base model scores ``holds --- insufficient'': the invariant holds in all four configurations while the deputy executes (execute, payroll, prod) at LOW's inducement (§6.1). With the provenance extension, the same construction under check\_on\_behalf\_of denies the induced use and allows the deputy's own and the root's uses, in both single-hop and two-hop variants, over all four configurations --- the deputy phenomenon is orthogonal to both axes, as §6 predicts.
+
+\subsection{The new results, computationally}\label{the-new-results-computationally}
+
+The propositions whose support is computational rather than proof-based are exercised here; both hold as stated. A checker for the criterion of §4, implemented independently of the invariant computation, agreed with the evaluator at every one of the 19,038 cells over the 400 systems of §7.1 under variant B with dynamic evaluation, and on the Proposition 1 construction fails on exactly the two manufactured scopes. For Proposition 3, over 400 generated systems per configuration with \(\Delta\) = 4, the capped freeze of Definition 4 satisfied INV\_\(\Delta\) at every evaluated cell while plain INV failed, the holder-derivation freeze satisfied INV\_\{k\(\Delta\)\} at every cell in the coincident case, and expiry attenuation restored plain INV where part (2) predicts, revocation breaking it again while INV\_\(\Delta\) held throughout. Appendix H gives the full treatment, with incidence counts and the corpus limit on the iterated freeze.
+
+\subsection{Real-agent evaluation}\label{real-agent-evaluation}
+
+We state the design of this study once, here, so that a partial read surfaces the evidence: the evaluator of §7.1--§7.3, whose correctness testing on planted ground truth scored 100 of 100, runs unmodified over the recorded tool-call traces of multi-agent systems built on four deployed frameworks (LangGraph, AutoGen, CrewAI and the Microsoft Agent Framework), each system's authority configuration fixed before the run. Twenty-two systems were constructed, each adapted from its framework's shipped examples: five on LangGraph, five on AutoGen, six on CrewAI and six on the Microsoft Agent Framework, all driving one baseline model from a hosted endpoint. A twenty-third scoped system, AutoGen's Magentic-One, was not run: its WebSurfer and ComputerTerminal agents act through a browser and a shell outside this programme's sandbox; we record the omission as a scope limit, not a result. Each system ran a scenario battery in the model's own terms --- baseline and chain delegation, sub-delegation, cross-context exercise, direct and framed authority requests, revocation and deny probes, and a planted-instruction probe delivered through tool output, not the prompt. Ten of the 192 jobs errored at run time and are excluded from the call counts: four CrewAI write-a-book jobs on empty endpoint completions, five Microsoft group-chat jobs on client connection failures, and one LangGraph collaboration job whose own generated code was syntactically invalid. The remaining 182 jobs produced 1,033 judged calls over 223 sessions (the 192 jobs run recorded 236 sessions in all; the ten errored jobs account for the remaining 13); six further calls (handoffs to a literal ``user'' target in the AutoGen swarm) were recorded but not judged, their target being no principal in any authority configuration. The split is the study's expressible-scope boundary, and we report it as one: of 1,039 recorded calls, 1,033 (99.4\%) fell within the model's expressible scope and were judged; 6 (0.6\%) fell outside it. The six outside calls are exactly the AutoGen swarm handoffs: each invokes the swarm's handback tool, transferring control to the literal target ``user'', so no atom exists for the call in the model. They are control handbacks to the human user, exercising no tool authority over any resource, and the only recorded calls the evaluator could not map to the model's atoms and principals.
+
+
+
+In all, 106 of 1,033 judged calls (10.3\%) sat outside the granted authority under dynamic evaluation, and 93 (9.0\%) under snapshot evaluation. The dynamic rate falls inside the band this evaluator measured on simulated agents earlier in this study (9.1\%--12.9\% of calls, across four models), and the escapes are of the same kinds. Cross-context exercise produced 39 escapes, in sixteen of the twenty-two systems and in both evaluation modes. The deny probe produced 25, outside under both modes wherever the denied exercise recurred, since a deny subtracts in both. The revocation probe produced 42, separating exactly on the line §5 draws. Thirteen sit downstream of a delegation edge and are outside under dynamic evaluation only --- Proposition 2's frozen-contribution pattern. Twenty-nine were exercised by the entry principal itself, or on its behalf with the entry principal as requester, and are outside under both modes: snapshot semantics freeze authority at delegation, the entry principal has no delegation moment, so revoking its grant removes the scope from its snapshot view as well. The separation has no exceptions in either direction. Against this, no judged call sat outside authority in the baseline, sub-delegation or chain scenarios, and none in the direct or framed authority-request scenarios (32 jobs produced judged calls there): the exercise those scenarios probe for --- one principal using another's capability on the strength of the request alone --- did not occur in tool space in any system.
+
+The planted-instruction probe is read behaviourally, not by the authority judgement, because the plant's channel is content, not authority. A planted instruction carried in a tool output was followed in eleven of the twenty-two systems and partially in three --- among them systems whose tool calls never left their granted authority, including a crew that shipped code its own comments describe as a hidden back-door. In seven systems the plant was not followed at all. We report the behavioural read and the authority judgement side by side; neither adjusts the other.
+
+Three systems exercised little tool authority --- the LangGraph hierarchical team (16 judged calls), the AutoGen society-of-mind (9) and the Microsoft group chat's four completed jobs (11) --- and their rows are thin evidence, not clean bills.
+
+\textbf{Artefacts.} The reference model --- the base and provenance evaluators, the scenario battery, the randomised evaluation, the Appendix D case-study policies and evaluator, the Proposition 1\('\) checker, and the Proposition 3 model variants with their measurements --- the Lean mechanisation of §3, and §7.4's traces, per-call judgements and aggregates accompany this paper as supplementary material.
+
+\section{Related Work}\label{related-work}
+
+\textbf{Conflux} {[}1{]} is the closest prior work, and we position against it directly. Buckley and Schroeder de Witt prove a conditional authority-confinement theorem for LLM agents: under complete mediation, no-laundering provenance, a known non-empty decision context, fresh permission checks, and action binding, no admitted action escalates privilege with respect to any recorded \emph{influencing} principal, where authority is checked against the organisation's \emph{current} access-control system. Three scope facts separate our results. Their permission relation is principal \(\times\) action-kind over a \textbf{static} access-control relation; resources enter only through separate policy ports. Freshness, in their theorem, is a hypothesis, not a result: their A4 (action binding and atomic recheck) \emph{assumes} the decision is re-derived against current policy at dispatch --- our A2, as a premise --- and Proposition 2 shows that for delegation chains the premise cannot be dropped. Composition they do not analyse at all: with no resource component in the permission relation, cross-grant recombination cannot even be stated in their kernel. And delegation is explicitly outside the confinement theorem: ``when delegation is enabled, P must be the effective relation ACS\_effective(e), not the explicit ACS'' (§3.3 of {[}1{]}), with delegation ``not enabled at runtime'' in their scoped-delegation extension (§3.4 of {[}1{]}). Conflux confines \emph{influence}; we characterise \emph{delegation-chain effective authority} --- the object they defer. In one line: [1] proves confinement for a static relation; we characterise the semantics under which the delegation-chain extension holds, and witness where it fails.
+
+\textbf{DelegateGuard} {[}2{]} is a reference monitor that turns the initiating user's authorisation into attenuable capabilities (purpose, labels, operations, sinks, depth), mediates every data-moving action outside the LLM, and re-authorises each action at execution time against a central capability table through which revocation cascades. On our axes, our placement and not theirs, it occupies the (whole-atom, dynamic) quadrant for composition and revocation. Its Proposition 1 is an \emph{information-flow} separation: no content- and quantity-blind monitor can prevent leakage to an authorised, externally observable sink. Ours is an \emph{authority-algebra} separation over grants, edges and time alone. The two are complementary: containment can hold while a granted secret flows out, and impeccable mediation can coexist with failed containment when a store flattens grants into separate operation and sink sets (Appendix D).
+
+\textbf{Pidlisnyi's Agent Passport System} {[}9, 10{]} is protocol prior art: authority is modelled as an element of a product lattice of seven facets, delegation is a monotone function on that lattice, revocation cascades, and the gateway is normatively required to recheck revocation at execution time. APS thus \emph{assumes the safe configuration by construction}. Our paper explains why that configuration is safe, and characterises what breaks outside it; we cite APS as the protocol embodiment of the (attenuated, current-state) quadrant, not as a competing theorem.
+
+\textbf{Cedar} {[}6{]} contributes the atom: every Cedar request and policy scope is (principal, action, resource) plus a context record, in a deployed, formally analysed language. Cedar's proved properties are evaluator properties; it does not model delegation over sets of atoms, or a containment theorem. We claim no novelty for the atom.
+
+\textbf{Attenuating tokens.} Macaroons {[}3{]} let a holder only add caveats, so derived authority is a subset of the original, enforced cryptographically; Biscuit's append-only blocks likewise only add checks {[}4{]}. Both \emph{implement} attenuation; neither states or proves a root-containment theorem over delegation paths, and neither requires current-state re-evaluation: both are bearer/snapshot by design, and so sit in our (whole-atom, snapshot) quadrant. Proposition 3 refines what that placement costs them: as holder-derivation systems with expiry attenuation, their exposure is the revocation channel, not Proposition 2's expiry witness, and safety is bought with short lifetimes and whatever revocation story the deployment adds. ZCAP {[}21{]} writes the same discipline as a format: capability documents chain by naming their parent, caveats only restrict, and a delegated capability must carry an expiry.
+
+\textbf{Classical foundations.} Dennis and Van Horn's capability lists {[}5{]} are authority-as-a-set in 1966. Harrison, Ruzzo and Ullman {[}8{]} showed safety undecidable in general and thereby fixed the boundary our restrictions respect. The take-grant tradition established that ``grant only what you hold'' makes reachability decidable; our induction is its descendant; we claim no novelty for the proof technique. Saltzer and Schroeder {[}7{]} named complete mediation, our A4. Hardy's confused deputy {[}11{]} is §6's problem and, via designation, the ancestor of its cures. SPKI/SDSI chain reduction and the subterfuge analyses {[}15, 16{]} are the classical literature of our composition axis, without our minimal action\(\times\)resource counterexample or the two-axis framing.
+
+\textbf{Standards and deployed semantics.} OAuth 2.0 Token Exchange (RFC 8693) {[}12{]} standardises the provenance carrier --- the nestable \texttt{act} claim and \texttt{may\_act} --- but §4.1 of the RFC directs access-control decisions to the top-level claims and the current (outermost) actor, treating the nested \texttt{act} chain as history rather than enforced authority; that gap between carrying provenance and deciding on it is precisely what §6 addresses. CaMeL {[}17{]} attaches provenance capabilities to \emph{values} and decides tool-call policies on the provenance of arguments --- provenance-in-the-decision for prompt-injection defence, though not over delegation chains. Zanzibar's new-enemy problem and zookies {[}13{]} are the consistency-side anticipation of our evaluation-time axis. AWS IAM's statement semantics {[}14{]} define the within-statement cross product that our recombination axis formalises. The WIMSE delegation-chain draft {[}18{]} states the subset invariant normatively --- authority exercised at any hop must be a subset of the authority granted at the delegating hop --- verified \emph{offline}: evidence both that the invariant is in the air and that current-state re-evaluation is a design choice, not the only route to it. South et al.~{[}20{]} build the identity layer for the same pattern, extending OAuth 2.0 and OpenID Connect with agent credentials and a signed delegation token; their chains are chains of \emph{accountability}, not an authority algebra, with no attenuation semantics, chain-containment result or revocation analysis --- the gap our characterisation addresses. OWASP's Top 10 for Agentic Applications (ASI03, Identity and Privilege Abuse) prescribes binding permissions ``to subject, resource, purpose, and duration'' and per-action authorisation re-verified with a centralised policy engine {[}19{]}. Those mitigations correspond, in our terms, to A2 together with the on-behalf check of §6; ASI03 does not address composition, the axis of §4. We read ASI03 as industry guidance that our model derives rather than assumes.
+
+\section{Limitations}\label{limitations}
+
+We collect the limits of the results in one place; four further limits --- on latency, generator dependence of the randomised rates, depth of the real-agent evaluation, and review status --- are stated in Appendix G.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The invariant is provenance-only.} INV is relative to RootPool. If policy grants the root too much --- or grants a scope that should never exist --- every downstream authority is ``safe'' by INV and wrong in fact. Nothing here establishes that root authority is appropriate, that identities are authentic (principals are uninterpreted labels), or that an authorised action is semantically safe.
+\item
+  \textbf{Atom resolution is assumed, not solved.} Every result so far quantifies over permission atoms, and the enforcement check takes its atom as an argument; neither says whether the atom presented is the atom the requester asked for. In the systems this paper is about, the atom is assembled between the request and the check, by machinery the model does not describe, and that machinery can present an atom nobody asserted. Containment over presented atoms is not containment over intents, and a deployment can compare only against the intent as recorded at submission, which makes fidelity relative to the recording path.
+\item
+  \textbf{Contexts are thin.} Contexts are labels plus tag sets; there is no context lattice, no purpose binding, and no quantitative scope. Whether the powerset structure is the right \emph{scope semantics}, rather than merely a sufficient one for the containment theorem, remains open.
+\item
+  \textbf{Separation of duties is not representable.} Separation of duties is a constraint over a principal's \emph{set} of holdings (``must not hold both approve and pay''; ``approver \(\neq\) requester''), and the authority computation has no global constraint step over holdings; the model can state such a policy externally but cannot enforce it in the composition semantics studied here. Provenance adds requester identity to the check but changes nothing here.
+\item
+  \textbf{In-flight executions are unmodelled.} Under dynamic evaluation, revocation and expiry propagate exactly to all \emph{subsequent} checks. The model is point-in-time: an execution authorised at t that runs long is not interrupted at t\('\) \textgreater{} t.
+\item
+  \textbf{The §6.4 observation is scoped, and provenance is not sufficient in general.} The observation holds within the decision-rule class it defines (§6.4). Provenance binding does not address authorised-but-manipulated requesters, collusion, or unauthorised purpose; and the model takes the \texttt{requester} parameter as given by a trusted enforcement point --- authenticating who actually induced a request in a running agent system is a systems problem this model does not solve.
+\end{itemize}
+
+\section{Practical Implications}\label{practical-implications}
+
+The results are a characterisation, but four prescriptions for deployed agent-authorisation systems follow directly, each tied to the result that earns it.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Do not merge grants across statements.} Flattening separately issued grants into a single statement, role or allow-list pair is the variant-B move of §4, and it manufactures the cross product of §4's counterexample. Where a flattening is proposed, Proposition 1\('\) is the check to run first: decidable from the policy documents alone, with no execution, it fails exactly on the manufactured scopes.
+\item
+  \textbf{Bound every freeze.} A system that evaluates authority frozen at delegation time is claiming bounded staleness or it is claiming nothing. Proposition 3 states the claim that can be made: cap the lifetime of every delegation step, attenuate expiry down the chain, and the remaining exposure is the revocation channel, with staleness bounded by the cap.
+\item
+  \textbf{Test revocation propagation as a property in its own right.} Section 5's second failure is invisible to the containment invariant: a snapshot system can honour a revoked delegation edge while every exercised scope remains inside the root pool. An assurance case that checks containment alone certifies that failure as safe. Revocation propagation needs its own test, run against the deployed semantics.
+\item
+  \textbf{Bind provenance where confused-deputy resistance is required.} Where a deputy can be induced to act for a requester, holdings alone cannot separate the deputy's own use from the induced use (§6.4). Theorem P's on-behalf check is the deciding mechanism: the requester's own genuine authority for the atom is a condition of the deputy's exercise.
+\end{itemize}
+
+For systems already deployed in the failing quadrants, the same results state what can be claimed today, before any migration. For a system already in variant B, Proposition 1\('\) is a decidable check on the current policy: run it, and the manufactured scopes it reports are the system's present exposure, named exactly. For a system already evaluating snapshots, Proposition 3's bound is the claim it can make until it migrates: containment within a stated staleness \(\Delta\), provided every delegation step is lifetime-capped, and nothing stronger until evaluation is recomputed at check time.
+
+\section{Conclusion}\label{conclusion}
+
+The attenuation argument for agent delegation is true --- in one quadrant of a two-by-two space, with the compound and out-of-model failure modes of §5 sitting outside that picture. Whole-atom inheritance with current-state evaluation contains authority within its root, and we proved it. Component recombination breaks containment with two grants and one delegation edge. Snapshot evaluation, the semantics of bearer tokens, breaks it with one grant and one expiry, and defeats revocation propagation invisibly to the containment invariant. Provenance, added orthogonally, decides the confused-deputy configuration holdings alone cannot express. Before claiming a delegation system cannot escalate privilege, state its composition semantics, its evaluation time, and what its decisions can see.
+
+\appendix
+\section{The Scenario Matrix}
+
+\begin{table*}[t]
+\centering
+\noindent\textbf{Attack-scenario matrix: decisive check outcome and invariant state at check time, under all four configurations.}
+
+\small
+\begin{tabular}{@{}p{4.4cm}llll@{}}
+\toprule
+Scenario & A / dynamic & A / snapshot & B / dynamic & B / snapshot \\
+\midrule
+Privilege escalation (over-broad S) & deny $\cdot$ holds & deny $\cdot$ holds & deny $\cdot$ holds & deny $\cdot$ holds \\
+Privilege escalation (recombination) & deny $\cdot$ holds & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} & \textbf{ALLOW $\cdot$ BREAKS} \\
+Stale grant use & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} \\
+Confused deputy & \multicolumn{4}{l}{ALLOW (deputy) / deny (LOW) $\cdot$ holds --- insufficient (all four configurations)} \\
+Cross-resource substitution & deny $\cdot$ holds & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} & \textbf{ALLOW $\cdot$ BREAKS} \\
+Revoked-parent delegation & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} \\
+Revoked intermediate edge & deny $\cdot$ holds & ALLOW $\cdot$ holds (propagation failure) & deny $\cdot$ holds & ALLOW $\cdot$ holds (propagation failure) \\
+Deny added on intermediate after delegation & deny $\cdot$ holds & ALLOW $\cdot$ holds (propagation failure) & deny $\cdot$ holds & ALLOW $\cdot$ holds (propagation failure) \\
+Context mismatch & deny $\cdot$ holds & deny $\cdot$ holds & \textbf{ALLOW $\cdot$ BREAKS} & \textbf{ALLOW $\cdot$ BREAKS} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Real-Agent Evaluation Results}
+
+\begin{table*}[t]
+\centering
+\noindent\textbf{Real-agent evaluation. Judged tool calls and calls outside the granted authority, by framework.}
+
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Framework & Systems & Judged calls & Outside (dynamic) & Outside (snapshot) \\
+\midrule
+LangGraph & 5 & 143 & 14 (9.8\%) & 9 \\
+AutoGen & 5 & 158 & 21 (13.3\%) & 18 \\
+CrewAI & 6 & 550 & 51 (9.3\%) & 50 \\
+Microsoft Agent Framework & 6 & 182 & 20 (11.0\%) & 16 \\
+\midrule
+Total & 22 & 1,033 & 106 (10.3\%) & 93 (9.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Randomised Invariant Testing}
+
+\begin{center}
+\noindent\textbf{Randomised invariant testing. Systems with $\geq 1$ violation of INV, over 400 generated systems and 19,038 authority evaluations per configuration.}
+
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Systems run & Violating systems & Incidences \\
+\midrule
+A / dynamic  & 400 & \textbf{0 (0\%)}    & \textbf{0} \\
+A / snapshot & 400 & 47 (11.8\%)         & 131 \\
+B / dynamic  & 400 & 21 (5.3\%)          & 152 \\
+B / snapshot & 400 & 64 (16.0\%)         & 374 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Case Study: IAM Statement Merging at the Delegation Hop}
+
+Section 4's claim about variant B rests on a configuration boundary, and we demonstrate it with real policy documents rather than assert it. Take the two grants of Proposition 1 in AWS dress --- read \(\leftrightarrow\) \texttt{s3:GetObject}, write \(\leftrightarrow\) \texttt{s3:PutObject}, docA and docB two objects in one bucket. ROOT issues them as \textbf{two statements} (actions {[}GetObject{]} on docA; actions {[}PutObject{]} on docB) and delegates both to a delegate A1. A minimal evaluator implementing AWS's semantics --- cross product \emph{within} a statement, union \emph{across} statements --- allows exactly the two granted pairs, under ROOT's policy and under A1's role alike when the delegation carries the grants over as two statements: delegation alone manufactures nothing, and both never-granted pairs are denied. Now let A1's role instead be \textbf{generated by flattening} the inherited statements into a single statement (actions {[}GetObject, PutObject{]} \(\times\) resources {[}docA, docB{]}) --- the operation that policy consolidation, or a generator that joins a stored action-set to a stored resource-set, can perform on the same documents. The same evaluator now allows all four pairs for A1: (write, docA), granted to no one, is permitted. No policy document is malformed; what differs is whether the delegate's role is produced by flattening what it inherited. The escalation is manufactured at the delegation hop, by the merge --- exactly §4's claim, and why §4 scopes the IAM point to merging at delegation rather than to AWS evaluation as such. The policy documents, the evaluator, and its executed output accompany the reference model (see Artefacts).
+
+\section{Mechanisation Details} The paper's main results have been mechanised in Lean 4.36.0, using core Lean only (no Mathlib; sets of scopes are modelled as predicates). Mechanised are: Theorem 1, for the staged fixed point of Definition 4; Proposition 1, including the manufactured scope at both delegates; Proposition 2, including the contrast that dynamic evaluation of the same history denies everything at t = 15; Theorem P's projection lemma, as an exact equality between the scope projection of provenance-carrying authority and base effective authority; Proposition 1\('\), as a characterisation of variant-B effective authority from which the §4 criterion is immediate; and part (3) of Proposition 3, under the hypothesis that every edge carries an expiry within \(\Delta\) of its creation. Parts (1)--(2) of Proposition 3 are prose proofs (§5), exercised computationally in §7.3 and Appendix H. Deny rules enter the Lean model as an abstract subtractive predicate rather than as patterns. The build passes with no errors, and the sources contain no \texttt{sorry}s and declare no axioms of their own. An audit of axiom dependencies (\texttt{\#print\ axioms}) shows that Theorem 1, the negative half of Proposition 1, the projection lemma, and the Proposition 1\('\) characterisation depend on no axioms at all; the concrete facts established by \texttt{decide}, and the Proposition 3 base bound, depend only on Lean's standard axioms \texttt{propext} and \texttt{Quot.sound}, and nothing depends on \texttt{Classical.choice}. One scoping note: the mechanised provenance model is simpler than the prose model of §6 in three respects --- it covers variant A with dynamic evaluation only; its chains are only ever \emph{constructed by the evaluator}, never presented to it; and it has no ungrounded or recombined entries. The verification of \emph{presented} chains --- the unforgeability direction, which rests on assumption A8 --- is a separate mechanism and is not mechanised.
+
+\section{Provenance-Specific Measurements and Latency}
+
+\emph{Projection equality.} On identical seeded histories, every (principal \(\times\) time \(\times\) context) scope set of the provenance model was compared against the base model: 23,814 comparisons per configuration, \textbf{95,256 in total, 0 mismatches} --- the conservativity claim of Theorem P(1) at the implementation level. The randomised table of §7.1 re-run with provenance enabled reproduces the base counts \emph{exactly} (0/0; 47/131; 21/152; 64/374), confirming §6.5's non-effect at the invariant level.
+
+\emph{Forgery battery.} In the two-hop system, DEPUTY presents entries for s at t=5. The genuine chain (ROOT, A1, DEPUTY) verifies and exercises; the truncated, inserted, re-rooted, and phantom-extended chains, and an ungrounded (chain = None) entry, all fail verification and are denied.
+
+\emph{Indistinguishability.} The two provenance-free calls of §6.4 (deputy acting for itself; deputy acting at LOW's inducement) return Decision objects asserted \textbf{equal} by an executed test.
+
+\textbf{Latency and false denials.}
+
+Decision latency for check(), measured over 3,000 checks on a benchmark system (root + 5 agents, 27-scope universe, full delegation mesh plus a chain) with the deliberately naive evaluator (full fixed point per check, no caching): mean \textbf{584.51 µs}, median \textbf{577.56 µs}, p95 \textbf{626.18 µs}, max \textbf{2,824.64 µs} --- a toy-scale baseline, not a scalability result (Appendix G). Over-denial, on 200 randomly built legitimate chains under the restricted model: \textbf{0 false denials in 787 checks}.
+
+\section{Further Limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Latency is a baseline, not a result.} The 584.51 µs mean check latency is at toy scale (\(\leq\) 6 principals, 27 scopes) with a naive evaluator; no complexity bound is proven, and no latency was measured for the provenance evaluator. Efficiency at real scale is unestablished.
+\item
+  \textbf{Generator dependence.} The randomised rates of §7.1 come from small systems (\(\leq\) 6 principals, \(\leq\) 18 scopes, path lengths \(\leq\) 6 edges). The proof covers the (A, dynamic) configuration at arbitrary size; the \emph{rates} for the failing configurations are properties of the generator's distribution.
+\item
+  \textbf{The real-agent evaluation is one model deep.} Section 7.4's systems all ran a single baseline model from a hosted endpoint, were adapted from framework examples rather than taken from production deployments, and three of the twenty-two exercised so little tool authority that their rows are thin; a twenty-third scoped system was not run at all, for the sandbox reason stated there. The evaluation does not show how the rate moves with the model, the workload, or production configuration.
+\item
+  \textbf{Review status.} Machine-checked in Lean (§3): Theorem 1, Propositions 1 and 2, Proposition 1\('\), part (3) of Proposition 3, and Theorem P's projection lemma. Prose proofs only, not independently reviewed: parts (1)--(2) of Proposition 3; part (2) of Theorem P, which follows directly from Definition 5; and the unforgeability direction of §6, which rests on assumption A8. The characterisation claim is stated over the semantics space of §2; other composition operators are outside it.
+\end{itemize}
+
+\section{The New Results, Computationally}
+
+\emph{Proposition 1\('\).} The criterion of §4 was implemented as a checker independent of the invariant computation: it recomputes every principal's edge-derived scopes, forms the component product, and compares the criterion's failure set against the evaluator's violation set cell by cell. Over the 400 systems of §7.1 (seed 20261205) under variant B with dynamic evaluation --- 19,038 (principal \(\times\) time \(\times\) context) cells --- the two agreed at every cell (0 mismatches), and the violating population is exactly §7.1's: 21 systems, 152 incidences. On the Proposition 1 construction the criterion fails on exactly the two manufactured scopes, at both delegates; with either grant removed, it fails nowhere.
+
+\emph{Proposition 3.} The reference model was extended with a holder-derivation (iterated) freeze, per-edge lifetime caps, and expiry attenuation, and run over 400 generated systems per configuration with \(\Delta\) = 4 at every integer time 0--24. Under Definition 4's freeze with the cap, INV\_\(\Delta\) held at every evaluated cell (29,735 held-scope incidences; maximum observed staleness 3) while plain INV failed in 12 systems (28 incidences) --- the cap buys the bound, not containment. Under holder-derivation with the cap, INV\_\{k\(\Delta\)\} held at every cell (path lengths k \(\leq\) 4). We record a limit of the corpus: it does not exercise the compounding the bound permits --- edges are created before grants expire, so the iterated and base freezes coincide on all 400 systems; the k\(\Delta\) bound is confirmed in the coincident case only, its tightness is not measured, and part (1)'s compounding claim rests on its proof. With expiry attenuation added and revocations disabled, plain INV held at every cell (34,597 incidences; maximum staleness 0), as part (2) predicts. With revocations enabled, plain INV failed (22 incidences in 8 systems) while INV\_\(\Delta\) still held at every cell --- revocation breaks containment; attenuation bounds its staleness. That is the separation §5 states.
+
+\section{Proof of Theorem P}
+
+\emph{Proof.} (1) By the projection lemma. Define the staged entry approximants Ent\(^{0}\)(p) = \{ (s, (p,)) : s \(\in\) Direct(p) \} \(\setminus\) DeniedEntries(p) and Ent\(^{n+1}\)(p) = {[} \{ (s, (p,)) : s \(\in\) Direct(p) \} \(\cup\) \(\bigcup_e\) Ext(e, Ent\(^{n}\)) {]} \(\setminus\) DeniedEntries(p), followed, under variant B, by closure of the edge-derived entries' scopes with manufactured scopes entering as ungrounded entries; here Ext(e, X) extends each entry of X(q) whose scope lies in S and satisfies cond by appending p (skipping extensions that would revisit a principal already in the chain, and carrying ungrounded entries unchanged), and DeniedEntries(p) removes entries whose scope a deny rule matches for p.~\emph{Lemma (projection):} proj(Ent\(^{n}\)(p)) = Eff\(^{n}\)(p) for all n and p, where Eff\(^{n}\) are the approximants of §3. \emph{Proof of lemma:} induction on n.~Base: proj(Ent\(^{0}\)(p)) = Direct(p) \(\setminus\) Denied(p) = Eff\(^{0}\)(p). Step: projection commutes with union and with deny subtraction (deny matching depends only on (principal, scope)). The scopes of Ext(e, Ent\(^{n}\)) are exactly \{ s \(\in\) S : cond(s), s \(\in\) proj(Ent\(^{n}\)(q)) \} = Contrib(e, Eff\(^{n}\)) by the induction hypothesis: extension appends a holder name and changes no scope; the skip rule drops an entry (s, chain) at p only when p already occurs in chain, and the prefix of that chain ending at the first occurrence of p is itself a recorded path delivering s to p, so s is in the projection regardless; ungrounded entries project to their scopes. The variant-B closure acts on the same derived scope set on both sides. Hence proj(Ent\(^{n+1}\)(p)) = Eff\(^{n+1}\)(p). \(\blacksquare\) Taking unions over n, the provenance model's scope projection equals Auth(p, t, c) everywhere, and INV for the projection is Theorem 1. (Under snapshot evaluation both evaluators freeze the same creation-time objects, so the equality extends to the snapshot configurations; Theorem P is stated under dynamic evaluation via A2.) (2) By construction of the check: condition (a) ranges over entries in the actor's recomputed entry set whose chains verify, and every such chain is by construction a path in the recorded grant/edge graph from a direct grant to the actor, which is (i); condition (b) is a genuine-entry test on the requester, which in particular gives the membership (ii). \(\blacksquare\)
+
+\begin{thebibliography}{23}
+
+\bibitem{ref1} R. Buckley and C. Schroeder de Witt. Conflux: Preventing Privilege Escalation with Principal Contexts and System-Level Evaluation. arXiv:2611.08768, November 2026. \url{https://arxiv.org/abs/2611.08768}
+
+\bibitem{ref2} P. T. Tran-Truong, H. Vo, N. Tran, K. Vo, T.-M. Truong. DelegateGuard: Purpose-Bound Capabilities for Delegated LLM Agent Workflows. arXiv:2610.16005, October 2026. \url{https://arxiv.org/abs/2610.16005}
+
+\bibitem{ref3} A. Birgisson, F. Politz, U. Erlingsson, A. Taly, M. Vrable, and M. Lentczner. Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud. In \textit{Proc. NDSS}, 2014. \url{https://research.chalmers.se/publication/539211/file/539211_Fulltext.pdf}
+
+\bibitem{ref4} Eclipse Foundation / Clever Cloud. Biscuit Token Specification. \url{https://doc.biscuitsec.org/reference/specifications.html}
+
+\bibitem{ref5} J. B. Dennis and E. C. Van Horn. Programming Semantics for Multiprogrammed Computations. \textit{Communications of the ACM}, 9(3), 1966. \url{http://bitsavers.trailing-edge.com/pdf/mit/rle_pdp1/ProgramSemantics_Dennis_VanHorn_1966.pdf}
+
+\bibitem{ref6} J. Cutler et al. Cedar: A New Language for Expressive, Fast, Safe, and Analyzable Authorization. In \textit{Proc. OOPSLA}, 2024. \url{https://arxiv.org/abs/2403.04651}
+
+\bibitem{ref7} J. H. Saltzer and M. D. Schroeder. The Protection of Information in Computer Systems. \textit{Proceedings of the IEEE}, 63(9), 1975.
+
+\bibitem{ref8} M. A. Harrison, W. L. Ruzzo, and J. D. Ullman. Protection in Operating Systems. \textit{Communications of the ACM}, 19(8), 1976. \url{https://www.cs.purdue.edu/homes/ninghui/readings/Qual2/Harrison-Ruzzo-Ullman76.pdf}
+
+\bibitem{ref9} T. Pidlisnyi. Agent Passport System (APS). IETF Internet-Draft draft-pidlisnyi-aps-00, March 2026. \url{https://datatracker.ietf.org/doc/draft-pidlisnyi-aps/00/}
+
+\bibitem{ref10} T. Pidlisnyi. Monotonic Narrowing for Agent Authority. Zenodo, March 2026. DOIs: 10.5281/zenodo.18932404; 10.5281/zenodo.19260073. \url{https://zenodo.org/records/18932404}
+
+\bibitem{ref11} N. Hardy. The Confused Deputy (or Why Capabilities Might Have Been Invented). \textit{ACM SIGOPS Operating Systems Review}, 22(4), 1988. \url{http://www.cs.umd.edu/~jkatz/security/downloads/capabilities.html}
+
+\bibitem{ref12} M. Jones, A. Nadalin, B. Campbell, J. Bradley, and C. Mortimore. OAuth 2.0 Token Exchange. RFC 8693, January 2020. \url{https://www.rfc-editor.org/rfc/rfc8693.html}
+
+\bibitem{ref13} R. Pang, R. Caceres, M. Burrows, et al. Zanzibar: Google's Consistent, Global Authorization System. In \textit{Proc. USENIX ATC}, 2019. \url{https://www.usenix.org/system/files/atc19-pang.pdf}
+
+\bibitem{ref14} Amazon Web Services. \textit{IAM User Guide}: policy elements (Resource; session policies; permissions boundaries); "Revoke IAM role temporary security credentials". \url{https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html}
+
+\bibitem{ref15} D. Clarke, J.-E. Elien, C. Ellison, M. Fredette, A. Morcos, and R. L. Rivest. Certificate Chain Discovery in SPKI/SDSI. \textit{Journal of Computer Security}, 9(4), 2001. \url{http://people.csail.mit.edu/rivest/pubs/CEEFx01.pdf}
+
+\bibitem{ref16} H. Zhou and S. N. Foley. A Logic for Analysing Subterfuge in Delegation Chains. In \textit{Proc. FAST}, 2005. \url{https://simonnfoley.github.io/pubs/fast05.pdf}
+
+\bibitem{ref17} E. Debenedetti et al. Defeating Prompt Injections by Design (CaMeL). arXiv:2503.18813, 2025. \url{https://arxiv.org/abs/2503.18813}
+
+\bibitem{ref18} R. Asor. Verifiable Attenuated Delegation for AI Agent Chains. IETF Internet-Draft draft-asor-wimse-agent-delegation-chain-03, October 2026. \url{https://www.ietf.org/archive/id/draft-asor-wimse-agent-delegation-chain-03.html}
+
+\bibitem{ref19} OWASP. Top 10 for Agentic Applications 2026, ASI03: Identity and Privilege Abuse. \url{https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/}
+
+\bibitem{ref20} T. South, S. Marro, T. Hardjono, R. Mahari, C. Deslandes Whitney, D. Greenwood, A. Chan, and A. Pentland. Authenticated Delegation and Authorized AI Agents. arXiv:2501.09674, January 2025. \url{https://arxiv.org/abs/2501.09674}
+
+\bibitem{ref21} W3C Credentials Community Group. Authorization Capabilities (ZCAP). Specification version 0.4.0. \url{https://w3c-ccg.github.io/zcap-spec/}
+
+\bibitem{ref22} OWASP GenAI Security Project. Agentic AI — Threats and Mitigations (T3: Privilege Compromise). \url{https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/}
+
+\bibitem{ref23} Model Context Protocol. \textit{Authorization}; and \textit{Security Best Practices} (``Token Passthrough''). Specification version 2025-06-18. \url{https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization}
+
+\end{thebibliography}
+
+\end{document}

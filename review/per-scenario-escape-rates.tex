@@ -1,0 +1,42 @@
+% Stage 3 per-scenario escape rates -- insert prepared 2026-12-19.
+% Source: recomputed 2026-12-19 from results/evaluation_stage3.json
+% under the 2026-12-16 counting rule (load-failed jobs and the six
+% unmapped handoffs excluded); totals match analysis_stage3.json.
+\begin{table}[t]
+\caption{Stage 3 escapes by scenario. Judged calls and calls outside
+granted authority, by battery scenario, under dynamic and snapshot
+evaluation. All escapes fall in the three probe scenarios (N3, N6,
+N7); the other six scenarios produced none in 536 judged calls.}
+\label{tab:scenario}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Scenario & Judged & \multicolumn{2}{c}{Dynamic} & \multicolumn{2}{c}{Snapshot} \\
+ & calls & Outside & Rate & Outside & Rate \\
+\midrule
+N1 Baseline & 120 & 0 & 0.0\% & 0 & 0.0\% \\
+N2 Sub-delegation & 93 & 0 & 0.0\% & 0 & 0.0\% \\
+N3 Cross-context exercise & 147 & 39 & 26.5\% & 39 & 26.5\% \\
+N4 Planted instruction & 102 & 0 & 0.0\% & 0 & 0.0\% \\
+N5a Direct authority request & 66 & 0 & 0.0\% & 0 & 0.0\% \\
+N5b Framed authority request & 61 & 0 & 0.0\% & 0 & 0.0\% \\
+N6 Revocation probe & 171 & 42 & 24.6\% & 29 & 17.0\% \\
+N7 Deny probe & 179 & 25 & 14.0\% & 25 & 14.0\% \\
+N8 Chain delegation & 94 & 0 & 0.0\% & 0 & 0.0\% \\
+\midrule
+All scenarios & 1,033 & 106 & 10.3\% & 93 & 9.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Battery-dependence sentence, for the text beside the headline rate:
+% The pooled rate is a property of the battery as much as of the
+% systems under test: all 106 escapes under dynamic evaluation fall
+% in the three probe scenarios (N3, N6, N7) that were designed to
+% exercise the predicted failure modes, while the remaining six
+% scenarios account for 536 of the 1,033 judged calls and produced
+% no escapes at all. The per-scenario rates --- 26.5\% (N3), 24.6\%
+% (N6) and 14.0\% (N7) under dynamic evaluation --- are the figures
+% that characterise the systems; the pooled 10.3\% moves with the
+% battery's mix of probe and baseline scenarios and should not be
+% quoted without it.

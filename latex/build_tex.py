@@ -187,8 +187,11 @@ def main() -> None:
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 \setcopyright{none}
+\settopmatter{printacmref=false}
 %% Venue family only; fill in the year/location for the actual SACMAT edition at submission time.
-\acmConference[SACMAT]{ACM Symposium on Access Control Models and Technologies}{}{}
+\acmConference[SACMAT]{ACM Symposium on Access Control Models and Technologies}{July 19--21, 2027}{Durham, United Kingdom}
+\acmDOI{}
+\acmISBN{}
 
 \title{When Does Delegation Escalate? A Two-Axis Characterisation of Authority Containment for Autonomous Agent Systems}
 
