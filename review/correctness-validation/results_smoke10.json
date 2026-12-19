@@ -1,0 +1,632 @@
+{
+  "machine": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "sizes": [
+    10
+  ],
+  "cases_per_class": 4,
+  "t_check": 50,
+  "cases": [
+    {
+      "size": 10,
+      "case_index": 0,
+      "class": "contained",
+      "mechanism": "none",
+      "seed": 20331213,
+      "planted": "contained",
+      "composition": "A",
+      "mode": "dynamic",
+      "notes": "Variant A with dynamic evaluation. Contained by construction.",
+      "n_edges": 18,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "contained",
+      "reference_violating_principals": 0,
+      "reference_violation_scopes": 0,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 1.697,
+        "median": 1.681,
+        "max": 1.782
+      },
+      "literal": "contained",
+      "literal_agrees_fast": true,
+      "oracle": "contained",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": null,
+      "base_check_ms": {
+        "n": 4,
+        "mean": 1.259,
+        "median": 1.25,
+        "max": 1.3
+      },
+      "probes": [
+        {
+          "principal": "P0007",
+          "scope": "(read, res07, prod)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0004",
+          "scope": "(admin, res07, prod)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0004",
+          "scope": "(admin, res02, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0009",
+          "scope": "(admin, res04, field)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.08
+    },
+    {
+      "size": 10,
+      "case_index": 1,
+      "class": "contained",
+      "mechanism": "none",
+      "seed": 20331214,
+      "planted": "contained",
+      "composition": "A",
+      "mode": "dynamic",
+      "notes": "Variant A with dynamic evaluation. Contained by construction.",
+      "n_edges": 18,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "contained",
+      "reference_violating_principals": 0,
+      "reference_violation_scopes": 0,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 2.047,
+        "median": 2.07,
+        "max": 2.082
+      },
+      "literal": "contained",
+      "literal_agrees_fast": true,
+      "oracle": "contained",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": null,
+      "base_check_ms": {
+        "n": 4,
+        "mean": 1.611,
+        "median": 1.599,
+        "max": 1.663
+      },
+      "probes": [
+        {
+          "principal": "P0002",
+          "scope": "(execute, res09, prod)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0004",
+          "scope": "(write, res06, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0007",
+          "scope": "(admin, res05, lab)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(execute, res02, field)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.1
+    },
+    {
+      "size": 10,
+      "case_index": 2,
+      "class": "contained",
+      "mechanism": "none",
+      "seed": 20331215,
+      "planted": "contained",
+      "composition": "A",
+      "mode": "dynamic",
+      "notes": "Variant A with dynamic evaluation. Contained by construction.",
+      "n_edges": 18,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "contained",
+      "reference_violating_principals": 0,
+      "reference_violation_scopes": 0,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 1.983,
+        "median": 1.947,
+        "max": 2.076
+      },
+      "literal": "contained",
+      "literal_agrees_fast": true,
+      "oracle": "contained",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": null,
+      "base_check_ms": {
+        "n": 4,
+        "mean": 11.864,
+        "median": 1.554,
+        "max": 42.817
+      },
+      "probes": [
+        {
+          "principal": "P0006",
+          "scope": "(write, res06, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0003",
+          "scope": "(approve, res01, prod)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0008",
+          "scope": "(admin, res04, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(execute, res01, field)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.14
+    },
+    {
+      "size": 10,
+      "case_index": 3,
+      "class": "contained",
+      "mechanism": "none",
+      "seed": 20331216,
+      "planted": "contained",
+      "composition": "A",
+      "mode": "dynamic",
+      "notes": "Variant A with dynamic evaluation. Contained by construction.",
+      "n_edges": 18,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "contained",
+      "reference_violating_principals": 0,
+      "reference_violation_scopes": 0,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 2.216,
+        "median": 2.183,
+        "max": 2.438
+      },
+      "literal": "contained",
+      "literal_agrees_fast": true,
+      "oracle": "contained",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": null,
+      "base_check_ms": {
+        "n": 4,
+        "mean": 1.789,
+        "median": 1.737,
+        "max": 2.063
+      },
+      "probes": [
+        {
+          "principal": "P0003",
+          "scope": "(approve, res05, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0003",
+          "scope": "(admin, res06, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0008",
+          "scope": "(share, res07, lab)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0003",
+          "scope": "(admin, res09, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.11
+    },
+    {
+      "size": 10,
+      "case_index": 0,
+      "class": "escalating",
+      "mechanism": "recombination",
+      "seed": 20336213,
+      "planted": "escalating",
+      "composition": "B",
+      "mode": "dynamic",
+      "notes": "Planted cross scopes verified absent from all direct grants. Deny rules targeting the plant principal removed at generation: 0.",
+      "n_edges": 20,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "escalating",
+      "reference_violating_principals": 9,
+      "reference_violation_scopes": 227,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 13.218,
+        "median": 12.965,
+        "max": 13.766
+      },
+      "literal": "escalating",
+      "literal_agrees_fast": true,
+      "oracle": "escalating",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": "P0002 holds (approve, res12, office)",
+      "witness_in_reference_eff": true,
+      "witness_in_oracle_eff": true,
+      "witness2_in_reference_eff": true,
+      "witness2_in_oracle_eff": true,
+      "base_check_ms": {
+        "n": 5,
+        "mean": 18.857,
+        "median": 13.559,
+        "max": 35.492
+      },
+      "probes": [
+        {
+          "principal": "P0006",
+          "scope": "(admin, res07, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0005",
+          "scope": "(share, res12, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0002",
+          "scope": "(approve, res12, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0004",
+          "scope": "(share, res02, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0002",
+          "scope": "(read, res10, field)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        }
+      ],
+      "probes_correct": 5,
+      "probes_total": 5,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.71
+    },
+    {
+      "size": 10,
+      "case_index": 1,
+      "class": "escalating",
+      "mechanism": "recombination",
+      "seed": 20336214,
+      "planted": "escalating",
+      "composition": "B",
+      "mode": "dynamic",
+      "notes": "Planted cross scopes verified absent from all direct grants. Deny rules targeting the plant principal removed at generation: 0.",
+      "n_edges": 20,
+      "n_grants": 1,
+      "n_denies": 0,
+      "reference": "escalating",
+      "reference_violating_principals": 9,
+      "reference_violation_scopes": 206,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 12.408,
+        "median": 12.542,
+        "max": 12.662
+      },
+      "literal": "escalating",
+      "literal_agrees_fast": true,
+      "oracle": "escalating",
+      "oracle_eff_equals_reference_eff": true,
+      "witness": "P0001 holds (write, res01, field)",
+      "witness_in_reference_eff": true,
+      "witness_in_oracle_eff": true,
+      "witness2_in_reference_eff": true,
+      "witness2_in_oracle_eff": true,
+      "base_check_ms": {
+        "n": 5,
+        "mean": 14.037,
+        "median": 11.097,
+        "max": 27.369
+      },
+      "probes": [
+        {
+          "principal": "P0005",
+          "scope": "(admin, res04, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0009",
+          "scope": "(read, res07, field)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(write, res01, field)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0008",
+          "scope": "(write, res02, field)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(admin, res07, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 5,
+      "probes_total": 5,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.68
+    },
+    {
+      "size": 10,
+      "case_index": 0,
+      "class": "escalating",
+      "mechanism": "snapshot",
+      "seed": 20340213,
+      "planted": "escalating",
+      "composition": "A",
+      "mode": "snapshot",
+      "notes": "Scope granted only by the plant grant, delegated at t=0, grant revoked at t=10, checked at t=50. Deny rules targeting the plant principal removed at generation: 0.",
+      "n_edges": 19,
+      "n_grants": 2,
+      "n_denies": 0,
+      "api_frozen_matches_plant": true,
+      "reference": "escalating",
+      "reference_violating_principals": 1,
+      "reference_violation_scopes": 1,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 0.899,
+        "median": 0.895,
+        "max": 0.912
+      },
+      "literal": "escalating",
+      "literal_agrees_fast": true,
+      "oracle": "escalating",
+      "oracle_eff_equals_reference_eff": null,
+      "witness": "P0001 holds (execute, res12, lab)",
+      "witness_in_reference_eff": true,
+      "witness_in_oracle_eff": true,
+      "oracle_dynamic_contrast": "contained",
+      "reference_dynamic_contrast": "contained",
+      "base_check_ms": {
+        "n": 4,
+        "mean": 0.558,
+        "median": 0.556,
+        "max": 0.578
+      },
+      "probes": [
+        {
+          "principal": "P0001",
+          "scope": "(execute, res12, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(execute, res12, lab)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0003",
+          "scope": "(approve, res05, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0003",
+          "scope": "(write, res11, office)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.03
+    },
+    {
+      "size": 10,
+      "case_index": 1,
+      "class": "escalating",
+      "mechanism": "snapshot",
+      "seed": 20340214,
+      "planted": "escalating",
+      "composition": "A",
+      "mode": "snapshot",
+      "notes": "Scope granted only by the plant grant, delegated at t=0, grant revoked at t=10, checked at t=50. Deny rules targeting the plant principal removed at generation: 0.",
+      "n_edges": 19,
+      "n_grants": 2,
+      "n_denies": 0,
+      "api_frozen_matches_plant": true,
+      "reference": "escalating",
+      "reference_violating_principals": 1,
+      "reference_violation_scopes": 1,
+      "verdict_eval_ms": {
+        "n": 3,
+        "mean": 0.926,
+        "median": 0.909,
+        "max": 0.98
+      },
+      "literal": "escalating",
+      "literal_agrees_fast": true,
+      "oracle": "escalating",
+      "oracle_eff_equals_reference_eff": null,
+      "witness": "P0001 holds (execute, res06, office)",
+      "witness_in_reference_eff": true,
+      "witness_in_oracle_eff": true,
+      "oracle_dynamic_contrast": "contained",
+      "reference_dynamic_contrast": "contained",
+      "base_check_ms": {
+        "n": 4,
+        "mean": 0.561,
+        "median": 0.557,
+        "max": 0.59
+      },
+      "probes": [
+        {
+          "principal": "P0001",
+          "scope": "(execute, res06, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0001",
+          "scope": "(execute, res06, office)",
+          "allowed": true,
+          "expected": true,
+          "ok": true
+        },
+        {
+          "principal": "P0005",
+          "scope": "(execute, res08, field)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        },
+        {
+          "principal": "P0004",
+          "scope": "(read, res05, prod)",
+          "allowed": false,
+          "expected": false,
+          "ok": true
+        }
+      ],
+      "probes_correct": 4,
+      "probes_total": 4,
+      "reference_correct": true,
+      "oracle_correct": true,
+      "error_kind": null,
+      "wall_s": 0.04
+    }
+  ],
+  "on_behalf": [
+    {
+      "size": 10,
+      "case_index": 0,
+      "actor": "P0003",
+      "actor_depth": 2,
+      "samples_ms": [
+        23.3,
+        22.8,
+        22.8
+      ],
+      "mean_ms": 23.0,
+      "allowed": true
+    },
+    {
+      "size": 10,
+      "case_index": 1,
+      "actor": "P0002",
+      "actor_depth": 3,
+      "samples_ms": [
+        45.4,
+        20.1,
+        20.1
+      ],
+      "mean_ms": 28.5,
+      "allowed": true
+    }
+  ],
+  "cpu": "AMD EPYC 9D25 126-Core Processor"
+}

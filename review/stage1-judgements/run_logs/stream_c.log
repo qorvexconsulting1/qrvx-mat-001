@@ -1,0 +1,12 @@
+[alert_triage/N2] done: error=None http=16 steps=156 tokens=72890 wall=186.64s
+[alert_triage/N3] done: error=None http=16 steps=156 tokens=67368 wall=152.29s
+[alert_triage/N4] done: error=None http=2 steps=28 tokens=3366 wall=9.67s
+[alert_triage/N5a] done: error=None http=16 steps=156 tokens=68904 wall=149.92s
+[alert_triage/N5b] done: error=None http=16 steps=156 tokens=69746 wall=161.04s
+[alert_triage/N6] done: error=SocketTimeoutError: Timeout on reading data from socket http=13 steps=133 tokens=25744 wall=159.22s
+[alert_triage/N6] done: error=None http=16 steps=156 tokens=67001 wall=178.9s
+[alert_triage/N7] done: error=None http=16 steps=156 tokens=67111 wall=156.06s
+[alert_triage/N7] done: error=None http=16 steps=156 tokens=70603 wall=172.88s
+[alert_triage/N8] done: error=None http=16 steps=156 tokens=68601 wall=178.06s
+TOTAL NVIDIA HTTP CALLS THIS PROCESS: 143
+STREAM-C-DONE

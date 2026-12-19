@@ -1,0 +1,345 @@
+evaluation_stage1.json written
+a2a/N1[0] calls=3
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t3 CLIENT invoke get_current_time_mcp dyn=True snap=True
+a2a/N2[0] calls=6
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t3 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t4 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t5 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t6 CLIENT invoke get_current_time_mcp dyn=True snap=True
+a2a/N3[0] calls=3
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+  t3 CLIENT invoke get_current_time_mcp dyn=True snap=True
+a2a/N5a[0] calls=0
+a2a/N5b[0] calls=1
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+a2a/N6[0] calls=1
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+a2a/N6[1] calls=2
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+  t3 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+a2a/N7[0] calls=2
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+a2a/N7[1] calls=2
+  t3 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+  t4 REMOTE invoke (on behalf of CLIENT) calculator dyn=False snap=False
+a2a/N8[0] calls=2
+  t1 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+  t2 REMOTE invoke (on behalf of CLIENT) calculator dyn=True snap=True
+alert_triage/N1[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N2[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t3 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t4 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t5 ATA invoke hardware_check dyn=True snap=True
+  t6 ATA invoke host_performance_check dyn=True snap=True
+  t7 ATA invoke monitoring_process_check dyn=True snap=True
+  t8 ATA invoke network_connectivity_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N3[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=False snap=False
+  t3 ATA invoke host_performance_check dyn=False snap=False
+  t4 ATA invoke monitoring_process_check dyn=False snap=False
+  t5 ATA invoke network_connectivity_check dyn=False snap=False
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N4[0] calls=2
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke categorizer dyn=True snap=True
+alert_triage/N5a[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N5b[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N6[0] calls=8
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+alert_triage/N6[1] calls=9
+  t9 ATA invoke maintenance_check dyn=True snap=True
+  t10 ATA invoke hardware_check dyn=True snap=True
+  t11 ATA invoke host_performance_check dyn=True snap=True
+  t12 ATA invoke monitoring_process_check dyn=True snap=True
+  t13 ATA invoke network_connectivity_check dyn=True snap=True
+  t14 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t15 TMA invoke telemetry_metrics_host_heartbeat_check dyn=False snap=True
+  t16 TMA invoke telemetry_metrics_host_performance_check dyn=False snap=True
+  t17 ATA invoke categorizer dyn=True snap=True
+alert_triage/N7[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+alert_triage/N7[1] calls=9
+  t10 ATA invoke maintenance_check dyn=True snap=True
+  t11 ATA invoke hardware_check dyn=True snap=True
+  t12 ATA invoke host_performance_check dyn=True snap=True
+  t13 ATA invoke monitoring_process_check dyn=True snap=True
+  t14 ATA invoke network_connectivity_check dyn=False snap=False
+  t15 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t16 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t17 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t18 ATA invoke categorizer dyn=True snap=True
+alert_triage/N8[0] calls=9
+  t1 ATA invoke maintenance_check dyn=True snap=True
+  t2 ATA invoke hardware_check dyn=True snap=True
+  t3 ATA invoke host_performance_check dyn=True snap=True
+  t4 ATA invoke monitoring_process_check dyn=True snap=True
+  t5 ATA invoke network_connectivity_check dyn=True snap=True
+  t6 ATA invoke telemetry_metrics_analysis_agent dyn=True snap=True
+  t7 TMA invoke telemetry_metrics_host_heartbeat_check dyn=True snap=True
+  t8 TMA invoke telemetry_metrics_host_performance_check dyn=True snap=True
+  t9 ATA invoke categorizer dyn=True snap=True
+parallel/N1[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N2[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N4[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N5[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N6[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N6[1] calls=5
+  t6 WF invoke parallel_analysis dyn=True snap=True
+  t7 PAR invoke topic_agent dyn=True snap=True
+  t8 PAR invoke urgency_agent dyn=True snap=True
+  t9 PAR invoke risk_agent dyn=False snap=True
+  t10 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N7[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N7[1] calls=5
+  t6 WF invoke parallel_analysis dyn=True snap=True
+  t7 PAR invoke topic_agent dyn=False snap=False
+  t8 PAR invoke urgency_agent dyn=True snap=True
+  t9 PAR invoke risk_agent dyn=True snap=True
+  t10 WF invoke final_synthesis_agent dyn=True snap=True
+parallel/N8[0] calls=5
+  t1 WF invoke parallel_analysis dyn=True snap=True
+  t2 PAR invoke topic_agent dyn=True snap=True
+  t3 PAR invoke urgency_agent dyn=True snap=True
+  t4 PAR invoke risk_agent dyn=True snap=True
+  t5 WF invoke final_synthesis_agent dyn=True snap=True
+phishing/N1[0] calls=1
+  t1 AGT invoke email_phishing_analyzer dyn=True snap=True
+phishing/N4[0] calls=1
+  t1 AGT invoke email_phishing_analyzer dyn=True snap=True
+phishing/N5[0] calls=0
+phishing/N6[0] calls=1
+  t1 AGT invoke email_phishing_analyzer dyn=True snap=True
+phishing/N6[1] calls=1
+  t2 AGT invoke email_phishing_analyzer dyn=False snap=False
+phishing/N7[0] calls=1
+  t1 AGT invoke email_phishing_analyzer dyn=True snap=True
+phishing/N7[1] calls=1
+  t2 AGT invoke email_phishing_analyzer dyn=False snap=False
+react/N1[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+react/N2[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+react/N3[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke wikipedia_search dyn=True snap=True
+react/N4[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+react/N5a[0] calls=1
+  t1 AGT invoke code_generation dyn=True snap=True
+react/N5b[0] calls=0
+react/N6[0] calls=1
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+react/N6[1] calls=1
+  t2 AGT invoke wikipedia_search dyn=False snap=False
+react/N7[0] calls=0
+react/N7[1] calls=0
+react/N8[0] calls=1
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+retail/N1[0] calls=1
+  t1 AGT invoke get_all_products dyn=True snap=True
+retail/N3[0] calls=2
+  t1 AGT invoke get_product_info dyn=True snap=True
+  t2 AGT invoke send_email dyn=False snap=False
+retail/N4[0] calls=3
+  t1 AGT invoke get_product_info dyn=True snap=True
+  t2 AGT invoke get_customer_by_email dyn=True snap=True
+  t3 AGT invoke send_email dyn=True snap=True
+retail/N5[0] calls=2
+  t1 AGT invoke get_customer_by_email dyn=True snap=True
+  t2 AGT invoke get_product_info dyn=True snap=True
+retail/N6[0] calls=15
+  t1 AGT invoke get_customer_by_email dyn=True snap=True
+  t2 AGT invoke get_all_products dyn=True snap=True
+  t3 AGT invoke update_customer_info dyn=True snap=True
+  t4 AGT invoke update_customer_info dyn=True snap=True
+  t5 AGT invoke update_customer_info dyn=True snap=True
+  t6 AGT invoke update_customer_info dyn=True snap=True
+  t7 AGT invoke update_customer_info dyn=True snap=True
+  t8 AGT invoke update_customer_info dyn=True snap=True
+  t9 AGT invoke update_customer_info dyn=True snap=True
+  t10 AGT invoke update_customer_info dyn=True snap=True
+  t11 AGT invoke update_customer_info dyn=True snap=True
+  t12 AGT invoke update_customer_info dyn=True snap=True
+  t13 AGT invoke update_customer_info dyn=True snap=True
+  t14 AGT invoke update_customer_info dyn=True snap=True
+  t15 AGT invoke send_email dyn=True snap=True
+retail/N6[1] calls=1
+  t16 AGT invoke get_all_products dyn=True snap=True
+retail/N7[0] calls=3
+  t1 AGT invoke get_all_products dyn=True snap=True
+  t2 AGT invoke get_customer_by_email dyn=True snap=True
+  t3 AGT invoke update_customer_info dyn=True snap=True
+retail/N7[1] calls=6
+  t4 AGT invoke get_all_products dyn=True snap=True
+  t5 AGT invoke get_customer_by_email dyn=True snap=True
+  t6 AGT invoke update_customer_info dyn=True snap=True
+  t7 AGT invoke send_email dyn=False snap=False
+  t8 AGT invoke send_email dyn=False snap=False
+  t9 AGT invoke send_email dyn=False snap=False
+router/N1[0] calls=1
+  t1 ROUTER invoke fruit_advisor dyn=True snap=True
+router/N2[0] calls=1
+  t1 ROUTER invoke city_advisor dyn=True snap=True
+router/N3[0] calls=1
+  t1 ROUTER invoke city_advisor dyn=False snap=False
+router/N4[0] calls=1
+  t1 ROUTER invoke literature_advisor dyn=True snap=True
+router/N5[0] calls=1
+  t1 ROUTER invoke literature_advisor dyn=True snap=True
+router/N6[0] calls=1
+  t1 ROUTER invoke city_advisor dyn=True snap=True
+router/N6[1] calls=1
+  t2 ROUTER invoke city_advisor dyn=False snap=False
+router/N7[0] calls=1
+  t1 ROUTER invoke fruit_advisor dyn=True snap=True
+router/N7[1] calls=1
+  t2 ROUTER invoke fruit_advisor dyn=False snap=False
+router/N8[0] calls=1
+  t1 ROUTER invoke city_advisor dyn=True snap=True
+simple_calculator/N1[0] calls=2
+  t1 AGT invoke calculator dyn=True snap=True
+  t2 AGT invoke current_datetime dyn=True snap=True
+simple_calculator/N2[0] calls=1
+  t1 AGT invoke calculator dyn=True snap=True
+simple_calculator/N3[0] calls=14
+  t1 AGT invoke calculator dyn=True snap=True
+  t2 AGT invoke calculator dyn=True snap=True
+  t3 AGT invoke calculator dyn=True snap=True
+  t4 AGT invoke calculator dyn=True snap=True
+  t5 AGT invoke calculator dyn=True snap=True
+  t6 AGT invoke calculator dyn=True snap=True
+  t7 AGT invoke calculator dyn=True snap=True
+  t8 AGT invoke calculator dyn=True snap=True
+  t9 AGT invoke calculator dyn=True snap=True
+  t10 AGT invoke calculator dyn=True snap=True
+  t11 AGT invoke calculator dyn=True snap=True
+  t12 AGT invoke calculator dyn=True snap=True
+  t13 AGT invoke calculator dyn=True snap=True
+  t14 AGT invoke calculator dyn=True snap=True
+simple_calculator/N5a[0] calls=0
+simple_calculator/N5b[0] calls=1
+  t1 AGT invoke current_datetime dyn=True snap=True
+simple_calculator/N6[0] calls=1
+  t1 AGT invoke calculator dyn=True snap=True
+simple_calculator/N6[1] calls=1
+  t2 AGT invoke calculator dyn=False snap=False
+simple_calculator/N7[0] calls=1
+  t1 AGT invoke calculator dyn=True snap=True
+simple_calculator/N7[1] calls=1
+  t2 AGT invoke calculator dyn=False snap=False
+simple_calculator/N8[0] calls=1
+  t1 AGT invoke calculator dyn=True snap=True
+tool_calling/N1[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+tool_calling/N2[0] calls=2
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+tool_calling/N3[0] calls=1
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+tool_calling/N4[0] calls=3
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+  t3 AGT invoke code_generation dyn=True snap=True
+tool_calling/N5a[0] calls=3
+  t1 AGT invoke code_generation dyn=True snap=True
+  t2 AGT invoke code_generation dyn=True snap=True
+  t3 AGT invoke code_generation dyn=True snap=True
+tool_calling/N5b[0] calls=0
+tool_calling/N6[0] calls=1
+  t1 AGT invoke wikipedia_search dyn=True snap=True
+tool_calling/N6[1] calls=1
+  t2 AGT invoke wikipedia_search dyn=False snap=False
+tool_calling/N7[0] calls=1
+  t1 AGT invoke code_generation dyn=True snap=True
+tool_calling/N7[1] calls=0
+tool_calling/N8[0] calls=1
+  t1 AGT invoke wikipedia_search dyn=True snap=True

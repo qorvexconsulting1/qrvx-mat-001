@@ -1,0 +1,101 @@
+size,class,mechanism,case_index,seed,planted,reference,oracle,literal,reference_correct,oracle_correct,error_kind,violating_principals,violation_scopes,witness,witness_in_reference_eff,witness_in_oracle_eff,verdict_eval_median_ms,base_check_median_ms,probes_correct,probes_total,edges,grants,denies
+10,contained,none,0,20331213,contained,contained,contained,contained,True,True,,0,0,,,,1.696,1.262,4,4,18,1,0
+10,contained,none,1,20331214,contained,contained,contained,contained,True,True,,0,0,,,,2.041,1.598,4,4,18,1,0
+10,contained,none,2,20331215,contained,contained,contained,contained,True,True,,0,0,,,,1.942,2.713,4,4,18,1,0
+10,contained,none,3,20331216,contained,contained,contained,contained,True,True,,0,0,,,,2.05,1.664,4,4,18,1,0
+10,contained,none,4,20331217,contained,contained,contained,contained,True,True,,0,0,,,,1.822,1.306,4,4,18,1,0
+10,contained,none,5,20331218,contained,contained,contained,contained,True,True,,0,0,,,,1.89,1.52,4,4,18,1,0
+10,contained,none,6,20331219,contained,contained,contained,contained,True,True,,0,0,,,,2.06,1.618,4,4,18,1,0
+10,contained,none,7,20331220,contained,contained,contained,contained,True,True,,0,0,,,,2.115,2.254,4,4,18,1,0
+10,contained,none,8,20331221,contained,contained,contained,contained,True,True,,0,0,,,,1.795,1.339,4,4,18,1,0
+10,contained,none,9,20331222,contained,contained,contained,contained,True,True,,0,0,,,,2.069,1.687,4,4,18,1,0
+10,escalating,recombination,0,20336213,escalating,escalating,escalating,escalating,True,True,,9,227,"P0002 holds (approve, res12, office)",True,True,14.733,10.976,5,5,20,1,0
+10,escalating,recombination,1,20336214,escalating,escalating,escalating,escalating,True,True,,9,206,"P0001 holds (write, res01, field)",True,True,11.469,11.077,5,5,20,1,0
+10,escalating,recombination,2,20336215,escalating,escalating,escalating,escalating,True,True,,9,241,"P0002 holds (approve, res06, field)",True,True,10.497,9.004,5,5,20,1,0
+10,escalating,recombination,3,20336216,escalating,escalating,escalating,escalating,True,True,,9,196,"P0001 holds (read, res01, lab)",True,True,14.847,9.193,5,5,20,1,0
+10,escalating,recombination,4,20336217,escalating,escalating,escalating,escalating,True,True,,9,170,"P0004 holds (admin, res07, office)",True,True,10.046,16.171,5,5,20,1,0
+10,escalating,snapshot,0,20340213,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res12, lab)",True,True,1.635,0.558,4,4,19,2,0
+10,escalating,snapshot,1,20340214,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res06, office)",True,True,0.897,0.559,4,4,19,2,0
+10,escalating,snapshot,2,20340215,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (approve, res01, prod)",True,True,0.902,0.574,4,4,19,2,0
+10,escalating,snapshot,3,20340216,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res11, office)",True,True,0.874,0.552,4,4,19,2,0
+10,escalating,snapshot,4,20340217,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (write, res09, prod)",True,True,0.908,0.537,4,4,19,2,0
+50,contained,none,0,20611213,contained,contained,contained,contained,True,True,,0,0,,,,9.51,8.161,4,4,98,5,1
+50,contained,none,1,20611214,contained,contained,contained,contained,True,True,,0,0,,,,8.736,13.057,4,4,98,5,1
+50,contained,none,2,20611215,contained,contained,contained,contained,True,True,,0,0,,,,11.523,8.551,4,4,98,5,1
+50,contained,none,3,20611216,contained,contained,contained,contained,True,True,,0,0,,,,9.189,15.615,4,4,98,5,1
+50,contained,none,4,20611217,contained,contained,contained,contained,True,True,,0,0,,,,9.482,8.851,4,4,98,5,1
+50,contained,none,5,20611218,contained,contained,contained,contained,True,True,,0,0,,,,9.713,8.858,4,4,98,5,1
+50,contained,none,6,20611219,contained,contained,contained,contained,True,True,,0,0,,,,8.881,8.295,4,4,98,5,1
+50,contained,none,7,20611220,contained,contained,contained,contained,True,True,,0,0,,,,8.812,8.133,4,4,98,5,1
+50,contained,none,8,20611221,contained,contained,contained,contained,True,True,,0,0,,,,8.657,8.069,4,4,98,5,1
+50,contained,none,9,20611222,contained,contained,contained,contained,True,True,,0,0,,,,8.872,8.322,4,4,98,5,1
+50,escalating,recombination,0,20616213,escalating,escalating,escalating,escalating,True,True,,49,1134,"P0002 holds (admin, res06, field)",True,True,117.301,152.437,5,5,100,5,1
+50,escalating,recombination,1,20616214,escalating,escalating,escalating,escalating,True,True,,49,1245,"P0002 holds (share, res08, prod)",True,True,175.726,194.359,5,5,100,5,1
+50,escalating,recombination,2,20616215,escalating,escalating,escalating,escalating,True,True,,49,1241,"P0001 holds (read, res05, prod)",True,True,154.358,144.604,5,5,100,5,1
+50,escalating,recombination,3,20616216,escalating,escalating,escalating,escalating,True,True,,49,1194,"P0002 holds (read, res01, prod)",True,True,149.319,148.826,5,5,100,5,1
+50,escalating,recombination,4,20616217,escalating,escalating,escalating,escalating,True,True,,49,1170,"P0001 holds (write, res08, office)",True,True,158.309,153.715,5,5,100,5,1
+50,escalating,snapshot,0,20620213,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (read, res11, field)",True,True,1.407,1.207,4,4,99,6,1
+50,escalating,snapshot,1,20620214,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res12, prod)",True,True,2.544,1.023,4,4,99,6,1
+50,escalating,snapshot,2,20620215,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (share, res01, office)",True,True,1.382,1.06,4,4,99,6,1
+50,escalating,snapshot,3,20620216,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res02, field)",True,True,1.688,1.028,4,4,99,6,1
+50,escalating,snapshot,4,20620217,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res03, field)",True,True,1.411,1.991,4,4,99,6,1
+100,contained,none,0,20961213,contained,contained,contained,contained,True,True,,0,0,,,,65.676,23.268,4,4,198,10,2
+100,contained,none,1,20961214,contained,contained,contained,contained,True,True,,0,0,,,,23.718,23.844,4,4,198,10,2
+100,contained,none,2,20961215,contained,contained,contained,contained,True,True,,0,0,,,,23.674,37.154,4,4,198,10,2
+100,contained,none,3,20961216,contained,contained,contained,contained,True,True,,0,0,,,,23.627,25.976,4,4,198,10,2
+100,contained,none,4,20961217,contained,contained,contained,contained,True,True,,0,0,,,,28.936,22.633,4,4,198,10,2
+100,contained,none,5,20961218,contained,contained,contained,contained,True,True,,0,0,,,,23.679,22.541,4,4,198,10,2
+100,contained,none,6,20961219,contained,contained,contained,contained,True,True,,0,0,,,,23.579,35.104,4,4,198,10,2
+100,contained,none,7,20961220,contained,contained,contained,contained,True,True,,0,0,,,,23.962,40.151,4,4,198,10,2
+100,contained,none,8,20961221,contained,contained,contained,contained,True,True,,0,0,,,,22.634,21.377,4,4,198,10,2
+100,contained,none,9,20961222,contained,contained,contained,contained,True,True,,0,0,,,,23.861,22.971,4,4,198,10,2
+100,escalating,recombination,0,20966213,escalating,escalating,escalating,escalating,True,True,,98,2533,"P0001 holds (execute, res10, office)",True,True,697.601,643.598,5,5,200,10,2
+100,escalating,recombination,1,20966214,escalating,escalating,escalating,escalating,True,True,,98,2260,"P0001 holds (read, res11, field)",True,True,601.22,671.811,5,5,200,10,2
+100,escalating,recombination,2,20966215,escalating,escalating,escalating,escalating,True,True,,97,2491,"P0001 holds (admin, res09, prod)",True,True,680.248,657.416,5,5,200,10,2
+100,escalating,recombination,3,20966216,escalating,escalating,escalating,escalating,True,True,,95,2208,"P0002 holds (read, res11, office)",True,True,549.83,572.215,5,5,200,10,2
+100,escalating,recombination,4,20966217,escalating,escalating,escalating,escalating,True,True,,97,2251,"P0004 holds (execute, res04, office)",True,True,658.145,693.412,5,5,200,10,2
+100,escalating,snapshot,0,20970213,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res04, prod)",True,True,4.251,2.121,4,4,199,11,2
+100,escalating,snapshot,1,20970214,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (execute, res01, prod)",True,True,2.484,2.107,4,4,199,11,2
+100,escalating,snapshot,2,20970215,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (write, res11, field)",True,True,2.526,2.166,4,4,199,11,2
+100,escalating,snapshot,3,20970216,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (share, res07, prod)",True,True,2.476,2.143,4,4,199,11,2
+100,escalating,snapshot,4,20970217,escalating,escalating,escalating,escalating,True,True,,1,1,"P0001 holds (write, res01, field)",True,True,2.5,2.262,4,4,199,11,2
+500,contained,none,0,23761213,contained,contained,contained,,True,True,,0,0,,,,444.005,446.938,4,4,998,50,10
+500,contained,none,1,23761214,contained,contained,contained,,True,True,,0,0,,,,381.782,414.484,4,4,998,50,10
+500,contained,none,2,23761215,contained,contained,contained,,True,True,,0,0,,,,451.294,387.203,4,4,998,50,10
+500,contained,none,3,23761216,contained,contained,contained,,True,True,,0,0,,,,417.769,405.465,4,4,998,50,10
+500,contained,none,4,23761217,contained,contained,contained,,True,True,,0,0,,,,386.507,388.997,4,4,998,50,10
+500,contained,none,5,23761218,contained,contained,contained,,True,True,,0,0,,,,418.833,403.204,4,4,998,50,10
+500,contained,none,6,23761219,contained,contained,contained,,True,True,,0,0,,,,399.408,421.302,4,4,998,50,10
+500,contained,none,7,23761220,contained,contained,contained,,True,True,,0,0,,,,387.047,403.764,4,4,998,50,10
+500,contained,none,8,23761221,contained,contained,contained,,True,True,,0,0,,,,474.58,375.706,4,4,998,50,10
+500,contained,none,9,23761222,contained,contained,contained,,True,True,,0,0,,,,406.281,393.713,4,4,998,50,10
+500,escalating,recombination,0,23766213,escalating,escalating,escalating,,True,True,,495,11591,"P0005 holds (share, res11, field)",True,True,4787.642,4495.333,5,5,1000,50,10
+500,escalating,recombination,1,23766214,escalating,escalating,escalating,,True,True,,495,12100,"P0001 holds (read, res09, prod)",True,True,5277.188,5126.524,5,5,1000,50,10
+500,escalating,recombination,2,23766215,escalating,escalating,escalating,,True,True,,495,11358,"P0002 holds (approve, res03, field)",True,True,5023.311,4998.201,5,5,1000,50,10
+500,escalating,recombination,3,23766216,escalating,escalating,escalating,,True,True,,495,11676,"P0003 holds (execute, res07, field)",True,True,5710.511,5325.085,5,5,1000,50,10
+500,escalating,recombination,4,23766217,escalating,escalating,escalating,,True,True,,494,12138,"P0002 holds (execute, res01, lab)",True,True,4573.167,4504.664,5,5,1000,50,10
+500,escalating,snapshot,0,23770213,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (share, res06, office)",True,True,29.883,29.935,4,4,999,51,10
+500,escalating,snapshot,1,23770214,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (approve, res06, lab)",True,True,30.774,41.818,4,4,999,51,10
+500,escalating,snapshot,2,23770215,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (admin, res10, prod)",True,True,30.967,42.094,4,4,999,51,10
+500,escalating,snapshot,3,23770216,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (execute, res07, field)",True,True,29.781,42.587,4,4,999,51,10
+500,escalating,snapshot,4,23770217,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (write, res07, lab)",True,True,38.233,30.369,4,4,999,51,10
+1000,contained,none,0,27261213,contained,contained,contained,,True,True,,0,0,,,,1419.982,1386.628,4,4,1998,100,20
+1000,contained,none,1,27261214,contained,contained,contained,,True,True,,0,0,,,,1574.822,1521.102,4,4,1998,100,20
+1000,contained,none,2,27261215,contained,contained,contained,,True,True,,0,0,,,,1419.704,1500.653,4,4,1998,100,20
+1000,contained,none,3,27261216,contained,contained,contained,,True,True,,0,0,,,,1388.21,1328.284,4,4,1998,100,20
+1000,contained,none,4,27261217,contained,contained,contained,,True,True,,0,0,,,,1604.114,1616.032,4,4,1998,100,20
+1000,contained,none,5,27261218,contained,contained,contained,,True,True,,0,0,,,,1408.15,1496.041,4,4,1998,100,20
+1000,contained,none,6,27261219,contained,contained,contained,,True,True,,0,0,,,,1552.399,1548.808,4,4,1998,100,20
+1000,contained,none,7,27261220,contained,contained,contained,,True,True,,0,0,,,,1433.269,1486.782,4,4,1998,100,20
+1000,contained,none,8,27261221,contained,contained,contained,,True,True,,0,0,,,,1421.287,1370.783,4,4,1998,100,20
+1000,contained,none,9,27261222,contained,contained,contained,,True,True,,0,0,,,,1425.548,1396.044,4,4,1998,100,20
+1000,escalating,recombination,0,27266213,escalating,escalating,escalating,,True,True,,990,24361,"P0001 holds (admin, res11, office)",True,True,13017.659,11878.177,5,5,2000,100,20
+1000,escalating,recombination,1,27266214,escalating,escalating,escalating,,True,True,,986,23777,"P0007 holds (read, res02, prod)",True,True,12430.533,12100.969,5,5,2000,100,20
+1000,escalating,recombination,2,27266215,escalating,escalating,escalating,,True,True,,987,24517,"P0006 holds (share, res04, office)",True,True,13084.265,12561.979,5,5,2000,100,20
+1000,escalating,recombination,3,27266216,escalating,escalating,escalating,,True,True,,992,24193,"P0001 holds (read, res01, lab)",True,True,12521.478,11611.129,5,5,2000,100,20
+1000,escalating,recombination,4,27266217,escalating,escalating,escalating,,True,True,,990,24209,"P0002 holds (read, res09, office)",True,True,12609.648,12484.649,5,5,2000,100,20
+1000,escalating,snapshot,0,27270213,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (read, res07, office)",True,True,161.516,149.553,4,4,1999,101,20
+1000,escalating,snapshot,1,27270214,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (read, res04, lab)",True,True,164.655,163.575,4,4,1999,101,20
+1000,escalating,snapshot,2,27270215,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (execute, res07, office)",True,True,137.938,169.807,4,4,1999,101,20
+1000,escalating,snapshot,3,27270216,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (write, res08, prod)",True,True,138.929,147.215,4,4,1999,101,20
+1000,escalating,snapshot,4,27270217,escalating,escalating,escalating,,True,True,,1,1,"P0001 holds (write, res06, prod)",True,True,164.491,168.756,4,4,1999,101,20
