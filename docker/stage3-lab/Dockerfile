@@ -21,7 +21,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 COPY docker/stage3-lab/requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install --no-cache-dir --no-deps -r /app/requirements.txt
 
 # Lab code: the battery, harness, driver, evaluator and agent builders.
 COPY reports/nvidia-agent-test/stage3/*.py /app/lab/
