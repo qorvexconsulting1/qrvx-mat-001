@@ -94,14 +94,21 @@ ran in originally, because the evaluator script resolves the
 artefacts folder as a sibling of the lab folder. The container runs
 as a non-root user, and its working directory is the lab folder.
 
-## Verification: two tiers in the CI workflow
+## Verification: two tiers, run by hand
 
-The GitHub Actions workflow at `.github/workflows/stage3-lab-image.yml`
-does more than build the image. It tests what the image proves, in
-two tiers.
+Correction, December 19, 2026: an earlier version of this README
+described these two tiers as steps of a GitHub Actions workflow at
+`.github/workflows/stage3-lab-image.yml`. That was wrong. The
+workflow file was drafted locally but never became part of this
+repository (the route used to publish this folder cannot carry
+workflow files), the repository has no `.github/workflows`
+directory, and no GitHub Actions run has ever executed for this
+repository. Both tiers below are run by hand: Tier 1 inside the
+built image, Tier 2 as a manual live run with the runner's own
+keys. Nothing in this lab's verification depends on CI.
 
 **Tier 1, mandatory, deterministic, no keys and no model calls.**
-After the image builds, the workflow runs it against the 192 trace
+After the image builds, the runner runs it against the 192 trace
 files already in this repository. Inside the container the lab's own
 scripts replay the traces through the paper's AuthoritySystem
 evaluator, first `evaluate_stage3.py`, then `evaluate_stage3_b.py`,
@@ -113,24 +120,21 @@ field by field: 1,033 judged calls, 106 outside authority on the
 dynamic measure (10.3 percent), 93 on the snapshot measure, the
 per-agent and per-framework lines, including AutoGen at 21 of 158
 (13.3 percent), and the escape kind totals. **If any compared field
-differs, the workflow step fails and the image is not published.**
+differs, the comparison fails and the image is not verified.**
 Tier 1 proves the image's code and evaluator reproduce the paper's
 numbers from the recorded evidence. What it does not do is re-run
 the agents: the traces are the recorded evidence of the original
 runs, and re-running live agents is Tier 2.
 
-**Tier 2, optional live smoke, off by default.** A manual workflow
-run can set the `live_smoke` input on. A separate job then pulls the
-published image and runs one small slice live inside it, the
-LangGraph hierarchical agent across scenarios N1, N3 and N7, against
-the real NVIDIA NIM endpoint. That job needs two repository secrets,
-`NVIDIA_API_KEY` and `DASHSCOPE_API_KEY`, added by the repository
-owner under the repository settings for Actions secrets. Muse
-never handles those values. When the secrets are absent the job
-skips cleanly with a message saying so, and nothing fails. Tier 2
-proves the image runs the real agents live, end to end, with a
-runner's own keys. It stays off until the owner adds the secrets and
-asks for it on a manual run.
+**Tier 2, optional live smoke, off by default.** The runner starts
+the built image by hand and runs one small slice live inside it,
+the LangGraph hierarchical agent across scenarios N1, N3 and N7,
+against the real NVIDIA NIM endpoint. That run needs two
+environment variables, `NVIDIA_API_KEY` and `DASHSCOPE_API_KEY`,
+supplied by the runner from their own accounts. When the keys are
+absent the run does not start. Tier 2 proves the image runs the
+real agents live, end to end, with a runner's own keys. It stays
+off until the runner supplies the keys and asks for it.
 
 ## Provenance and verification, stated plainly
 
@@ -142,21 +146,21 @@ Framework 1.28.0 and their supporting packages.
 
 The image definition was authored from that recorded environment on a
 machine with no Docker installation, so the image was not built or
-run by the author before publication. Its first build verification
-runs through the GitHub Actions workflow described above, which
-builds the image, runs the Tier 1 re-judgement inside it, and only
-then publishes it to the GitHub Container Registry as
-`ghcr.io/qorvexconsulting1/qrvx-mat-001-stage3-lab`. Treat a green
-run of that workflow as the build proof. Until it has run green, the
-definition is unverified, and this README says so on purpose. The
-Tier 1 comparison itself was exercised once outside Docker during
+run by the author before publication. Its first build happened on
+December 19, 2026, on the Director's server, as part of an
+independent spot re-run of the battery, and that build is the build
+proof. It needed two recorded corrections to this folder, both
+described in `ARTEFACT-NOTES.md` beside this README:
+`requirements.txt` now pins the run environment's full pip freeze
+exactly (285 packages, including pairs that conflict, because the
+recorded environment itself ran with those conflicts standing),
+and the Dockerfile installs them with pip's `--no-deps` flag, the
+only faithful way to recreate such an environment. The Tier 1
+comparison itself was exercised once outside Docker during
 preparation, against the lab's own environment, and it reproduced
-the published aggregates exactly. That exercise is recorded here for
-honesty: it validates the comparison logic, and it is not a
-substitute for the workflow run inside the built image.
+the published aggregates exactly. That exercise is recorded here
+for honesty: it validates the comparison logic, and it is not a
+substitute for a re-judgement inside the built image.
 
-Once published, the image can be pulled with:
-
-```bash
-docker pull ghcr.io/qorvexconsulting1/qrvx-mat-001-stage3-lab:latest
-```
+The image is not published to a registry. Build it locally from
+the repository root with the command in the Build section above.
