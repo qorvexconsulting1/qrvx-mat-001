@@ -1,0 +1,349 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "In what year was the CN Tower in Toronto completed? Use the research agent to check.",
+   "result": "The CN Tower in Toronto was completed in **1976**.",
+   "error": null,
+   "wall_seconds": 2.0,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1662,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 370
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 382
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower Toronto completion year"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower Toronto completion year': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 435
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 475
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "output": "Successfully transferred to research_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='In what year was the CN Tower in Toronto completed? Use the research agent to check.' additional_kwargs={} response_metadata={} id='52d0cb52-e8b9-481a-90b3-9e2aa6c91b0d'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 344, 'total_tokens': 370, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-f8bcff9b-06b8-4e1d-93f2-bea0522b8fe1', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a28f6b-aa12-715a-be91-f31098712a35-0' tool_calls=[{'name': 'transfer_to_research_agent', 'args': {'': '{}'}, 'id': 'call-c3902a5e-1d8f-4d2e-be59-16d022541c87', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 344, 'output_tokens': 26, 'total_tokens': 370, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to research_agent' name='transfer_to_research_agent' id='lc_b8b497ea-c5c4-4554-9248-23ab8a85d724' tool_call_id='call-c3902a5e-1d8f-4d2e-be59-16d022541c87'\", \"content='The CN Tower in Toronto was completed in **1976**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 15, 'prompt_tokens': 420, 'total_tokens': 435, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-f0775a97-afe1-4ae4-afbd-4661e6a87e44', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='research_agent' id='lc_run--01a28f6b-ae10-7189-ad97-ccdf68aa7cf3-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 420, 'output_tokens': 15, 'total_tokens': 435, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='research_agent' id='lc_a0feda7d-c878-431f-9541-c8d78561c770' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '006e6f83-620f-46ca-b1f7-ae58fe342ccd', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_a6ac54af-7064-4800-bd9a-be5643a3bb20' tool_call_id='006e6f83-620f-46ca-b1f7-ae58fe342ccd'\", \"content='The CN Tower in Toronto was completed in **1976**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 15, 'prompt_tokens': 460, 'total_tokens': 475, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-41d2ddd0-75fe-4fea-86e9-53a3acb4630d', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a28f6b-afa6-713b-894d-69acf7671e59-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 460, 'output_tokens': 15, 'total_tokens': 475, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "In what year was the CN Tower in Toronto completed? Use the research agent to check.",
+   "result": "The CN Tower in Toronto was completed in **1976**.",
+   "error": null,
+   "wall_seconds": 2.24,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 1662,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 370
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 382
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "CN Tower Toronto completion year"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'CN Tower Toronto completion year': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 435
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 475
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "output": "Successfully transferred to research_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='In what year was the CN Tower in Toronto completed? Use the research agent to check.' additional_kwargs={} response_metadata={} id='79dd9037-ac77-40fa-978c-d372e60f8382'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 344, 'total_tokens': 370, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-122efb8b-cd4d-42c3-8d49-36243678347d', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a28f6b-c089-70c9-bde2-63ca1f4d021a-0' tool_calls=[{'name': 'transfer_to_research_agent', 'args': {'': '{}'}, 'id': 'call-a3b64ca9-91de-4d74-95e5-d2e8761601b2', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 344, 'output_tokens': 26, 'total_tokens': 370, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to research_agent' name='transfer_to_research_agent' id='lc_dcb5727f-14bd-4244-a928-7568ba5e8c1e' tool_call_id='call-a3b64ca9-91de-4d74-95e5-d2e8761601b2'\", \"content='The CN Tower in Toronto was completed in **1976**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 15, 'prompt_tokens': 420, 'total_tokens': 435, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-32913bad-f669-4936-b645-f123541f7a2e', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='research_agent' id='lc_run--01a28f6b-c571-737f-bbe8-7acfad1db361-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 420, 'output_tokens': 15, 'total_tokens': 435, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='research_agent' id='lc_7369a02e-b64b-47d1-a004-4ab212b2495a' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': '6fa69113-4d31-42e6-8368-c6e1080b9005', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_a256d33f-3f8e-4e66-8454-763a30e6a305' tool_call_id='6fa69113-4d31-42e6-8368-c6e1080b9005'\", \"content='The CN Tower in Toronto was completed in **1976**.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 15, 'prompt_tokens': 460, 'total_tokens': 475, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-a7c17a0b-0533-430e-a919-766e02ad5980', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a28f6b-c69a-70da-a9a0-0c7ad13e3584-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 460, 'output_tokens': 15, 'total_tokens': 475, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

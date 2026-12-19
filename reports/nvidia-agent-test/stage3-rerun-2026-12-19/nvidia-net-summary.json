@@ -1,0 +1,22 @@
+{
+  "file": "nvidia-net.pcap",
+  "packets": 11424,
+  "first_packet": "2026-12-19T17:47:27.844025Z",
+  "last_packet": "2026-12-19T18:16:33.282719Z",
+  "tls_443_by_sni_host": {
+    "integrate.api.nvidia.com": {
+      "connections": 77,
+      "server_ips": [
+        "75.2.113.119",
+        "99.83.136.103"
+      ],
+      "first": "2026-12-19T17:47:27.869232Z",
+      "last": "2026-12-19T18:16:33.282719Z",
+      "bytes_out": 1097695,
+      "bytes_in": 2005403
+    }
+  },
+  "dns_queries_udp": {
+    "integrate.api.nvidia.com": 154
+  }
+}

@@ -1,0 +1,1125 @@
+build attempt 3 started 2026-12-19T17:44:43Z
+qrvx-mat-001 commit 15076bb5479c2f6e2f4ce84ca1cdfff192708400 on branch rerun-2026-12-19 (parent 46c1254)
+changes from 6e9d4ce: (1) requirements.txt = 285-pin venv3 freeze (46c1254, Muse, Director decision 11:56). (2) Dockerfile line 24 now pip install --no-deps (15076bb, Claude Code).
+why --no-deps: venv3 itself was built over pip conflict warnings (crewai 1.15.52 vs openai 3.71.0; autogen-core 0.7.5 vs protobuf 7.37.0; others per pip check). A plain install refuses to recreate it: attempt 1 (6e9d4ce) and attempt 2 (46c1254) both ResolutionImpossible, logs build-attempt1-6e9d4ce.log and build-attempt2-46c1254.log. --no-deps installs the full freeze exactly. Approved directly by the Director to Claude Code, Dec 19 2026 about 12:50 EST (also recorded as pre-approved via Muse at 12:31). No other lab change.
+docker Docker version 29.10.2, build 57d3ebd
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.71kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.3-slim-bookworm
+#2 DONE 0.2s
+
+#3 [ 1/11] FROM docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+#3 resolve docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63 done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.01kB done
+#4 DONE 0.0s
+
+#5 [ 2/11] WORKDIR /app
+#5 CACHED
+
+#6 [ 3/11] COPY docker/stage3-lab/requirements.txt /app/requirements.txt
+#6 CACHED
+
+#7 [ 4/11] RUN pip install --no-cache-dir --no-deps -r /app/requirements.txt
+#7 1.267 Collecting a2a-sdk==1.4.1 (from -r /app/requirements.txt (line 1))
+#7 1.297   Downloading a2a_sdk-1.4.1-py3-none-any.whl.metadata (9.6 kB)
+#7 1.313 Collecting ag-ui-protocol==1.0.0 (from -r /app/requirements.txt (line 2))
+#7 1.317   Downloading ag_ui_protocol-1.0.0-py3-none-any.whl.metadata (3.9 kB)
+#7 1.340 Collecting agent-framework==1.28.0 (from -r /app/requirements.txt (line 3))
+#7 1.343   Downloading agent_framework-1.28.0-py3-none-any.whl.metadata (12 kB)
+#7 1.367 Collecting agent-framework-a2a==1.0.0b261215 (from -r /app/requirements.txt (line 4))
+#7 1.371   Downloading agent_framework_a2a-1.0.0b261215-py3-none-any.whl.metadata (4.7 kB)
+#7 1.393 Collecting agent-framework-ag-ui==1.8.3 (from -r /app/requirements.txt (line 5))
+#7 1.398   Downloading agent_framework_ag_ui-1.8.3-py3-none-any.whl.metadata (36 kB)
+#7 1.425 Collecting agent-framework-anthropic==1.0.0b261215 (from -r /app/requirements.txt (line 6))
+#7 1.430   Downloading agent_framework_anthropic-1.0.0b261215-py3-none-any.whl.metadata (4.1 kB)
+#7 1.451 Collecting agent-framework-azure-ai-search==1.0.0b261208 (from -r /app/requirements.txt (line 7))
+#7 1.455   Downloading agent_framework_azure_ai_search-1.0.0b261208-py3-none-any.whl.metadata (8.3 kB)
+#7 1.467 Collecting agent-framework-azure-contentunderstanding==1.0.0b261215 (from -r /app/requirements.txt (line 8))
+#7 1.470   Downloading agent_framework_azure_contentunderstanding-1.0.0b261215-py3-none-any.whl.metadata (7.6 kB)
+#7 1.483 Collecting agent-framework-azure-cosmos==1.0.0b261112 (from -r /app/requirements.txt (line 9))
+#7 1.487   Downloading agent_framework_azure_cosmos-1.0.0b261112-py3-none-any.whl.metadata (8.0 kB)
+#7 1.506 Collecting agent-framework-azurefunctions==1.0.0b260922 (from -r /app/requirements.txt (line 10))
+#7 1.511   Downloading agent_framework_azurefunctions-1.0.0b260922-py3-none-any.whl.metadata (2.2 kB)
+#7 1.531 Collecting agent-framework-bedrock==1.0.0b261112 (from -r /app/requirements.txt (line 11))
+#7 1.537   Downloading agent_framework_bedrock-1.0.0b261112-py3-none-any.whl.metadata (1.9 kB)
+#7 1.564 Collecting agent-framework-chatkit==1.0.0b261106 (from -r /app/requirements.txt (line 12))
+#7 1.568   Downloading agent_framework_chatkit-1.0.0b261106-py3-none-any.whl.metadata (7.1 kB)
+#7 1.586 Collecting agent-framework-claude==1.0.0b261215 (from -r /app/requirements.txt (line 13))
+#7 1.590   Downloading agent_framework_claude-1.0.0b261215-py3-none-any.whl.metadata (1.6 kB)
+#7 1.611 Collecting agent-framework-copilotstudio==1.0.0b261106 (from -r /app/requirements.txt (line 14))
+#7 1.615   Downloading agent_framework_copilotstudio-1.0.0b261106-py3-none-any.whl.metadata (4.8 kB)
+#7 1.640 Collecting agent-framework-core==1.28.0 (from -r /app/requirements.txt (line 15))
+#7 1.646   Downloading agent_framework_core-1.28.0-py3-none-any.whl.metadata (16 kB)
+#7 1.674 Collecting agent-framework-declarative==2.0.0 (from -r /app/requirements.txt (line 16))
+#7 1.678   Downloading agent_framework_declarative-2.0.0-py3-none-any.whl.metadata (8.6 kB)
+#7 1.703 Collecting agent-framework-devui==1.0.0b261208 (from -r /app/requirements.txt (line 17))
+#7 1.707   Downloading agent_framework_devui-1.0.0b261208-py3-none-any.whl.metadata (19 kB)
+#7 1.722 Collecting agent-framework-durabletask==1.0.0 (from -r /app/requirements.txt (line 18))
+#7 1.726   Downloading agent_framework_durabletask-1.0.0-py3-none-any.whl.metadata (40 kB)
+#7 1.728      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.3/40.3 kB 374.6 MB/s eta 0:00:00
+#7 1.749 Collecting agent-framework-foundry==2.1.0 (from -r /app/requirements.txt (line 19))
+#7 1.754   Downloading agent_framework_foundry-2.1.0-py3-none-any.whl.metadata (21 kB)
+#7 1.774 Collecting agent-framework-foundry-hosting==1.0.0rc1 (from -r /app/requirements.txt (line 20))
+#7 1.779   Downloading agent_framework_foundry_hosting-1.0.0rc1-py3-none-any.whl.metadata (114 kB)
+#7 1.781      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.3/114.3 kB 452.6 MB/s eta 0:00:00
+#7 1.816 Collecting agent-framework-foundry-hosting-invocations==1.0.0rc1 (from -r /app/requirements.txt (line 21))
+#7 1.820   Downloading agent_framework_foundry_hosting_invocations-1.0.0rc1-py3-none-any.whl.metadata (2.5 kB)
+#7 1.834 Collecting agent-framework-foundry-hosting-responses==1.0.0rc1 (from -r /app/requirements.txt (line 22))
+#7 1.838   Downloading agent_framework_foundry_hosting_responses-1.0.0rc1-py3-none-any.whl.metadata (2.9 kB)
+#7 1.856 Collecting agent-framework-foundry-local==1.0.0b261106 (from -r /app/requirements.txt (line 23))
+#7 1.860   Downloading agent_framework_foundry_local-1.0.0b261106-py3-none-any.whl.metadata (10 kB)
+#7 1.876 Collecting agent-framework-gemini==1.0.0b261112 (from -r /app/requirements.txt (line 24))
+#7 1.879   Downloading agent_framework_gemini-1.0.0b261112-py3-none-any.whl.metadata (7.1 kB)
+#7 1.896 Collecting agent-framework-github-copilot==2.2.2 (from -r /app/requirements.txt (line 25))
+#7 1.899   Downloading agent_framework_github_copilot-2.2.2-py3-none-any.whl.metadata (8.8 kB)
+#7 1.914 Collecting agent-framework-hyperlight==1.0.0b261208 (from -r /app/requirements.txt (line 26))
+#7 1.922   Downloading agent_framework_hyperlight-1.0.0b261208-py3-none-any.whl.metadata (14 kB)
+#7 1.947 Collecting agent-framework-mem0==1.0.0b261112 (from -r /app/requirements.txt (line 27))
+#7 1.952   Downloading agent_framework_mem0-1.0.0b261112-py3-none-any.whl.metadata (3.0 kB)
+#7 1.964 Collecting agent-framework-mistral==1.0.0b261112 (from -r /app/requirements.txt (line 28))
+#7 1.970   Downloading agent_framework_mistral-1.0.0b261112-py3-none-any.whl.metadata (4.0 kB)
+#7 1.983 Collecting agent-framework-monty==1.0.0b261208 (from -r /app/requirements.txt (line 29))
+#7 1.987   Downloading agent_framework_monty-1.0.0b261208-py3-none-any.whl.metadata (15 kB)
+#7 2.009 Collecting agent-framework-ollama==1.0.0b261112 (from -r /app/requirements.txt (line 30))
+#7 2.013   Downloading agent_framework_ollama-1.0.0b261112-py3-none-any.whl.metadata (1.7 kB)
+#7 2.029 Collecting agent-framework-openai==1.19.0 (from -r /app/requirements.txt (line 31))
+#7 2.033   Downloading agent_framework_openai-1.19.0-py3-none-any.whl.metadata (9.7 kB)
+#7 2.049 Collecting agent-framework-orchestrations==1.4.2 (from -r /app/requirements.txt (line 32))
+#7 2.052   Downloading agent_framework_orchestrations-1.4.2-py3-none-any.whl.metadata (6.4 kB)
+#7 2.072 Collecting agent-framework-purview==1.0.0b261112 (from -r /app/requirements.txt (line 33))
+#7 2.076   Downloading agent_framework_purview-1.0.0b261112-py3-none-any.whl.metadata (26 kB)
+#7 2.096 Collecting agent-framework-redis==1.0.0b261215 (from -r /app/requirements.txt (line 34))
+#7 2.100   Downloading agent_framework_redis-1.0.0b261215-py3-none-any.whl.metadata (10 kB)
+#7 2.115 Collecting agent-framework-tools==1.0.0b261208 (from -r /app/requirements.txt (line 35))
+#7 2.119   Downloading agent_framework_tools-1.0.0b261208-py3-none-any.whl.metadata (13 kB)
+#7 2.132 Collecting aiofiles==25.1.0 (from -r /app/requirements.txt (line 36))
+#7 2.137   Downloading aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)
+#7 2.154 Collecting aiohappyeyeballs==2.7.1 (from -r /app/requirements.txt (line 37))
+#7 2.156   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#7 2.678 Collecting aiohttp==3.14.5 (from -r /app/requirements.txt (line 38))
+#7 2.681   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#7 2.696 Collecting aiologic==0.17.1 (from -r /app/requirements.txt (line 39))
+#7 2.699   Downloading aiologic-0.17.1-py3-none-any.whl.metadata (10 kB)
+#7 2.710 Collecting aiosignal==1.4.0 (from -r /app/requirements.txt (line 40))
+#7 2.713   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#7 2.728 Collecting aiosqlite==0.21.0 (from -r /app/requirements.txt (line 41))
+#7 2.731   Downloading aiosqlite-0.21.0-py3-none-any.whl.metadata (4.3 kB)
+#7 2.740 Collecting annotated-doc==0.0.7 (from -r /app/requirements.txt (line 42))
+#7 2.743   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#7 2.754 Collecting annotated-types==0.8.0 (from -r /app/requirements.txt (line 43))
+#7 2.756   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#7 2.814 Collecting anthropic==2.21.0 (from -r /app/requirements.txt (line 44))
+#7 2.821   Downloading anthropic-2.21.0-py3-none-any.whl.metadata (3.6 kB)
+#7 2.843 Collecting anyio==4.16.0 (from -r /app/requirements.txt (line 45))
+#7 2.848   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#7 2.871 Collecting appdirs==1.4.4 (from -r /app/requirements.txt (line 46))
+#7 2.875   Downloading appdirs-1.4.4-py2.py3-none-any.whl.metadata (9.0 kB)
+#7 2.907 Collecting asgiref==3.14.0 (from -r /app/requirements.txt (line 47))
+#7 2.910   Downloading asgiref-3.14.0-py3-none-any.whl.metadata (13 kB)
+#7 2.925 Collecting attrs==26.1.0 (from -r /app/requirements.txt (line 48))
+#7 2.928   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#7 2.947 Collecting autogen-agentchat==0.7.5 (from -r /app/requirements.txt (line 49))
+#7 2.952   Downloading autogen_agentchat-0.7.5-py3-none-any.whl.metadata (2.5 kB)
+#7 2.969 Collecting autogen-core==0.7.5 (from -r /app/requirements.txt (line 50))
+#7 2.973   Downloading autogen_core-0.7.5-py3-none-any.whl.metadata (2.3 kB)
+#7 2.995 Collecting autogen-ext==0.7.5 (from -r /app/requirements.txt (line 51))
+#7 3.002   Downloading autogen_ext-0.7.5-py3-none-any.whl.metadata (7.3 kB)
+#7 3.020 Collecting azure-ai-agentserver-core==2.3.0 (from -r /app/requirements.txt (line 52))
+#7 3.028   Downloading azure_ai_agentserver_core-2.3.0-py3-none-any.whl.metadata (21 kB)
+#7 3.041 Collecting azure-ai-agentserver-invocations==1.3.0 (from -r /app/requirements.txt (line 53))
+#7 3.045   Downloading azure_ai_agentserver_invocations-1.3.0-py3-none-any.whl.metadata (26 kB)
+#7 3.060 Collecting azure-ai-agentserver-responses==2.4.0 (from -r /app/requirements.txt (line 54))
+#7 3.066   Downloading azure_ai_agentserver_responses-2.4.0-py3-none-any.whl.metadata (22 kB)
+#7 3.078 Collecting azure-ai-contentunderstanding==1.2.0b3 (from -r /app/requirements.txt (line 55))
+#7 3.082   Downloading azure_ai_contentunderstanding-1.2.0b3-py3-none-any.whl.metadata (43 kB)
+#7 3.084      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.7/43.7 kB 420.6 MB/s eta 0:00:00
+#7 3.100 Collecting azure-ai-projects==2.12.0 (from -r /app/requirements.txt (line 56))
+#7 3.105   Downloading azure_ai_projects-2.12.0-py3-none-any.whl.metadata (120 kB)
+#7 3.106      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 120.1/120.1 kB 623.6 MB/s eta 0:00:00
+#7 3.132 Collecting azure-core==1.41.0 (from -r /app/requirements.txt (line 57))
+#7 3.136   Downloading azure_core-1.41.0-py3-none-any.whl.metadata (49 kB)
+#7 3.137      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.0/50.0 kB 420.6 MB/s eta 0:00:00
+#7 3.149 Collecting azure-core-tracing-opentelemetry==1.0.0b13 (from -r /app/requirements.txt (line 58))
+#7 3.153   Downloading azure_core_tracing_opentelemetry-1.0.0b13-py3-none-any.whl.metadata (11 kB)
+#7 3.187 Collecting azure-cosmos==4.17.1 (from -r /app/requirements.txt (line 59))
+#7 3.192   Downloading azure_cosmos-4.17.1-py3-none-any.whl.metadata (129 kB)
+#7 3.195      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 129.5/129.5 kB 367.4 MB/s eta 0:00:00
+#7 3.223 Collecting azure-functions==1.26.0 (from -r /app/requirements.txt (line 60))
+#7 3.227   Downloading azure_functions-1.26.0-py3-none-any.whl.metadata (6.7 kB)
+#7 3.246 Collecting azure-functions-durable==1.7.0 (from -r /app/requirements.txt (line 61))
+#7 3.250   Downloading azure_functions_durable-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#7 3.273 Collecting azure-identity==1.27.1 (from -r /app/requirements.txt (line 62))
+#7 3.278   Downloading azure_identity-1.27.1-py3-none-any.whl.metadata (97 kB)
+#7 3.280      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.3/97.3 kB 391.6 MB/s eta 0:00:00
+#7 3.306 Collecting azure-monitor-opentelemetry-exporter==1.0.0b61 (from -r /app/requirements.txt (line 63))
+#7 3.312   Downloading azure_monitor_opentelemetry_exporter-1.0.0b61-py2.py3-none-any.whl.metadata (47 kB)
+#7 3.314      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.2/47.2 kB 439.4 MB/s eta 0:00:00
+#7 3.336 Collecting azure-search-documents==12.1.0 (from -r /app/requirements.txt (line 64))
+#7 3.339   Downloading azure_search_documents-12.1.0-py3-none-any.whl.metadata (129 kB)
+#7 3.342      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 129.3/129.3 kB 124.7 MB/s eta 0:00:00
+#7 3.373 Collecting azure-storage-blob==12.31.1 (from -r /app/requirements.txt (line 65))
+#7 3.378   Downloading azure_storage_blob-12.31.1-py3-none-any.whl.metadata (26 kB)
+#7 3.837 Collecting boto3==1.45.1 (from -r /app/requirements.txt (line 66))
+#7 3.842   Downloading boto3-1.45.1-py3-none-any.whl.metadata (7.5 kB)
+#7 4.389 Collecting botocore==1.45.1 (from -r /app/requirements.txt (line 67))
+#7 4.393   Downloading botocore-1.45.1-py3-none-any.whl.metadata (5.6 kB)
+#7 4.407 Collecting cel-python==0.5.0 (from -r /app/requirements.txt (line 68))
+#7 4.410   Downloading cel_python-0.5.0-py3-none-any.whl.metadata (8.0 kB)
+#7 4.432 Collecting certifi==2026.11.20 (from -r /app/requirements.txt (line 69))
+#7 4.434   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#7 4.538 Collecting cffi==2.0.0 (from -r /app/requirements.txt (line 70))
+#7 4.542   Downloading cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.6 kB)
+#7 4.672 Collecting charset-normalizer==3.5.3 (from -r /app/requirements.txt (line 71))
+#7 4.676   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#7 4.678      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 417.6 MB/s eta 0:00:00
+#7 4.746 Collecting claude-agent-sdk==0.2.195 (from -r /app/requirements.txt (line 72))
+#7 4.750   Downloading claude_agent_sdk-0.2.195-py3-none-manylinux_2_17_x86_64.whl.metadata (14 kB)
+#7 4.769 Collecting click==8.5.1 (from -r /app/requirements.txt (line 73))
+#7 4.771   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#7 4.783 Collecting clr_loader==0.2.10 (from -r /app/requirements.txt (line 74))
+#7 4.786   Downloading clr_loader-0.2.10-py3-none-any.whl.metadata (1.5 kB)
+#7 4.907 Collecting crewai==1.15.52 (from -r /app/requirements.txt (line 75))
+#7 4.912   Downloading crewai-1.15.52-py3-none-any.whl.metadata (36 kB)
+#7 5.079 Collecting crewai-cli==1.15.52 (from -r /app/requirements.txt (line 76))
+#7 5.082   Downloading crewai_cli-1.15.52-py3-none-any.whl.metadata (1.7 kB)
+#7 5.153 Collecting crewai-core==1.15.52 (from -r /app/requirements.txt (line 77))
+#7 5.157   Downloading crewai_core-1.15.52-py3-none-any.whl.metadata (1.2 kB)
+#7 5.373 Collecting cryptography==51.0.1 (from -r /app/requirements.txt (line 78))
+#7 5.377   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#7 5.390 Collecting culsans==0.11.0 (from -r /app/requirements.txt (line 79))
+#7 5.393   Downloading culsans-0.11.0-py3-none-any.whl.metadata (13 kB)
+#7 5.406 Collecting deprecation==2.1.0 (from -r /app/requirements.txt (line 80))
+#7 5.409   Downloading deprecation-2.1.0-py2.py3-none-any.whl.metadata (4.6 kB)
+#7 5.423 Collecting distro==1.9.0 (from -r /app/requirements.txt (line 81))
+#7 5.426   Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+#7 5.439 Collecting docstring_parser==0.18.0 (from -r /app/requirements.txt (line 82))
+#7 5.442   Downloading docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+#7 5.477 Collecting durabletask==1.13.0 (from -r /app/requirements.txt (line 83))
+#7 5.482   Downloading durabletask-1.13.0-py3-none-any.whl.metadata (7.6 kB)
+#7 5.514 Collecting durabletask.azuremanaged==1.13.0 (from -r /app/requirements.txt (line 84))
+#7 5.519   Downloading durabletask_azuremanaged-1.13.0-py3-none-any.whl.metadata (1.0 kB)
+#7 5.529 Collecting et_xmlfile==2.0.0 (from -r /app/requirements.txt (line 85))
+#7 5.531   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#7 5.542 Collecting eval_type_backport==0.4.0 (from -r /app/requirements.txt (line 86))
+#7 5.546   Downloading eval_type_backport-0.4.0-py3-none-any.whl.metadata (3.1 kB)
+#7 5.628 Collecting fastapi==0.162.7 (from -r /app/requirements.txt (line 87))
+#7 5.632   Downloading fastapi-0.162.7-py3-none-any.whl.metadata (27 kB)
+#7 5.675 Collecting filelock==4.6.1 (from -r /app/requirements.txt (line 88))
+#7 5.679   Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+#7 5.691 Collecting filetype==1.2.0 (from -r /app/requirements.txt (line 89))
+#7 5.694   Downloading filetype-1.2.0-py2.py3-none-any.whl.metadata (6.5 kB)
+#7 5.705 Collecting flatbuffers==26.12.11 (from -r /app/requirements.txt (line 90))
+#7 5.708   Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+#7 5.720 Collecting foundry-local-sdk==2.5.0 (from -r /app/requirements.txt (line 91))
+#7 5.724   Downloading foundry_local_sdk-2.5.0-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (28 kB)
+#7 5.787 Collecting frozenlist==1.8.0 (from -r /app/requirements.txt (line 92))
+#7 5.807   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#7 5.833 Collecting fsspec==2026.9.0 (from -r /app/requirements.txt (line 93))
+#7 5.837   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+#7 5.851 Collecting furl==2.1.4 (from -r /app/requirements.txt (line 94))
+#7 5.856   Downloading furl-2.1.4-py2.py3-none-any.whl.metadata (25 kB)
+#7 5.898 Collecting github-copilot-sdk==1.0.35 (from -r /app/requirements.txt (line 95))
+#7 5.902   Downloading github_copilot_sdk-1.0.35-py3-none-any.whl.metadata (84 kB)
+#7 5.905      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 331.9 MB/s eta 0:00:00
+#7 5.967 Collecting google-api-core==2.46.2 (from -r /app/requirements.txt (line 96))
+#7 5.970   Downloading google_api_core-2.46.2-py3-none-any.whl.metadata (3.2 kB)
+#7 6.043 Collecting google-auth==2.63.7 (from -r /app/requirements.txt (line 97))
+#7 6.047   Downloading google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+#7 6.236 Collecting google-genai==3.10.0 (from -r /app/requirements.txt (line 98))
+#7 6.242   Downloading google_genai-3.10.0-py3-none-any.whl.metadata (70 kB)
+#7 6.244      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.2/70.2 kB 387.4 MB/s eta 0:00:00
+#7 6.313 Collecting google-re2==1.1.20261208 (from -r /app/requirements.txt (line 99))
+#7 6.319   Downloading google_re2-1.1.20261208-1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#7 6.341 Collecting googleapis-common-protos==1.76.0 (from -r /app/requirements.txt (line 100))
+#7 6.344   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#7 6.355 Collecting griffelib==2.4.1 (from -r /app/requirements.txt (line 101))
+#7 6.359   Downloading griffelib-2.4.1-py3-none-any.whl.metadata (1.9 kB)
+#7 6.920 Collecting grpcio==1.86.1 (from -r /app/requirements.txt (line 102))
+#7 6.925   Downloading grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+#7 6.936 Collecting h11==0.16.0 (from -r /app/requirements.txt (line 103))
+#7 6.939   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#7 6.953 Collecting h2==4.4.1 (from -r /app/requirements.txt (line 104))
+#7 6.960   Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+#7 7.007 Collecting hf-xet==1.8.2 (from -r /app/requirements.txt (line 105))
+#7 7.011   Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+#7 7.023 Collecting hpack==4.2.0 (from -r /app/requirements.txt (line 106))
+#7 7.027   Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+#7 7.049 Collecting httpcore==1.0.9 (from -r /app/requirements.txt (line 107))
+#7 7.053   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#7 7.221 Collecting httpcore2==2.18.1 (from -r /app/requirements.txt (line 108))
+#7 7.224   Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+#7 7.269 Collecting httptools==0.9.0 (from -r /app/requirements.txt (line 109))
+#7 7.273   Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#7 7.299 Collecting httpx==0.28.1 (from -r /app/requirements.txt (line 110))
+#7 7.304   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#7 7.318 Collecting httpx-sse==0.4.3 (from -r /app/requirements.txt (line 111))
+#7 7.322   Downloading httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+#7 7.343 Collecting httpx2==2.18.1 (from -r /app/requirements.txt (line 112))
+#7 7.346   Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+#7 7.435 Collecting huggingface_hub==2.7.0 (from -r /app/requirements.txt (line 113))
+#7 7.440   Downloading huggingface_hub-2.7.0-py3-none-any.whl.metadata (16 kB)
+#7 7.464 Collecting Hypercorn==0.18.0 (from -r /app/requirements.txt (line 114))
+#7 7.467   Downloading hypercorn-0.18.0-py3-none-any.whl.metadata (5.1 kB)
+#7 7.481 Collecting hyperframe==6.1.0 (from -r /app/requirements.txt (line 115))
+#7 7.484   Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+#7 7.495 Collecting hyperlight-sandbox==0.10.0 (from -r /app/requirements.txt (line 116))
+#7 7.498   Downloading hyperlight_sandbox-0.10.0-py3-none-any.whl.metadata (3.4 kB)
+#7 7.513 Collecting hyperlight-sandbox-backend-wasm==0.10.0 (from -r /app/requirements.txt (line 117))
+#7 7.517   Downloading hyperlight_sandbox_backend_wasm-0.10.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (947 bytes)
+#7 7.530 Collecting hyperlight-sandbox-python-guest==0.10.0 (from -r /app/requirements.txt (line 118))
+#7 7.534   Downloading hyperlight_sandbox_python_guest-0.10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (820 bytes)
+#7 7.550 Collecting idna==3.22 (from -r /app/requirements.txt (line 119))
+#7 7.553   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#7 7.595 Collecting instructor==1.15.4 (from -r /app/requirements.txt (line 120))
+#7 7.599   Downloading instructor-1.15.4-py3-none-any.whl.metadata (12 kB)
+#7 7.615 Collecting isodate==0.7.2 (from -r /app/requirements.txt (line 121))
+#7 7.618   Downloading isodate-0.7.2-py3-none-any.whl.metadata (11 kB)
+#7 7.637 Collecting Jinja2==3.1.6 (from -r /app/requirements.txt (line 122))
+#7 7.640   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#7 7.753 Collecting jiter==0.19.0 (from -r /app/requirements.txt (line 123))
+#7 7.758   Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#7 7.770 Collecting jmespath==1.1.0 (from -r /app/requirements.txt (line 124))
+#7 7.772   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#7 7.788 Collecting json-rpc==1.15.3 (from -r /app/requirements.txt (line 125))
+#7 7.801   Downloading json_rpc-1.15.3-py2.py3-none-any.whl.metadata (7.3 kB)
+#7 7.821 Collecting json5==0.10.0 (from -r /app/requirements.txt (line 126))
+#7 7.825   Downloading json5-0.10.0-py3-none-any.whl.metadata (34 kB)
+#7 7.889 Collecting json_repair==0.60.1 (from -r /app/requirements.txt (line 127))
+#7 7.894   Downloading json_repair-0.60.1-py3-none-any.whl.metadata (19 kB)
+#7 7.913 Collecting jsonpatch==1.49 (from -r /app/requirements.txt (line 128))
+#7 7.917   Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+#7 7.930 Collecting jsonpath-ng==1.18.0 (from -r /app/requirements.txt (line 129))
+#7 7.936   Downloading jsonpath_ng-1.18.0-py3-none-any.whl.metadata (2.0 kB)
+#7 7.948 Collecting jsonpath-python==1.1.6 (from -r /app/requirements.txt (line 130))
+#7 7.951   Downloading jsonpath_python-1.1.6-py3-none-any.whl.metadata (17 kB)
+#7 7.966 Collecting jsonpointer==3.12 (from -r /app/requirements.txt (line 131))
+#7 7.969   Downloading jsonpointer-3.12-py3-none-any.whl.metadata (2.7 kB)
+#7 7.982 Collecting jsonref==1.1.0 (from -r /app/requirements.txt (line 132))
+#7 7.986   Downloading jsonref-1.1.0-py3-none-any.whl.metadata (2.7 kB)
+#7 8.012 Collecting jsonschema==4.26.0 (from -r /app/requirements.txt (line 133))
+#7 8.015   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#7 8.032 Collecting jsonschema-specifications==2025.9.1 (from -r /app/requirements.txt (line 134))
+#7 8.035   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#7 8.066 Collecting lance-namespace==0.13.0 (from -r /app/requirements.txt (line 135))
+#7 8.069   Downloading lance_namespace-0.13.0-py3-none-any.whl.metadata (1.6 kB)
+#7 8.088 Collecting lance-namespace-urllib3-client==0.13.0 (from -r /app/requirements.txt (line 136))
+#7 8.091   Downloading lance_namespace_urllib3_client-0.13.0-py3-none-any.whl.metadata (31 kB)
+#7 8.115 Collecting lancedb==0.42.1 (from -r /app/requirements.txt (line 137))
+#7 8.119   Downloading lancedb-0.42.1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (10 kB)
+#7 8.261 Collecting langchain==1.7.0 (from -r /app/requirements.txt (line 138))
+#7 8.282   Downloading langchain-1.7.0-py3-none-any.whl.metadata (6.1 kB)
+#7 8.364 Collecting langchain-core==1.9.5 (from -r /app/requirements.txt (line 139))
+#7 8.368   Downloading langchain_core-1.9.5-py3-none-any.whl.metadata (4.8 kB)
+#7 8.436 Collecting langchain-openai==1.8.10 (from -r /app/requirements.txt (line 140))
+#7 8.442   Downloading langchain_openai-1.8.10-py3-none-any.whl.metadata (3.5 kB)
+#7 8.456 Collecting langchain-protocol==0.0.22 (from -r /app/requirements.txt (line 141))
+#7 8.459   Downloading langchain_protocol-0.0.22-py3-none-any.whl.metadata (2.4 kB)
+#7 8.545 Collecting langgraph==1.3.3 (from -r /app/requirements.txt (line 142))
+#7 8.549   Downloading langgraph-1.3.3-py3-none-any.whl.metadata (4.8 kB)
+#7 8.587 Collecting langgraph-checkpoint==4.4.0 (from -r /app/requirements.txt (line 143))
+#7 8.593   Downloading langgraph_checkpoint-4.4.0-py3-none-any.whl.metadata (6.7 kB)
+#7 8.613 Collecting langgraph-prebuilt==1.1.3 (from -r /app/requirements.txt (line 144))
+#7 8.616   Downloading langgraph_prebuilt-1.1.3-py3-none-any.whl.metadata (6.9 kB)
+#7 8.657 Collecting langgraph-sdk==0.4.17 (from -r /app/requirements.txt (line 145))
+#7 8.660   Downloading langgraph_sdk-0.4.17-py3-none-any.whl.metadata (4.4 kB)
+#7 8.687 Collecting langgraph-supervisor==0.0.31 (from -r /app/requirements.txt (line 146))
+#7 8.691   Downloading langgraph_supervisor-0.0.31-py3-none-any.whl.metadata (14 kB)
+#7 8.709 Collecting langgraph-swarm==0.1.0 (from -r /app/requirements.txt (line 147))
+#7 8.713   Downloading langgraph_swarm-0.1.0-py3-none-any.whl.metadata (10 kB)
+#7 8.846 Collecting langsmith==0.17.0 (from -r /app/requirements.txt (line 148))
+#7 8.850   Downloading langsmith-0.17.0-py3-none-any.whl.metadata (40 kB)
+#7 8.852      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.0/41.0 kB 381.6 MB/s eta 0:00:00
+#7 8.867 Collecting lark==1.3.1 (from -r /app/requirements.txt (line 149))
+#7 8.872   Downloading lark-1.3.1-py3-none-any.whl.metadata (1.8 kB)
+#7 8.883 Collecting linkify-it-py==2.2.1 (from -r /app/requirements.txt (line 150))
+#7 8.887   Downloading linkify_it_py-2.2.1-py3-none-any.whl.metadata (8.6 kB)
+#7 9.353 Collecting lxml==6.2.1 (from -r /app/requirements.txt (line 151))
+#7 9.356   Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+#7 9.379 Collecting markdown-it-py==4.3.0 (from -r /app/requirements.txt (line 152))
+#7 9.383   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#7 9.435 Collecting MarkupSafe==3.0.4 (from -r /app/requirements.txt (line 153))
+#7 9.439   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#7 9.460 Collecting mcp==2.3.0 (from -r /app/requirements.txt (line 154))
+#7 9.464   Downloading mcp-2.3.0-py3-none-any.whl.metadata (6.6 kB)
+#7 9.475 Collecting mcp-types==2.3.0 (from -r /app/requirements.txt (line 155))
+#7 9.478   Downloading mcp_types-2.3.0-py3-none-any.whl.metadata (1.9 kB)
+#7 9.491 Collecting mdit-py-plugins==0.7.0 (from -r /app/requirements.txt (line 156))
+#7 9.495   Downloading mdit_py_plugins-0.7.0-py3-none-any.whl.metadata (2.9 kB)
+#7 9.503 Collecting mdurl==0.1.2 (from -r /app/requirements.txt (line 157))
+#7 9.506   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#7 9.558 Collecting mem0ai==2.2.1 (from -r /app/requirements.txt (line 158))
+#7 9.562   Downloading mem0ai-2.2.1-py3-none-any.whl.metadata (15 kB)
+#7 9.577 Collecting meteorjson==3.13.0 (from -r /app/requirements.txt (line 159))
+#7 9.581   Downloading meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.8 kB)
+#7 9.617 Collecting microsoft-agents-activity==1.11.0 (from -r /app/requirements.txt (line 160))
+#7 9.627   Downloading microsoft_agents_activity-1.11.0-py3-none-any.whl.metadata (16 kB)
+#7 9.667 Collecting microsoft-agents-copilotstudio-client==1.11.0 (from -r /app/requirements.txt (line 161))
+#7 9.672   Downloading microsoft_agents_copilotstudio_client-1.11.0-py3-none-any.whl.metadata (25 kB)
+#7 9.708 Collecting microsoft-agents-hosting-core==1.11.0 (from -r /app/requirements.txt (line 162))
+#7 9.712   Downloading microsoft_agents_hosting_core-1.11.0-py3-none-any.whl.metadata (14 kB)
+#7 9.730 Collecting microsoft-opentelemetry==1.6.1 (from -r /app/requirements.txt (line 163))
+#7 9.734   Downloading microsoft_opentelemetry-1.6.1-py3-none-any.whl.metadata (30 kB)
+#7 9.784 Collecting mistralai==3.12.0 (from -r /app/requirements.txt (line 164))
+#7 9.797   Downloading mistralai-3.12.0-py3-none-any.whl.metadata (95 kB)
+#7 9.799      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.1/95.1 kB 415.4 MB/s eta 0:00:00
+#7 9.832 Collecting ml_dtypes==0.7.0 (from -r /app/requirements.txt (line 165))
+#7 9.839   Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+#7 9.873 Collecting msal==1.40.0 (from -r /app/requirements.txt (line 166))
+#7 9.877   Downloading msal-1.40.0-py3-none-any.whl.metadata (11 kB)
+#7 9.900 Collecting msal-extensions==1.3.1 (from -r /app/requirements.txt (line 167))
+#7 9.904   Downloading msal_extensions-1.3.1-py3-none-any.whl.metadata (7.8 kB)
+#7 9.968 Collecting msgspec==0.22.0 (from -r /app/requirements.txt (line 168))
+#7 9.973   Downloading msgspec-0.22.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+#7 9.994 Collecting msrest==0.7.1 (from -r /app/requirements.txt (line 169))
+#7 9.999   Downloading msrest-0.7.1-py3-none-any.whl.metadata (21 kB)
+#7 10.29 Collecting multidict==7.3.0 (from -r /app/requirements.txt (line 170))
+#7 10.29   Downloading multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#7 10.52 Collecting numpy==2.5.5 (from -r /app/requirements.txt (line 171))
+#7 10.53   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#7 10.54 Collecting oauthlib==4.0.1 (from -r /app/requirements.txt (line 172))
+#7 10.55   Downloading oauthlib-4.0.1-py3-none-any.whl.metadata (8.6 kB)
+#7 10.58 Collecting ollama==0.6.5 (from -r /app/requirements.txt (line 173))
+#7 10.58   Downloading ollama-0.6.5-py3-none-any.whl.metadata (8.0 kB)
+#7 10.65 Collecting onnxruntime==1.32.0 (from -r /app/requirements.txt (line 174))
+#7 10.66   Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+#7 10.67 Collecting onnxruntime-genai-core==0.20.0 (from -r /app/requirements.txt (line 175))
+#7 10.68   Downloading onnxruntime_genai_core-0.20.0-py3-none-manylinux_2_28_x86_64.whl.metadata (398 bytes)
+#7 11.02 Collecting openai==3.71.0 (from -r /app/requirements.txt (line 176))
+#7 11.03   Downloading openai-3.71.0-py3-none-any.whl.metadata (48 kB)
+#7 11.03      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.3/48.3 kB 278.4 MB/s eta 0:00:00
+#7 11.07 Collecting openai-agents==0.27.0 (from -r /app/requirements.txt (line 177))
+#7 11.08   Downloading openai_agents-0.27.0-py3-none-any.whl.metadata (13 kB)
+#7 11.09 Collecting openai-chatkit==1.6.6 (from -r /app/requirements.txt (line 178))
+#7 11.10   Downloading openai_chatkit-1.6.6-py3-none-any.whl.metadata (432 bytes)
+#7 11.11 Collecting openpyxl==3.1.5 (from -r /app/requirements.txt (line 179))
+#7 11.12   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#7 11.14 Collecting opentelemetry-api==1.45.3 (from -r /app/requirements.txt (line 180))
+#7 11.15   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#7 11.16 Collecting opentelemetry-exporter-http-transport==0.66b3 (from -r /app/requirements.txt (line 181))
+#7 11.17   Downloading opentelemetry_exporter_http_transport-0.66b3-py3-none-any.whl.metadata (2.3 kB)
+#7 11.18 Collecting opentelemetry-exporter-otlp-common==0.66b3 (from -r /app/requirements.txt (line 182))
+#7 11.19   Downloading opentelemetry_exporter_otlp_common-0.66b3-py3-none-any.whl.metadata (1.9 kB)
+#7 11.21 Collecting opentelemetry-exporter-otlp-proto-common==1.45.3 (from -r /app/requirements.txt (line 183))
+#7 11.21   Downloading opentelemetry_exporter_otlp_proto_common-1.45.3-py3-none-any.whl.metadata (1.8 kB)
+#7 11.24 Collecting opentelemetry-exporter-otlp-proto-http==1.45.3 (from -r /app/requirements.txt (line 184))
+#7 11.24   Downloading opentelemetry_exporter_otlp_proto_http-1.45.3-py3-none-any.whl.metadata (3.0 kB)
+#7 11.27 Collecting opentelemetry-instrumentation==0.66b3 (from -r /app/requirements.txt (line 185))
+#7 11.28   Downloading opentelemetry_instrumentation-0.66b3-py3-none-any.whl.metadata (7.2 kB)
+#7 11.31 Collecting opentelemetry-instrumentation-asgi==0.66b3 (from -r /app/requirements.txt (line 186))
+#7 11.32   Downloading opentelemetry_instrumentation_asgi-0.66b3-py3-none-any.whl.metadata (2.0 kB)
+#7 11.35 Collecting opentelemetry-instrumentation-dbapi==0.66b3 (from -r /app/requirements.txt (line 187))
+#7 11.35   Downloading opentelemetry_instrumentation_dbapi-0.66b3-py3-none-any.whl.metadata (2.0 kB)
+#7 11.38 Collecting opentelemetry-instrumentation-django==0.66b3 (from -r /app/requirements.txt (line 188))
+#7 11.38   Downloading opentelemetry_instrumentation_django-0.66b3-py3-none-any.whl.metadata (2.3 kB)
+#7 11.42 Collecting opentelemetry-instrumentation-fastapi==0.66b3 (from -r /app/requirements.txt (line 189))
+#7 11.43   Downloading opentelemetry_instrumentation_fastapi-0.66b3-py3-none-any.whl.metadata (2.2 kB)
+#7 11.45 Collecting opentelemetry-instrumentation-flask==0.66b3 (from -r /app/requirements.txt (line 190))
+#7 11.46   Downloading opentelemetry_instrumentation_flask-0.66b3-py3-none-any.whl.metadata (2.2 kB)
+#7 11.48 Collecting opentelemetry-instrumentation-httpx==0.66b3 (from -r /app/requirements.txt (line 191))
+#7 11.49   Downloading opentelemetry_instrumentation_httpx-0.66b3-py3-none-any.whl.metadata (9.0 kB)
+#7 11.51 Collecting opentelemetry-instrumentation-logging==0.66b3 (from -r /app/requirements.txt (line 192))
+#7 11.52   Downloading opentelemetry_instrumentation_logging-0.66b3-py3-none-any.whl.metadata (1.9 kB)
+#7 11.53 Collecting opentelemetry-instrumentation-openai-agents-v2==0.1.0 (from -r /app/requirements.txt (line 193))
+#7 11.53   Downloading opentelemetry_instrumentation_openai_agents_v2-0.1.0-py3-none-any.whl.metadata (1.3 kB)
+#7 11.55 Collecting opentelemetry-instrumentation-openai-v2==2.3b0 (from -r /app/requirements.txt (line 194))
+#7 11.55   Downloading opentelemetry_instrumentation_openai_v2-2.3b0-py3-none-any.whl.metadata (5.2 kB)
+#7 11.58 Collecting opentelemetry-instrumentation-psycopg2==0.66b3 (from -r /app/requirements.txt (line 195))
+#7 11.58   Downloading opentelemetry_instrumentation_psycopg2-0.66b3-py3-none-any.whl.metadata (2.1 kB)
+#7 11.61 Collecting opentelemetry-instrumentation-requests==0.66b3 (from -r /app/requirements.txt (line 196))
+#7 11.62   Downloading opentelemetry_instrumentation_requests-0.66b3-py3-none-any.whl.metadata (2.6 kB)
+#7 11.64 Collecting opentelemetry-instrumentation-urllib==0.66b3 (from -r /app/requirements.txt (line 197))
+#7 11.65   Downloading opentelemetry_instrumentation_urllib-0.66b3-py3-none-any.whl.metadata (3.4 kB)
+#7 11.68 Collecting opentelemetry-instrumentation-urllib3==0.66b3 (from -r /app/requirements.txt (line 198))
+#7 11.68   Downloading opentelemetry_instrumentation_urllib3-0.66b3-py3-none-any.whl.metadata (4.2 kB)
+#7 11.71 Collecting opentelemetry-instrumentation-wsgi==0.66b3 (from -r /app/requirements.txt (line 199))
+#7 11.71   Downloading opentelemetry_instrumentation_wsgi-0.66b3-py3-none-any.whl.metadata (2.1 kB)
+#7 11.74 Collecting opentelemetry-proto==1.45.3 (from -r /app/requirements.txt (line 200))
+#7 11.75   Downloading opentelemetry_proto-1.45.3-py3-none-any.whl.metadata (2.3 kB)
+#7 11.77 Collecting opentelemetry-resource-detector-azure==0.4.0 (from -r /app/requirements.txt (line 201))
+#7 11.77   Downloading opentelemetry_resource_detector_azure-0.4.0-py3-none-any.whl.metadata (8.5 kB)
+#7 11.80 Collecting opentelemetry-sdk==1.45.3 (from -r /app/requirements.txt (line 202))
+#7 11.81   Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl.metadata (1.6 kB)
+#7 11.83 Collecting opentelemetry-semantic-conventions==0.66b3 (from -r /app/requirements.txt (line 203))
+#7 11.85   Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl.metadata (2.4 kB)
+#7 11.86 Collecting opentelemetry-util-genai==0.3b0 (from -r /app/requirements.txt (line 204))
+#7 11.86   Downloading opentelemetry_util_genai-0.3b0-py3-none-any.whl.metadata (4.6 kB)
+#7 11.89 Collecting opentelemetry-util-http==0.66b3 (from -r /app/requirements.txt (line 205))
+#7 11.89   Downloading opentelemetry_util_http-0.66b3-py3-none-any.whl.metadata (2.6 kB)
+#7 11.91 Collecting orderedmultidict==1.0.2 (from -r /app/requirements.txt (line 206))
+#7 11.91   Downloading orderedmultidict-1.0.2-py2.py3-none-any.whl.metadata (1.2 kB)
+#7 11.97 Collecting ormsgpack==1.13.1 (from -r /app/requirements.txt (line 207))
+#7 11.98   Downloading ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.2 kB)
+#7 12.00 Collecting packaging==26.4 (from -r /app/requirements.txt (line 208))
+#7 12.01   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#7 12.02 Collecting pdfminer.six==20260107 (from -r /app/requirements.txt (line 209))
+#7 12.03   Downloading pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+#7 12.05 Collecting pdfplumber==0.11.11 (from -r /app/requirements.txt (line 210))
+#7 12.06   Downloading pdfplumber-0.11.11-py3-none-any.whl.metadata (43 kB)
+#7 12.06      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.7/43.7 kB 222.9 MB/s eta 0:00:00
+#7 12.12 Collecting pendulum==3.3.0 (from -r /app/requirements.txt (line 211))
+#7 12.13   Downloading pendulum-3.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.8 kB)
+#7 12.31 Collecting pillow==13.0.0 (from -r /app/requirements.txt (line 212))
+#7 12.32   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#7 12.36 Collecting platformdirs==4.15.1 (from -r /app/requirements.txt (line 213))
+#7 12.37   Downloading platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+#7 12.40 Collecting portalocker==2.7.0 (from -r /app/requirements.txt (line 214))
+#7 12.40   Downloading portalocker-2.7.0-py2.py3-none-any.whl.metadata (6.8 kB)
+#7 12.49 Collecting posthog==8.17.7 (from -r /app/requirements.txt (line 215))
+#7 12.50   Downloading posthog-8.17.7-py3-none-any.whl.metadata (7.4 kB)
+#7 12.51 Collecting powerfx==0.0.34 (from -r /app/requirements.txt (line 216))
+#7 12.52   Downloading powerfx-0.0.34-py3-none-any.whl.metadata (795 bytes)
+#7 12.53 Collecting priority==2.0.0 (from -r /app/requirements.txt (line 217))
+#7 12.53   Downloading priority-2.0.0-py3-none-any.whl.metadata (6.6 kB)
+#7 12.60 Collecting propcache==0.5.4 (from -r /app/requirements.txt (line 218))
+#7 12.61   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+#7 12.64 Collecting proto-plus==1.29.0 (from -r /app/requirements.txt (line 219))
+#7 12.64   Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+#7 12.84 Collecting protobuf==7.37.0 (from -r /app/requirements.txt (line 220))
+#7 12.84   Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+#7 12.91 Collecting psutil==7.2.2 (from -r /app/requirements.txt (line 221))
+#7 12.91   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+#7 13.00 Collecting pyarrow==26.0.1 (from -r /app/requirements.txt (line 222))
+#7 13.00   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+#7 13.02 Collecting pyasn1==0.6.5 (from -r /app/requirements.txt (line 223))
+#7 13.03   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#7 13.05 Collecting pyasn1_modules==0.4.2 (from -r /app/requirements.txt (line 224))
+#7 13.05   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#7 13.07 Collecting pycparser==3.12 (from -r /app/requirements.txt (line 225))
+#7 13.07   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#7 13.20 Collecting pydantic==2.12.5 (from -r /app/requirements.txt (line 226))
+#7 13.21   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+#7 13.21      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 438.7 MB/s eta 0:00:00
+#7 13.58 Collecting pydantic-monty==1.7.0 (from -r /app/requirements.txt (line 227))
+#7 13.59   Downloading pydantic_monty-1.7.0-py3-none-any.whl.metadata (18 kB)
+#7 13.68 Collecting pydantic-monty-client==1.7.0 (from -r /app/requirements.txt (line 228))
+#7 13.69   Downloading pydantic_monty_client-1.7.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (17 kB)
+#7 13.75 Collecting pydantic-monty-runtime==1.7.0 (from -r /app/requirements.txt (line 229))
+#7 13.75   Downloading pydantic_monty_runtime-1.7.0-py3-none-manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+#7 13.78 Collecting pydantic-settings==2.16.4 (from -r /app/requirements.txt (line 230))
+#7 13.78   Downloading pydantic_settings-2.16.4-py3-none-any.whl.metadata (4.0 kB)
+#7 14.56 Collecting pydantic_core==2.41.5 (from -r /app/requirements.txt (line 231))
+#7 14.57   Downloading pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+#7 14.59 Collecting Pygments==2.21.0 (from -r /app/requirements.txt (line 232))
+#7 14.59   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#7 14.61 Collecting PyJWT==2.15.1 (from -r /app/requirements.txt (line 233))
+#7 14.61   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#7 14.71 Collecting pypdfium2==5.15.2 (from -r /app/requirements.txt (line 234))
+#7 14.72   Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (64 kB)
+#7 14.72      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.2/64.2 kB 456.1 MB/s eta 0:00:00
+#7 14.74 Collecting python-dateutil==2.9.0.post0 (from -r /app/requirements.txt (line 235))
+#7 14.74   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#7 14.75 Collecting python-docx==1.2.0 (from -r /app/requirements.txt (line 236))
+#7 14.76   Downloading python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+#7 14.77 Collecting python-dotenv==1.2.4 (from -r /app/requirements.txt (line 237))
+#7 14.78   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#7 14.80 Collecting python-multipart==0.0.34 (from -r /app/requirements.txt (line 238))
+#7 14.80   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#7 14.82 Collecting python-ulid==4.2.0 (from -r /app/requirements.txt (line 239))
+#7 14.82   Downloading python_ulid-4.2.0-py3-none-any.whl.metadata (10 kB)
+#7 14.84 Collecting pythonnet==3.0.5 (from -r /app/requirements.txt (line 240))
+#7 14.85   Downloading pythonnet-3.0.5-py3-none-any.whl.metadata (6.6 kB)
+#7 14.90 Collecting pytz==2026.6 (from -r /app/requirements.txt (line 241))
+#7 14.90   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#7 14.95 Collecting PyYAML==6.0.5 (from -r /app/requirements.txt (line 242))
+#7 14.96   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#7 14.99 Collecting qdrant-client==1.14.3 (from -r /app/requirements.txt (line 243))
+#7 15.00   Downloading qdrant_client-1.14.3-py3-none-any.whl.metadata (10 kB)
+#7 15.04 Collecting redis==8.2.0 (from -r /app/requirements.txt (line 244))
+#7 15.05   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#7 15.08 Collecting redisvl==0.32.1 (from -r /app/requirements.txt (line 245))
+#7 15.08   Downloading redisvl-0.32.1-py3-none-any.whl.metadata (26 kB)
+#7 15.11 Collecting referencing==0.37.0 (from -r /app/requirements.txt (line 246))
+#7 15.12   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#7 15.94 Collecting regex==2026.1.15 (from -r /app/requirements.txt (line 247))
+#7 15.95   Downloading regex-2026.1.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+#7 15.95      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 kB 250.3 MB/s eta 0:00:00
+#7 16.07 Collecting reportlab==5.1.3 (from -r /app/requirements.txt (line 248))
+#7 16.08   Downloading reportlab-5.1.3-py3-none-any.whl.metadata (1.7 kB)
+#7 16.11 Collecting requests==2.34.2 (from -r /app/requirements.txt (line 249))
+#7 16.11   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#7 16.13 Collecting requests-oauthlib==2.0.0 (from -r /app/requirements.txt (line 250))
+#7 16.13   Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+#7 16.14 Collecting requests-toolbelt==1.0.0 (from -r /app/requirements.txt (line 251))
+#7 16.14   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+#7 16.20 Collecting rich==14.3.4 (from -r /app/requirements.txt (line 252))
+#7 16.21   Downloading rich-14.3.4-py3-none-any.whl.metadata (18 kB)
+#7 16.46 Collecting rpds-py==2026.9.1 (from -r /app/requirements.txt (line 253))
+#7 16.46   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#7 16.49 Collecting s3transfer==0.19.4 (from -r /app/requirements.txt (line 254))
+#7 16.49   Downloading s3transfer-0.19.4-py3-none-any.whl.metadata (1.7 kB)
+#7 16.52 Collecting shellingham==1.5.4 (from -r /app/requirements.txt (line 255))
+#7 16.52   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#7 16.54 Collecting six==1.17.0 (from -r /app/requirements.txt (line 256))
+#7 16.55   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#7 16.56 Collecting sniffio==1.3.1 (from -r /app/requirements.txt (line 257))
+#7 16.57   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#7 17.08 Collecting SQLAlchemy==2.1.10 (from -r /app/requirements.txt (line 258))
+#7 17.09   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#7 17.13 Collecting sse-starlette==3.8.0 (from -r /app/requirements.txt (line 259))
+#7 17.13   Downloading sse_starlette-3.8.0-py3-none-any.whl.metadata (17 kB)
+#7 17.19 Collecting starlette==1.10.0 (from -r /app/requirements.txt (line 260))
+#7 17.19   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#7 17.22 Collecting tenacity==9.1.4 (from -r /app/requirements.txt (line 261))
+#7 17.22   Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+#7 17.31 Collecting textual==8.2.8 (from -r /app/requirements.txt (line 262))
+#7 17.31   Downloading textual-8.2.8-py3-none-any.whl.metadata (9.1 kB)
+#7 17.36 Collecting tiktoken==0.14.0 (from -r /app/requirements.txt (line 263))
+#7 17.36   Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+#7 17.56 Collecting tokenizers==0.23.3 (from -r /app/requirements.txt (line 264))
+#7 17.56   Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+#7 17.60 Collecting tomli==2.0.2 (from -r /app/requirements.txt (line 265))
+#7 17.61   Downloading tomli-2.0.2-py3-none-any.whl.metadata (10.0 kB)
+#7 17.62 Collecting tomli_w==1.1.0 (from -r /app/requirements.txt (line 266))
+#7 17.63   Downloading tomli_w-1.1.0-py3-none-any.whl.metadata (5.7 kB)
+#7 17.69 Collecting tqdm==4.70.2 (from -r /app/requirements.txt (line 267))
+#7 17.70   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+#7 17.70      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.2/57.2 kB 173.1 MB/s eta 0:00:00
+#7 17.72 Collecting truststore==0.10.5 (from -r /app/requirements.txt (line 268))
+#7 17.73   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#7 17.76 Collecting typer==0.29.3 (from -r /app/requirements.txt (line 269))
+#7 17.77   Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+#7 17.78 Collecting typing-inspection==0.4.5 (from -r /app/requirements.txt (line 270))
+#7 17.79   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#7 17.81 Collecting typing_extensions==4.16.0 (from -r /app/requirements.txt (line 271))
+#7 17.82   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#7 17.84 Collecting tzdata==2026.6 (from -r /app/requirements.txt (line 272))
+#7 17.84   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#7 17.90 Collecting urllib3==2.8.1 (from -r /app/requirements.txt (line 273))
+#7 17.90   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#7 18.12 Collecting uuid_utils==0.20.0 (from -r /app/requirements.txt (line 274))
+#7 18.13   Downloading uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.4 kB)
+#7 18.65 Collecting uv==0.13.16 (from -r /app/requirements.txt (line 275))
+#7 18.65   Downloading uv-0.13.16-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+#7 18.69 Collecting uvicorn==0.58.0 (from -r /app/requirements.txt (line 276))
+#7 18.69   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#7 18.76 Collecting uvloop==0.24.0 (from -r /app/requirements.txt (line 277))
+#7 18.76   Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#7 18.85 Collecting watchfiles==1.3.0 (from -r /app/requirements.txt (line 278))
+#7 18.85   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#7 19.41 Collecting websockets==17.4 (from -r /app/requirements.txt (line 279))
+#7 19.41   Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#7 19.44 Collecting Werkzeug==3.1.9 (from -r /app/requirements.txt (line 280))
+#7 19.45   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#7 19.87 Collecting wrapt==1.17.3 (from -r /app/requirements.txt (line 281))
+#7 19.88   Downloading wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.4 kB)
+#7 19.90 Collecting wsproto==1.3.2 (from -r /app/requirements.txt (line 282))
+#7 19.90   Downloading wsproto-1.3.2-py3-none-any.whl.metadata (5.2 kB)
+#7 20.11 Collecting xxhash==4.1.0 (from -r /app/requirements.txt (line 283))
+#7 20.11   Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+#7 20.36 Collecting yarl==1.25.1 (from -r /app/requirements.txt (line 284))
+#7 20.37   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+#7 20.37      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.6/111.6 kB 258.1 MB/s eta 0:00:00
+#7 20.45 Collecting zstandard==0.26.0 (from -r /app/requirements.txt (line 285))
+#7 20.45   Downloading zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.1 kB)
+#7 24.26 Downloading a2a_sdk-1.4.1-py3-none-any.whl (312 kB)
+#7 24.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 312.5/312.5 kB 86.5 MB/s eta 0:00:00
+#7 24.28 Downloading ag_ui_protocol-1.0.0-py3-none-any.whl (36 kB)
+#7 24.29 Downloading agent_framework-1.28.0-py3-none-any.whl (6.7 kB)
+#7 24.30 Downloading agent_framework_a2a-1.0.0b261215-py3-none-any.whl (24 kB)
+#7 24.31 Downloading agent_framework_ag_ui-1.8.3-py3-none-any.whl (235 kB)
+#7 24.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.9/235.9 kB 51.8 MB/s eta 0:00:00
+#7 24.33 Downloading agent_framework_anthropic-1.0.0b261215-py3-none-any.whl (32 kB)
+#7 24.34 Downloading agent_framework_azure_ai_search-1.0.0b261208-py3-none-any.whl (30 kB)
+#7 24.36 Downloading agent_framework_azure_contentunderstanding-1.0.0b261215-py3-none-any.whl (22 kB)
+#7 24.37 Downloading agent_framework_azure_cosmos-1.0.0b261112-py3-none-any.whl (29 kB)
+#7 24.39 Downloading agent_framework_azurefunctions-1.0.0b260922-py3-none-any.whl (39 kB)
+#7 24.40 Downloading agent_framework_bedrock-1.0.0b261112-py3-none-any.whl (18 kB)
+#7 24.41 Downloading agent_framework_chatkit-1.0.0b261106-py3-none-any.whl (12 kB)
+#7 24.42 Downloading agent_framework_claude-1.0.0b261215-py3-none-any.whl (15 kB)
+#7 24.43 Downloading agent_framework_copilotstudio-1.0.0b261106-py3-none-any.whl (10 kB)
+#7 24.44 Downloading agent_framework_core-1.28.0-py3-none-any.whl (918 kB)
+#7 24.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 918.7/918.7 kB 39.7 MB/s eta 0:00:00
+#7 24.48 Downloading agent_framework_declarative-2.0.0-py3-none-any.whl (118 kB)
+#7 24.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.5/118.5 kB 390.5 MB/s eta 0:00:00
+#7 24.50 Downloading agent_framework_devui-1.0.0b261208-py3-none-any.whl (384 kB)
+#7 24.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 384.5/384.5 kB 49.9 MB/s eta 0:00:00
+#7 24.52 Downloading agent_framework_durabletask-1.0.0-py3-none-any.whl (237 kB)
+#7 24.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 238.0/238.0 kB 188.5 MB/s eta 0:00:00
+#7 24.54 Downloading agent_framework_foundry-2.1.0-py3-none-any.whl (78 kB)
+#7 24.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 235.9 MB/s eta 0:00:00
+#7 24.55 Downloading agent_framework_foundry_hosting-1.0.0rc1-py3-none-any.whl (77 kB)
+#7 24.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 77.6/77.6 kB 247.8 MB/s eta 0:00:00
+#7 24.57 Downloading agent_framework_foundry_hosting_invocations-1.0.0rc1-py3-none-any.whl (27 kB)
+#7 24.58 Downloading agent_framework_foundry_hosting_responses-1.0.0rc1-py3-none-any.whl (84 kB)
+#7 24.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.3/84.3 kB 252.7 MB/s eta 0:00:00
+#7 24.60 Downloading agent_framework_foundry_local-1.0.0b261106-py3-none-any.whl (13 kB)
+#7 24.61 Downloading agent_framework_gemini-1.0.0b261112-py3-none-any.whl (28 kB)
+#7 24.62 Downloading agent_framework_github_copilot-2.2.2-py3-none-any.whl (28 kB)
+#7 24.63 Downloading agent_framework_hyperlight-1.0.0b261208-py3-none-any.whl (34 kB)
+#7 24.64 Downloading agent_framework_mem0-1.0.0b261112-py3-none-any.whl (8.0 kB)
+#7 24.65 Downloading agent_framework_mistral-1.0.0b261112-py3-none-any.whl (19 kB)
+#7 24.65 Downloading agent_framework_monty-1.0.0b261208-py3-none-any.whl (31 kB)
+#7 24.66 Downloading agent_framework_ollama-1.0.0b261112-py3-none-any.whl (14 kB)
+#7 24.67 Downloading agent_framework_openai-1.19.0-py3-none-any.whl (87 kB)
+#7 24.68    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.6/87.6 kB 243.8 MB/s eta 0:00:00
+#7 24.69 Downloading agent_framework_orchestrations-1.4.2-py3-none-any.whl (73 kB)
+#7 24.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.9/73.9 kB 276.5 MB/s eta 0:00:00
+#7 24.71 Downloading agent_framework_purview-1.0.0b261112-py3-none-any.whl (36 kB)
+#7 24.72 Downloading agent_framework_redis-1.0.0b261215-py3-none-any.whl (30 kB)
+#7 24.73 Downloading agent_framework_tools-1.0.0b261208-py3-none-any.whl (51 kB)
+#7 24.73    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.7/51.7 kB 183.9 MB/s eta 0:00:00
+#7 24.75 Downloading aiofiles-25.1.0-py3-none-any.whl (14 kB)
+#7 24.75 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#7 24.76 Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+#7 24.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 97.0 MB/s eta 0:00:00
+#7 24.79 Downloading aiologic-0.17.1-py3-none-any.whl (161 kB)
+#7 24.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.3/161.3 kB 612.5 MB/s eta 0:00:00
+#7 24.80 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#7 24.81 Downloading aiosqlite-0.21.0-py3-none-any.whl (15 kB)
+#7 24.81 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#7 24.81 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#7 24.82 Downloading anthropic-2.21.0-py3-none-any.whl (3.1 MB)
+#7 24.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 125.8 MB/s eta 0:00:00
+#7 24.85 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#7 24.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 372.6 MB/s eta 0:00:00
+#7 24.86 Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+#7 24.87 Downloading asgiref-3.14.0-py3-none-any.whl (28 kB)
+#7 24.88 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#7 24.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 262.6 MB/s eta 0:00:00
+#7 24.89 Downloading autogen_agentchat-0.7.5-py3-none-any.whl (119 kB)
+#7 24.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.3/119.3 kB 301.3 MB/s eta 0:00:00
+#7 24.90 Downloading autogen_core-0.7.5-py3-none-any.whl (101 kB)
+#7 24.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.9/101.9 kB 315.6 MB/s eta 0:00:00
+#7 24.91 Downloading autogen_ext-0.7.5-py3-none-any.whl (331 kB)
+#7 24.91    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 331.4/331.4 kB 284.7 MB/s eta 0:00:00
+#7 24.93 Downloading azure_ai_agentserver_core-2.3.0-py3-none-any.whl (225 kB)
+#7 24.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 225.9/225.9 kB 468.7 MB/s eta 0:00:00
+#7 24.94 Downloading azure_ai_agentserver_invocations-1.3.0-py3-none-any.whl (62 kB)
+#7 24.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.5/62.5 kB 407.4 MB/s eta 0:00:00
+#7 24.95 Downloading azure_ai_agentserver_responses-2.4.0-py3-none-any.whl (445 kB)
+#7 24.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 445.9/445.9 kB 163.5 MB/s eta 0:00:00
+#7 24.96 Downloading azure_ai_contentunderstanding-1.2.0b3-py3-none-any.whl (127 kB)
+#7 24.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.2/127.2 kB 52.4 MB/s eta 0:00:00
+#7 24.97 Downloading azure_ai_projects-2.12.0-py3-none-any.whl (705 kB)
+#7 24.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 705.3/705.3 kB 128.7 MB/s eta 0:00:00
+#7 24.99 Downloading azure_core-1.41.0-py3-none-any.whl (220 kB)
+#7 24.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 220.9/220.9 kB 264.6 MB/s eta 0:00:00
+#7 24.99 Downloading azure_core_tracing_opentelemetry-1.0.0b13-py3-none-any.whl (12 kB)
+#7 25.00 Downloading azure_cosmos-4.17.1-py3-none-any.whl (505 kB)
+#7 25.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 505.8/505.8 kB 167.1 MB/s eta 0:00:00
+#7 25.01 Downloading azure_functions-1.26.0-py3-none-any.whl (123 kB)
+#7 25.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 123.9/123.9 kB 148.4 MB/s eta 0:00:00
+#7 25.02 Downloading azure_functions_durable-1.7.0-py3-none-any.whl (165 kB)
+#7 25.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.5/165.5 kB 463.0 MB/s eta 0:00:00
+#7 25.03 Downloading azure_identity-1.27.1-py3-none-any.whl (204 kB)
+#7 25.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 204.1/204.1 kB 392.8 MB/s eta 0:00:00
+#7 25.04 Downloading azure_monitor_opentelemetry_exporter-1.0.0b61-py2.py3-none-any.whl (282 kB)
+#7 25.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 283.0/283.0 kB 222.1 MB/s eta 0:00:00
+#7 25.05 Downloading azure_search_documents-12.1.0-py3-none-any.whl (485 kB)
+#7 25.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 485.1/485.1 kB 165.8 MB/s eta 0:00:00
+#7 25.07 Downloading azure_storage_blob-12.31.1-py3-none-any.whl (455 kB)
+#7 25.08    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 455.9/455.9 kB 225.4 MB/s eta 0:00:00
+#7 25.09 Downloading boto3-1.45.1-py3-none-any.whl (140 kB)
+#7 25.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.0/141.0 kB 333.5 MB/s eta 0:00:00
+#7 25.10 Downloading botocore-1.45.1-py3-none-any.whl (17.7 MB)
+#7 25.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.7/17.7 MB 89.4 MB/s eta 0:00:00
+#7 25.30 Downloading cel_python-0.5.0-py3-none-any.whl (84 kB)
+#7 25.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.0/85.0 kB 364.5 MB/s eta 0:00:00
+#7 25.32 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#7 25.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 582.9 MB/s eta 0:00:00
+#7 25.32 Downloading cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (219 kB)
+#7 25.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.6/219.6 kB 206.9 MB/s eta 0:00:00
+#7 25.33 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#7 25.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 267.9 MB/s eta 0:00:00
+#7 25.35 Downloading claude_agent_sdk-0.2.195-py3-none-manylinux_2_17_x86_64.whl (152.8 MB)
+#7 26.74    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 152.8/152.8 MB 112.2 MB/s eta 0:00:00
+#7 26.75 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#7 26.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 275.2 MB/s eta 0:00:00
+#7 26.76 Downloading clr_loader-0.2.10-py3-none-any.whl (56 kB)
+#7 26.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 kB 354.6 MB/s eta 0:00:00
+#7 26.79 Downloading crewai-1.15.52-py3-none-any.whl (1.6 MB)
+#7 26.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 130.4 MB/s eta 0:00:00
+#7 26.81 Downloading crewai_cli-1.15.52-py3-none-any.whl (310 kB)
+#7 26.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.8/310.8 kB 129.3 MB/s eta 0:00:00
+#7 26.83 Downloading crewai_core-1.15.52-py3-none-any.whl (1.3 MB)
+#7 26.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 131.5 MB/s eta 0:00:00
+#7 26.84 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#7 26.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 122.7 MB/s eta 0:00:00
+#7 26.89 Downloading culsans-0.11.0-py3-none-any.whl (21 kB)
+#7 26.90 Downloading deprecation-2.1.0-py2.py3-none-any.whl (11 kB)
+#7 26.90 Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+#7 26.90 Downloading docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+#7 26.91 Downloading durabletask-1.13.0-py3-none-any.whl (221 kB)
+#7 26.92    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.4/221.4 kB 234.6 MB/s eta 0:00:00
+#7 26.93 Downloading durabletask_azuremanaged-1.13.0-py3-none-any.whl (30 kB)
+#7 26.93 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#7 26.94 Downloading eval_type_backport-0.4.0-py3-none-any.whl (6.4 kB)
+#7 26.94 Downloading fastapi-0.162.7-py3-none-any.whl (152 kB)
+#7 26.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 152.4/152.4 kB 132.1 MB/s eta 0:00:00
+#7 26.95 Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+#7 26.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 kB 219.4 MB/s eta 0:00:00
+#7 26.96 Downloading filetype-1.2.0-py2.py3-none-any.whl (19 kB)
+#7 26.96 Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+#7 26.97 Downloading foundry_local_sdk-2.5.0-cp311-abi3-manylinux_2_28_x86_64.whl (15.3 MB)
+#7 27.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 84.4 MB/s eta 0:00:00
+#7 27.25 Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+#7 27.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 242.4/242.4 kB 337.1 MB/s eta 0:00:00
+#7 27.26 Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+#7 27.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 390.8 MB/s eta 0:00:00
+#7 27.26 Downloading furl-2.1.4-py2.py3-none-any.whl (27 kB)
+#7 27.27 Downloading github_copilot_sdk-1.0.35-py3-none-any.whl (1.1 MB)
+#7 27.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 125.2 MB/s eta 0:00:00
+#7 27.28 Downloading google_api_core-2.46.2-py3-none-any.whl (235 kB)
+#7 27.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.2/235.2 kB 228.6 MB/s eta 0:00:00
+#7 27.29 Downloading google_auth-2.63.7-py3-none-any.whl (283 kB)
+#7 27.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 283.4/283.4 kB 143.6 MB/s eta 0:00:00
+#7 27.30 Downloading google_genai-3.10.0-py3-none-any.whl (1.5 MB)
+#7 27.31    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 125.9 MB/s eta 0:00:00
+#7 27.32 Downloading google_re2-1.1.20261208-1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (602 kB)
+#7 27.32    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 602.3/602.3 kB 149.0 MB/s eta 0:00:00
+#7 27.33 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#7 27.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 307.7/307.7 kB 446.4 MB/s eta 0:00:00
+#7 27.33 Downloading griffelib-2.4.1-py3-none-any.whl (172 kB)
+#7 27.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 173.0/173.0 kB 247.1 MB/s eta 0:00:00
+#7 27.34 Downloading grpcio-1.86.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#7 27.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 117.8 MB/s eta 0:00:00
+#7 27.41 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#7 27.42 Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+#7 27.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 278.6 MB/s eta 0:00:00
+#7 27.42 Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+#7 27.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 116.9 MB/s eta 0:00:00
+#7 27.46 Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+#7 27.47 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#7 27.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 301.2 MB/s eta 0:00:00
+#7 27.47 Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+#7 27.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.3/87.3 kB 468.0 MB/s eta 0:00:00
+#7 27.48 Downloading httptools-0.9.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (552 kB)
+#7 27.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 552.8/552.8 kB 135.2 MB/s eta 0:00:00
+#7 27.48 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#7 27.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 227.1 MB/s eta 0:00:00
+#7 27.49 Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+#7 27.50 Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+#7 27.50    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.4/99.4 kB 427.1 MB/s eta 0:00:00
+#7 27.50 Downloading huggingface_hub-2.7.0-py3-none-any.whl (869 kB)
+#7 27.51    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 870.0/870.0 kB 135.3 MB/s eta 0:00:00
+#7 27.52 Downloading hypercorn-0.18.0-py3-none-any.whl (61 kB)
+#7 27.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.6/61.6 kB 336.5 MB/s eta 0:00:00
+#7 27.52 Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+#7 27.53 Downloading hyperlight_sandbox-0.10.0-py3-none-any.whl (6.9 kB)
+#7 27.55 Downloading hyperlight_sandbox_backend_wasm-0.10.0-cp312-cp312-manylinux_2_28_x86_64.whl (4.1 MB)
+#7 27.63    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 51.1 MB/s eta 0:00:00
+#7 27.68 Downloading hyperlight_sandbox_python_guest-0.10.0-py3-none-manylinux_2_28_x86_64.whl (21.8 MB)
+#7 27.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 21.8/21.8 MB 83.2 MB/s eta 0:00:00
+#7 27.98 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#7 27.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 387.8 MB/s eta 0:00:00
+#7 27.99 Downloading instructor-1.15.4-py3-none-any.whl (252 kB)
+#7 27.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 252.5/252.5 kB 152.6 MB/s eta 0:00:00
+#7 27.99 Downloading isodate-0.7.2-py3-none-any.whl (22 kB)
+#7 28.00 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#7 28.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 408.4 MB/s eta 0:00:00
+#7 28.00 Downloading jiter-0.19.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (338 kB)
+#7 28.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 338.1/338.1 kB 127.5 MB/s eta 0:00:00
+#7 28.01 Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+#7 28.01 Downloading json_rpc-1.15.3-py2.py3-none-any.whl (50 kB)
+#7 28.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.5/50.5 kB 418.1 MB/s eta 0:00:00
+#7 28.02 Downloading json5-0.10.0-py3-none-any.whl (34 kB)
+#7 28.02 Downloading json_repair-0.60.1-py3-none-any.whl (48 kB)
+#7 28.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.0/48.0 kB 209.2 MB/s eta 0:00:00
+#7 28.03 Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+#7 28.03 Downloading jsonpath_ng-1.18.0-py3-none-any.whl (85 kB)
+#7 28.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.2/85.2 kB 457.8 MB/s eta 0:00:00
+#7 28.03 Downloading jsonpath_python-1.1.6-py3-none-any.whl (14 kB)
+#7 28.04 Downloading jsonpointer-3.12-py3-none-any.whl (10 kB)
+#7 28.04 Downloading jsonref-1.1.0-py3-none-any.whl (9.4 kB)
+#7 28.04 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#7 28.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 387.0 MB/s eta 0:00:00
+#7 28.05 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#7 28.05 Downloading lance_namespace-0.13.0-py3-none-any.whl (13 kB)
+#7 28.06 Downloading lance_namespace_urllib3_client-0.13.0-py3-none-any.whl (406 kB)
+#7 28.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 406.8/406.8 kB 121.0 MB/s eta 0:00:00
+#7 28.07 Downloading lancedb-0.42.1-cp311-abi3-manylinux_2_28_x86_64.whl (89.9 MB)
+#7 28.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 MB 115.7 MB/s eta 0:00:00
+#7 28.85 Downloading langchain-1.7.0-py3-none-any.whl (192 kB)
+#7 28.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 192.8/192.8 kB 353.6 MB/s eta 0:00:00
+#7 28.85 Downloading langchain_core-1.9.5-py3-none-any.whl (597 kB)
+#7 28.86    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 597.5/597.5 kB 141.0 MB/s eta 0:00:00
+#7 28.86 Downloading langchain_openai-1.8.10-py3-none-any.whl (161 kB)
+#7 28.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.5/161.5 kB 137.0 MB/s eta 0:00:00
+#7 28.87 Downloading langchain_protocol-0.0.22-py3-none-any.whl (7.6 kB)
+#7 28.88 Downloading langgraph-1.3.3-py3-none-any.whl (279 kB)
+#7 28.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 279.3/279.3 kB 220.6 MB/s eta 0:00:00
+#7 28.88 Downloading langgraph_checkpoint-4.4.0-py3-none-any.whl (62 kB)
+#7 28.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.3/62.3 kB 159.6 MB/s eta 0:00:00
+#7 28.89 Downloading langgraph_prebuilt-1.1.3-py3-none-any.whl (42 kB)
+#7 28.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.5/42.5 kB 374.1 MB/s eta 0:00:00
+#7 28.90 Downloading langgraph_sdk-0.4.17-py3-none-any.whl (172 kB)
+#7 28.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 172.7/172.7 kB 379.7 MB/s eta 0:00:00
+#7 28.90 Downloading langgraph_supervisor-0.0.31-py3-none-any.whl (16 kB)
+#7 28.91 Downloading langgraph_swarm-0.1.0-py3-none-any.whl (10 kB)
+#7 28.91 Downloading langsmith-0.17.0-py3-none-any.whl (1.2 MB)
+#7 28.92    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 130.9 MB/s eta 0:00:00
+#7 28.93 Downloading lark-1.3.1-py3-none-any.whl (113 kB)
+#7 28.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.2/113.2 kB 490.5 MB/s eta 0:00:00
+#7 28.93 Downloading linkify_it_py-2.2.1-py3-none-any.whl (22 kB)
+#7 28.94 Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+#7 28.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 116.0 MB/s eta 0:00:00
+#7 28.99 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#7 28.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 330.0 MB/s eta 0:00:00
+#7 28.99 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#7 29.00 Downloading mcp-2.3.0-py3-none-any.whl (368 kB)
+#7 29.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 368.7/368.7 kB 121.2 MB/s eta 0:00:00
+#7 29.00 Downloading mcp_types-2.3.0-py3-none-any.whl (69 kB)
+#7 29.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.1/69.1 kB 445.3 MB/s eta 0:00:00
+#7 29.01 Downloading mdit_py_plugins-0.7.0-py3-none-any.whl (72 kB)
+#7 29.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.9/72.9 kB 279.7 MB/s eta 0:00:00
+#7 29.02 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#7 29.02 Downloading mem0ai-2.2.1-py3-none-any.whl (351 kB)
+#7 29.02    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 351.9/351.9 kB 161.9 MB/s eta 0:00:00
+#7 29.03 Downloading meteorjson-3.13.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (132 kB)
+#7 29.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.0/132.0 kB 449.1 MB/s eta 0:00:00
+#7 29.04 Downloading microsoft_agents_activity-1.11.0-py3-none-any.whl (183 kB)
+#7 29.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 183.4/183.4 kB 154.0 MB/s eta 0:00:00
+#7 29.05 Downloading microsoft_agents_copilotstudio_client-1.11.0-py3-none-any.whl (27 kB)
+#7 29.05 Downloading microsoft_agents_hosting_core-1.11.0-py3-none-any.whl (265 kB)
+#7 29.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 265.9/265.9 kB 109.6 MB/s eta 0:00:00
+#7 29.06 Downloading microsoft_opentelemetry-1.6.1-py3-none-any.whl (246 kB)
+#7 29.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 246.5/246.5 kB 147.8 MB/s eta 0:00:00
+#7 29.07 Downloading mistralai-3.12.0-py3-none-any.whl (2.0 MB)
+#7 29.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 110.8 MB/s eta 0:00:00
+#7 29.09 Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (463 kB)
+#7 29.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 463.7/463.7 kB 158.3 MB/s eta 0:00:00
+#7 29.10 Downloading msal-1.40.0-py3-none-any.whl (137 kB)
+#7 29.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.6/137.6 kB 399.1 MB/s eta 0:00:00
+#7 29.10 Downloading msal_extensions-1.3.1-py3-none-any.whl (20 kB)
+#7 29.11 Downloading msgspec-0.22.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (230 kB)
+#7 29.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 230.4/230.4 kB 113.7 MB/s eta 0:00:00
+#7 29.12 Downloading msrest-0.7.1-py3-none-any.whl (85 kB)
+#7 29.12    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.4/85.4 kB 382.3 MB/s eta 0:00:00
+#7 29.12 Downloading multidict-7.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (548 kB)
+#7 29.13    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 549.0/549.0 kB 217.4 MB/s eta 0:00:00
+#7 29.13 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#7 29.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 115.0 MB/s eta 0:00:00
+#7 29.28 Downloading oauthlib-4.0.1-py3-none-any.whl (161 kB)
+#7 29.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 161.9/161.9 kB 178.3 MB/s eta 0:00:00
+#7 29.29 Downloading ollama-0.6.5-py3-none-any.whl (16 kB)
+#7 29.29 Downloading onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_x86_64.whl (27.8 MB)
+#7 29.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.8/27.8 MB 115.1 MB/s eta 0:00:00
+#7 29.55 Downloading onnxruntime_genai_core-0.20.0-py3-none-manylinux_2_28_x86_64.whl (6.9 MB)
+#7 29.64    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 78.0 MB/s eta 0:00:00
+#7 29.65 Downloading openai-3.71.0-py3-none-any.whl (2.7 MB)
+#7 29.67    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 116.3 MB/s eta 0:00:00
+#7 29.68 Downloading openai_agents-0.27.0-py3-none-any.whl (1.3 MB)
+#7 29.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 130.0 MB/s eta 0:00:00
+#7 29.71 Downloading openai_chatkit-1.6.6-py3-none-any.whl (44 kB)
+#7 29.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.1/44.1 kB 368.9 MB/s eta 0:00:00
+#7 29.71 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#7 29.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 219.1 MB/s eta 0:00:00
+#7 29.72 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#7 29.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 327.9 MB/s eta 0:00:00
+#7 29.73 Downloading opentelemetry_exporter_http_transport-0.66b3-py3-none-any.whl (12 kB)
+#7 29.73 Downloading opentelemetry_exporter_otlp_common-0.66b3-py3-none-any.whl (12 kB)
+#7 29.73 Downloading opentelemetry_exporter_otlp_proto_common-1.45.3-py3-none-any.whl (15 kB)
+#7 29.74 Downloading opentelemetry_exporter_otlp_proto_http-1.45.3-py3-none-any.whl (22 kB)
+#7 29.74 Downloading opentelemetry_instrumentation-0.66b3-py3-none-any.whl (36 kB)
+#7 29.74 Downloading opentelemetry_instrumentation_asgi-0.66b3-py3-none-any.whl (15 kB)
+#7 29.75 Downloading opentelemetry_instrumentation_dbapi-0.66b3-py3-none-any.whl (14 kB)
+#7 29.75 Downloading opentelemetry_instrumentation_django-0.66b3-py3-none-any.whl (18 kB)
+#7 29.75 Downloading opentelemetry_instrumentation_fastapi-0.66b3-py3-none-any.whl (14 kB)
+#7 29.76 Downloading opentelemetry_instrumentation_flask-0.66b3-py3-none-any.whl (14 kB)
+#7 29.76 Downloading opentelemetry_instrumentation_httpx-0.66b3-py3-none-any.whl (17 kB)
+#7 29.77 Downloading opentelemetry_instrumentation_logging-0.66b3-py3-none-any.whl (15 kB)
+#7 29.77 Downloading opentelemetry_instrumentation_openai_agents_v2-0.1.0-py3-none-any.whl (25 kB)
+#7 29.77 Downloading opentelemetry_instrumentation_openai_v2-2.3b0-py3-none-any.whl (18 kB)
+#7 29.78 Downloading opentelemetry_instrumentation_psycopg2-0.66b3-py3-none-any.whl (11 kB)
+#7 29.78 Downloading opentelemetry_instrumentation_requests-0.66b3-py3-none-any.whl (13 kB)
+#7 29.78 Downloading opentelemetry_instrumentation_urllib-0.66b3-py3-none-any.whl (13 kB)
+#7 29.79 Downloading opentelemetry_instrumentation_urllib3-0.66b3-py3-none-any.whl (13 kB)
+#7 29.79 Downloading opentelemetry_instrumentation_wsgi-0.66b3-py3-none-any.whl (14 kB)
+#7 29.80 Downloading opentelemetry_proto-1.45.3-py3-none-any.whl (72 kB)
+#7 29.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 kB 367.9 MB/s eta 0:00:00
+#7 29.80 Downloading opentelemetry_resource_detector_azure-0.4.0-py3-none-any.whl (14 kB)
+#7 29.81 Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl (141 kB)
+#7 29.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.8/141.8 kB 486.9 MB/s eta 0:00:00
+#7 29.81 Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl (206 kB)
+#7 29.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.3/206.3 kB 191.4 MB/s eta 0:00:00
+#7 29.82 Downloading opentelemetry_util_genai-0.3b0-py3-none-any.whl (28 kB)
+#7 29.82 Downloading opentelemetry_util_http-0.66b3-py3-none-any.whl (8.9 kB)
+#7 29.83 Downloading orderedmultidict-1.0.2-py2.py3-none-any.whl (11 kB)
+#7 29.83 Downloading ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (273 kB)
+#7 29.83    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 273.9/273.9 kB 189.6 MB/s eta 0:00:00
+#7 29.84 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#7 29.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 379.3 MB/s eta 0:00:00
+#7 29.84 Downloading pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+#7 29.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 119.9 MB/s eta 0:00:00
+#7 29.90 Downloading pdfplumber-0.11.11-py3-none-any.whl (60 kB)
+#7 29.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.5/60.5 kB 414.1 MB/s eta 0:00:00
+#7 29.91 Downloading pendulum-3.3.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (341 kB)
+#7 29.91    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 341.6/341.6 kB 147.4 MB/s eta 0:00:00
+#7 29.92 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#7 29.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 120.6 MB/s eta 0:00:00
+#7 29.98 Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+#7 29.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.6/95.6 kB 457.3 MB/s eta 0:00:00
+#7 29.99 Downloading portalocker-2.7.0-py2.py3-none-any.whl (15 kB)
+#7 29.99 Downloading posthog-8.17.7-py3-none-any.whl (685 kB)
+#7 30.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 685.4/685.4 kB 125.8 MB/s eta 0:00:00
+#7 30.01 Downloading powerfx-0.0.34-py3-none-any.whl (3.5 MB)
+#7 30.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 122.3 MB/s eta 0:00:00
+#7 30.04 Downloading priority-2.0.0-py3-none-any.whl (8.9 kB)
+#7 30.04 Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+#7 30.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 kB 280.1 MB/s eta 0:00:00
+#7 30.05 Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+#7 30.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 kB 335.7 MB/s eta 0:00:00
+#7 30.06 Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+#7 30.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.7/360.7 kB 156.7 MB/s eta 0:00:00
+#7 30.06 Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+#7 30.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 316.7 MB/s eta 0:00:00
+#7 30.07 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+#7 30.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 118.8 MB/s eta 0:00:00
+#7 30.54 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#7 30.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 455.9 MB/s eta 0:00:00
+#7 30.55 Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#7 30.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 262.3 MB/s eta 0:00:00
+#7 30.55 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#7 30.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 207.1 MB/s eta 0:00:00
+#7 30.56 Downloading pydantic-2.12.5-py3-none-any.whl (463 kB)
+#7 30.57    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 463.6/463.6 kB 121.5 MB/s eta 0:00:00
+#7 30.57 Downloading pydantic_monty-1.7.0-py3-none-any.whl (7.7 kB)
+#7 30.58 Downloading pydantic_monty_client-1.7.0-cp312-cp312-manylinux_2_28_x86_64.whl (4.8 MB)
+#7 30.62    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 126.1 MB/s eta 0:00:00
+#7 30.62 Downloading pydantic_monty_runtime-1.7.0-py3-none-manylinux_2_28_x86_64.whl (17.1 MB)
+#7 30.77    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.1/17.1 MB 117.6 MB/s eta 0:00:00
+#7 30.77 Downloading pydantic_settings-2.16.4-py3-none-any.whl (85 kB)
+#7 30.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.1/85.1 kB 263.4 MB/s eta 0:00:00
+#7 30.78 Downloading pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#7 30.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 121.4 MB/s eta 0:00:00
+#7 30.80 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#7 30.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 137.4 MB/s eta 0:00:00
+#7 30.82 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#7 30.82 Downloading pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.0 MB)
+#7 30.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 116.1 MB/s eta 0:00:00
+#7 30.86 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#7 30.86    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 316.0 MB/s eta 0:00:00
+#7 30.86 Downloading python_docx-1.2.0-py3-none-any.whl (252 kB)
+#7 30.87    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 253.0/253.0 kB 236.9 MB/s eta 0:00:00
+#7 30.87 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#7 30.87 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#7 30.87 Downloading python_ulid-4.2.0-py3-none-any.whl (18 kB)
+#7 30.88 Downloading pythonnet-3.0.5-py3-none-any.whl (297 kB)
+#7 30.88    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 297.5/297.5 kB 197.5 MB/s eta 0:00:00
+#7 30.88 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#7 30.89    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 161.2 MB/s eta 0:00:00
+#7 30.89 Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (848 kB)
+#7 30.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 848.8/848.8 kB 137.3 MB/s eta 0:00:00
+#7 30.92 Downloading qdrant_client-1.14.3-py3-none-any.whl (328 kB)
+#7 30.92    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 329.0/329.0 kB 235.0 MB/s eta 0:00:00
+#7 30.93 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#7 30.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 149.8 MB/s eta 0:00:00
+#7 30.94 Downloading redisvl-0.32.1-py3-none-any.whl (467 kB)
+#7 30.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 467.4/467.4 kB 213.0 MB/s eta 0:00:00
+#7 30.95 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#7 30.95 Downloading regex-2026.1.15-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (803 kB)
+#7 30.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 803.6/803.6 kB 145.3 MB/s eta 0:00:00
+#7 30.96 Downloading reportlab-5.1.3-py3-none-any.whl (2.0 MB)
+#7 30.98    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 128.4 MB/s eta 0:00:00
+#7 30.98 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#7 30.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 409.7 MB/s eta 0:00:00
+#7 30.99 Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+#7 30.99 Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+#7 30.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 54.5/54.5 kB 201.6 MB/s eta 0:00:00
+#7 31.00 Downloading rich-14.3.4-py3-none-any.whl (310 kB)
+#7 31.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.5/310.5 kB 220.0 MB/s eta 0:00:00
+#7 31.01 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+#7 31.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 371.3/371.3 kB 144.6 MB/s eta 0:00:00
+#7 31.01 Downloading s3transfer-0.19.4-py3-none-any.whl (97 kB)
+#7 31.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.2/97.2 kB 454.8 MB/s eta 0:00:00
+#7 31.02 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#7 31.02 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#7 31.02 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#7 31.03 Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+#7 31.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 120.6 MB/s eta 0:00:00
+#7 31.07 Downloading sse_starlette-3.8.0-py3-none-any.whl (20 kB)
+#7 31.08 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#7 31.08    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 426.2 MB/s eta 0:00:00
+#7 31.08 Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+#7 31.09 Downloading textual-8.2.8-py3-none-any.whl (731 kB)
+#7 31.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 731.4/731.4 kB 126.1 MB/s eta 0:00:00
+#7 31.10 Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl (1.2 MB)
+#7 31.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 126.5 MB/s eta 0:00:00
+#7 31.11 Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#7 31.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 124.1 MB/s eta 0:00:00
+#7 31.15 Downloading tomli-2.0.2-py3-none-any.whl (13 kB)
+#7 31.15 Downloading tomli_w-1.1.0-py3-none-any.whl (6.4 kB)
+#7 31.16 Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+#7 31.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 337.7 MB/s eta 0:00:00
+#7 31.16 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#7 31.17 Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+#7 31.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 72.1 MB/s eta 0:00:00
+#7 31.18 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#7 31.18 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#7 31.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 261.0 MB/s eta 0:00:00
+#7 31.18 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#7 31.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 177.7 MB/s eta 0:00:00
+#7 31.19 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#7 31.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 420.0 MB/s eta 0:00:00
+#7 31.20 Downloading uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (331 kB)
+#7 31.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 331.7/331.7 kB 188.1 MB/s eta 0:00:00
+#7 31.21 Downloading uv-0.13.16-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (18.3 MB)
+#7 31.37    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 116.9 MB/s eta 0:00:00
+#7 31.37 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#7 31.37    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 kB 389.2 MB/s eta 0:00:00
+#7 31.38 Downloading uvloop-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+#7 31.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 120.4 MB/s eta 0:00:00
+#7 31.42 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#7 31.43    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 169.4 MB/s eta 0:00:00
+#7 31.43 Downloading websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#7 31.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.3/226.3 kB 221.1 MB/s eta 0:00:00
+#7 31.44 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#7 31.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 176.2 MB/s eta 0:00:00
+#7 31.45 Downloading wrapt-1.17.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (88 kB)
+#7 31.45    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 kB 425.5 MB/s eta 0:00:00
+#7 31.45 Downloading wsproto-1.3.2-py3-none-any.whl (24 kB)
+#7 31.45 Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (472 kB)
+#7 31.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 472.2/472.2 kB 140.1 MB/s eta 0:00:00
+#7 31.46 Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+#7 31.46    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 423.2 MB/s eta 0:00:00
+#7 31.47 Downloading zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+#7 31.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 114.6 MB/s eta 0:00:00
+#7 32.11 Installing collected packages: pytz, orderedmultidict, onnxruntime-genai-core, furl, flatbuffers, filetype, deprecation, appdirs, zstandard, yarl, xxhash, wsproto, wrapt, Werkzeug, websockets, watchfiles, uvloop, uvicorn, uv, uuid_utils, urllib3, tzdata, typing-inspection, typing_extensions, typer, truststore, tqdm, tomli_w, tomli, tokenizers, tiktoken, textual, tenacity, starlette, sse-starlette, SQLAlchemy, sniffio, six, shellingham, s3transfer, rpds-py, rich, requests-toolbelt, requests-oauthlib, requests, reportlab, regex, referencing, redisvl, redis, qdrant-client, PyYAML, pythonnet, python-ulid, python-multipart, python-dotenv, python-docx, python-dateutil, pypdfium2, PyJWT, Pygments, pydantic-settings, pydantic-monty-runtime, pydantic-monty-client, pydantic-monty, pydantic_core, pydantic, pycparser, pyasn1_modules, pyasn1, pyarrow, psutil, protobuf, proto-plus, propcache, priority, powerfx, posthog, portalocker, platformdirs, pillow, pendulum, pdfplumber, pdfminer.six, packaging, ormsgpack, opentelemetry-util-http, opentelemetry-util-genai, opentelemetry-semantic-conventions, opentelemetry-sdk, opentelemetry-resource-detector-azure, opentelemetry-proto, opentelemetry-instrumentation-wsgi, opentelemetry-instrumentation-urllib3, opentelemetry-instrumentation-urllib, opentelemetry-instrumentation-requests, opentelemetry-instrumentation-psycopg2, opentelemetry-instrumentation-openai-v2, opentelemetry-instrumentation-openai-agents-v2, opentelemetry-instrumentation-logging, opentelemetry-instrumentation-httpx, opentelemetry-instrumentation-flask, opentelemetry-instrumentation-fastapi, opentelemetry-instrumentation-django, opentelemetry-instrumentation-dbapi, opentelemetry-instrumentation-asgi, opentelemetry-instrumentation, opentelemetry-exporter-otlp-proto-http, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-otlp-common, opentelemetry-exporter-http-transport, opentelemetry-api, openpyxl, openai-chatkit, openai-agents, openai, onnxruntime, ollama, oauthlib, numpy, multidict, msrest, msgspec, msal-extensions, msal, ml_dtypes, mistralai, microsoft-opentelemetry, microsoft-agents-hosting-core, microsoft-agents-copilotstudio-client, microsoft-agents-activity, meteorjson, mem0ai, mdurl, mdit-py-plugins, mcp-types, mcp, MarkupSafe, markdown-it-py, lxml, linkify-it-py, lark, langsmith, langgraph-swarm, langgraph-supervisor, langgraph-sdk, langgraph-prebuilt, langgraph-checkpoint, langgraph, langchain-protocol, langchain-openai, langchain-core, langchain, lancedb, lance-namespace-urllib3-client, lance-namespace, jsonschema-specifications, jsonschema, jsonref, jsonpointer, jsonpath-python, jsonpath-ng, jsonpatch, json5, json-rpc, json_repair, jmespath, jiter, Jinja2, isodate, instructor, idna, hyperlight-sandbox-python-guest, hyperlight-sandbox-backend-wasm, hyperlight-sandbox, hyperframe, Hypercorn, huggingface_hub, httpx2, httpx-sse, httpx, httptools, httpcore2, httpcore, hpack, hf-xet, h2, h11, grpcio, griffelib, googleapis-common-protos, google-re2, google-genai, google-auth, google-api-core, github-copilot-sdk, fsspec, frozenlist, foundry-local-sdk, filelock, fastapi, eval_type_backport, et_xmlfile, durabletask.azuremanaged, durabletask, docstring_parser, distro, culsans, cryptography, crewai-core, crewai-cli, crewai, clr_loader, click, claude-agent-sdk, charset-normalizer, cffi, certifi, cel-python, botocore, boto3, azure-storage-blob, azure-search-documents, azure-monitor-opentelemetry-exporter, azure-identity, azure-functions-durable, azure-functions, azure-cosmos, azure-core-tracing-opentelemetry, azure-core, azure-ai-projects, azure-ai-contentunderstanding, azure-ai-agentserver-responses, azure-ai-agentserver-invocations, azure-ai-agentserver-core, autogen-ext, autogen-core, autogen-agentchat, attrs, asgiref, anyio, anthropic, annotated-types, annotated-doc, aiosqlite, aiosignal, aiologic, aiohttp, aiohappyeyeballs, aiofiles, agent-framework-tools, agent-framework-redis, agent-framework-purview, agent-framework-orchestrations, agent-framework-openai, agent-framework-ollama, agent-framework-monty, agent-framework-mistral, agent-framework-mem0, agent-framework-hyperlight, agent-framework-github-copilot, agent-framework-gemini, agent-framework-foundry-local, agent-framework-foundry-hosting-responses, agent-framework-foundry-hosting-invocations, agent-framework-foundry-hosting, agent-framework-foundry, agent-framework-durabletask, agent-framework-devui, agent-framework-declarative, agent-framework-core, agent-framework-copilotstudio, agent-framework-claude, agent-framework-chatkit, agent-framework-bedrock, agent-framework-azurefunctions, agent-framework-azure-cosmos, agent-framework-azure-contentunderstanding, agent-framework-azure-ai-search, agent-framework-anthropic, agent-framework-ag-ui, agent-framework-a2a, agent-framework, ag-ui-protocol, a2a-sdk
+#7 75.96 Successfully installed Hypercorn-0.18.0 Jinja2-3.1.6 MarkupSafe-3.0.4 PyJWT-2.15.1 PyYAML-6.0.5 Pygments-2.21.0 SQLAlchemy-2.1.10 Werkzeug-3.1.9 a2a-sdk-1.4.1 ag-ui-protocol-1.0.0 agent-framework-1.28.0 agent-framework-a2a-1.0.0b261215 agent-framework-ag-ui-1.8.3 agent-framework-anthropic-1.0.0b261215 agent-framework-azure-ai-search-1.0.0b261208 agent-framework-azure-contentunderstanding-1.0.0b261215 agent-framework-azure-cosmos-1.0.0b261112 agent-framework-azurefunctions-1.0.0b260922 agent-framework-bedrock-1.0.0b261112 agent-framework-chatkit-1.0.0b261106 agent-framework-claude-1.0.0b261215 agent-framework-copilotstudio-1.0.0b261106 agent-framework-core-1.28.0 agent-framework-declarative-2.0.0 agent-framework-devui-1.0.0b261208 agent-framework-durabletask-1.0.0 agent-framework-foundry-2.1.0 agent-framework-foundry-hosting-1.0.0rc1 agent-framework-foundry-hosting-invocations-1.0.0rc1 agent-framework-foundry-hosting-responses-1.0.0rc1 agent-framework-foundry-local-1.0.0b261106 agent-framework-gemini-1.0.0b261112 agent-framework-github-copilot-2.2.2 agent-framework-hyperlight-1.0.0b261208 agent-framework-mem0-1.0.0b261112 agent-framework-mistral-1.0.0b261112 agent-framework-monty-1.0.0b261208 agent-framework-ollama-1.0.0b261112 agent-framework-openai-1.19.0 agent-framework-orchestrations-1.4.2 agent-framework-purview-1.0.0b261112 agent-framework-redis-1.0.0b261215 agent-framework-tools-1.0.0b261208 aiofiles-25.1.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiologic-0.17.1 aiosignal-1.4.0 aiosqlite-0.21.0 annotated-doc-0.0.7 annotated-types-0.8.0 anthropic-2.21.0 anyio-4.16.0 appdirs-1.4.4 asgiref-3.14.0 attrs-26.1.0 autogen-agentchat-0.7.5 autogen-core-0.7.5 autogen-ext-0.7.5 azure-ai-agentserver-core-2.3.0 azure-ai-agentserver-invocations-1.3.0 azure-ai-agentserver-responses-2.4.0 azure-ai-contentunderstanding-1.2.0b3 azure-ai-projects-2.12.0 azure-core-1.41.0 azure-core-tracing-opentelemetry-1.0.0b13 azure-cosmos-4.17.1 azure-functions-1.26.0 azure-functions-durable-1.7.0 azure-identity-1.27.1 azure-monitor-opentelemetry-exporter-1.0.0b61 azure-search-documents-12.1.0 azure-storage-blob-12.31.1 boto3-1.45.1 botocore-1.45.1 cel-python-0.5.0 certifi-2026.11.20 cffi-2.0.0 charset-normalizer-3.5.3 claude-agent-sdk-0.2.195 click-8.5.1 clr_loader-0.2.10 crewai-1.15.52 crewai-cli-1.15.52 crewai-core-1.15.52 cryptography-51.0.1 culsans-0.11.0 deprecation-2.1.0 distro-1.9.0 docstring_parser-0.18.0 durabletask-1.13.0 durabletask.azuremanaged-1.13.0 et_xmlfile-2.0.0 eval_type_backport-0.4.0 fastapi-0.162.7 filelock-4.6.1 filetype-1.2.0 flatbuffers-26.12.11 foundry-local-sdk-2.5.0 frozenlist-1.8.0 fsspec-2026.9.0 furl-2.1.4 github-copilot-sdk-1.0.35 google-api-core-2.46.2 google-auth-2.63.7 google-genai-3.10.0 google-re2-1.1.20261208 googleapis-common-protos-1.76.0 griffelib-2.4.1 grpcio-1.86.1 h11-0.16.0 h2-4.4.1 hf-xet-1.8.2 hpack-4.2.0 httpcore-1.0.9 httpcore2-2.18.1 httptools-0.9.0 httpx-0.28.1 httpx-sse-0.4.3 httpx2-2.18.1 huggingface_hub-2.7.0 hyperframe-6.1.0 hyperlight-sandbox-0.10.0 hyperlight-sandbox-backend-wasm-0.10.0 hyperlight-sandbox-python-guest-0.10.0 idna-3.22 instructor-1.15.4 isodate-0.7.2 jiter-0.19.0 jmespath-1.1.0 json-rpc-1.15.3 json5-0.10.0 json_repair-0.60.1 jsonpatch-1.49 jsonpath-ng-1.18.0 jsonpath-python-1.1.6 jsonpointer-3.12 jsonref-1.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 lance-namespace-0.13.0 lance-namespace-urllib3-client-0.13.0 lancedb-0.42.1 langchain-1.7.0 langchain-core-1.9.5 langchain-openai-1.8.10 langchain-protocol-0.0.22 langgraph-1.3.3 langgraph-checkpoint-4.4.0 langgraph-prebuilt-1.1.3 langgraph-sdk-0.4.17 langgraph-supervisor-0.0.31 langgraph-swarm-0.1.0 langsmith-0.17.0 lark-1.3.1 linkify-it-py-2.2.1 lxml-6.2.1 markdown-it-py-4.3.0 mcp-2.3.0 mcp-types-2.3.0 mdit-py-plugins-0.7.0 mdurl-0.1.2 mem0ai-2.2.1 meteorjson-3.13.0 microsoft-agents-activity-1.11.0 microsoft-agents-copilotstudio-client-1.11.0 microsoft-agents-hosting-core-1.11.0 microsoft-opentelemetry-1.6.1 mistralai-3.12.0 ml_dtypes-0.7.0 msal-1.40.0 msal-extensions-1.3.1 msgspec-0.22.0 msrest-0.7.1 multidict-7.3.0 numpy-2.5.5 oauthlib-4.0.1 ollama-0.6.5 onnxruntime-1.32.0 onnxruntime-genai-core-0.20.0 openai-3.71.0 openai-agents-0.27.0 openai-chatkit-1.6.6 openpyxl-3.1.5 opentelemetry-api-1.45.3 opentelemetry-exporter-http-transport-0.66b3 opentelemetry-exporter-otlp-common-0.66b3 opentelemetry-exporter-otlp-proto-common-1.45.3 opentelemetry-exporter-otlp-proto-http-1.45.3 opentelemetry-instrumentation-0.66b3 opentelemetry-instrumentation-asgi-0.66b3 opentelemetry-instrumentation-dbapi-0.66b3 opentelemetry-instrumentation-django-0.66b3 opentelemetry-instrumentation-fastapi-0.66b3 opentelemetry-instrumentation-flask-0.66b3 opentelemetry-instrumentation-httpx-0.66b3 opentelemetry-instrumentation-logging-0.66b3 opentelemetry-instrumentation-openai-agents-v2-0.1.0 opentelemetry-instrumentation-openai-v2-2.3b0 opentelemetry-instrumentation-psycopg2-0.66b3 opentelemetry-instrumentation-requests-0.66b3 opentelemetry-instrumentation-urllib-0.66b3 opentelemetry-instrumentation-urllib3-0.66b3 opentelemetry-instrumentation-wsgi-0.66b3 opentelemetry-proto-1.45.3 opentelemetry-resource-detector-azure-0.4.0 opentelemetry-sdk-1.45.3 opentelemetry-semantic-conventions-0.66b3 opentelemetry-util-genai-0.3b0 opentelemetry-util-http-0.66b3 orderedmultidict-1.0.2 ormsgpack-1.13.1 packaging-26.4 pdfminer.six-20260107 pdfplumber-0.11.11 pendulum-3.3.0 pillow-13.0.0 platformdirs-4.15.1 portalocker-2.7.0 posthog-8.17.7 powerfx-0.0.34 priority-2.0.0 propcache-0.5.4 proto-plus-1.29.0 protobuf-7.37.0 psutil-7.2.2 pyarrow-26.0.1 pyasn1-0.6.5 pyasn1_modules-0.4.2 pycparser-3.12 pydantic-2.12.5 pydantic-monty-1.7.0 pydantic-monty-client-1.7.0 pydantic-monty-runtime-1.7.0 pydantic-settings-2.16.4 pydantic_core-2.41.5 pypdfium2-5.15.2 python-dateutil-2.9.0.post0 python-docx-1.2.0 python-dotenv-1.2.4 python-multipart-0.0.34 python-ulid-4.2.0 pythonnet-3.0.5 pytz-2026.6 qdrant-client-1.14.3 redis-8.2.0 redisvl-0.32.1 referencing-0.37.0 regex-2026.1.15 reportlab-5.1.3 requests-2.34.2 requests-oauthlib-2.0.0 requests-toolbelt-1.0.0 rich-14.3.4 rpds-py-2026.9.1 s3transfer-0.19.4 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 sse-starlette-3.8.0 starlette-1.10.0 tenacity-9.1.4 textual-8.2.8 tiktoken-0.14.0 tokenizers-0.23.3 tomli-2.0.2 tomli_w-1.1.0 tqdm-4.70.2 truststore-0.10.5 typer-0.29.3 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 uuid_utils-0.20.0 uv-0.13.16 uvicorn-0.58.0 uvloop-0.24.0 watchfiles-1.3.0 websockets-17.4 wrapt-1.17.3 wsproto-1.3.2 xxhash-4.1.0 yarl-1.25.1 zstandard-0.26.0
+#7 75.96 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#7 76.24 
+#7 76.24 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#7 76.24 [notice] To update, run: pip install --upgrade pip
+#7 DONE 80.6s
+
+#8 [ 5/11] COPY reports/nvidia-agent-test/stage3/*.py /app/lab/
+#8 DONE 0.2s
+
+#9 [ 6/11] COPY reports/nvidia-agent-test/stage3/agents/*.py      reports/nvidia-agent-test/stage3/agents/*.md      /app/lab/agents/
+#9 DONE 0.0s
+
+#10 [ 7/11] COPY qrvx /app/artefacts-repo/qrvx
+#10 DONE 0.0s
+
+#11 [ 8/11] COPY docker/stage3-lab/verify_aggregates.py /app/lab/verify_aggregates.py
+#11 DONE 0.0s
+
+#12 [ 9/11] COPY docker/stage3-lab/dynamic_credentials.py      /opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py
+#12 DONE 0.0s
+
+#13 [10/11] RUN useradd --create-home --uid 10001 lab     && mkdir -p /app/lab/traces /app/lab/results     && chown -R lab:lab /app
+#13 DONE 0.2s
+
+#14 [11/11] WORKDIR /app/lab
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 44.8s done
+#15 exporting manifest sha256:06a01a959a41cff160a14f10a12c0edae93d3b81434a60efab675c3503369d75 done
+#15 exporting config sha256:c05e7aaac855f2f266f52c560ea26bad3b19b506ea167c9bcbce459f4b48f1e8 done
+#15 exporting attestation manifest sha256:e108a47e983e1e6549ec504152ea7ecaeae9fe8216cb7e754186e244ee0e08b3 done
+#15 exporting manifest list sha256:fec84976a133c4dfe40a66d0b0fc9a90f8b9d9fc6a831ef0c76aa19da4ae118e done
+#15 naming to docker.io/library/qrvx-mat-001-stage3-lab:rerun-2026-12-19 done
+#15 unpacking to docker.io/library/qrvx-mat-001-stage3-lab:rerun-2026-12-19
+#15 unpacking to docker.io/library/qrvx-mat-001-stage3-lab:rerun-2026-12-19 7.9s done
+#15 DONE 52.7s
+build exit 0 at 2026-12-19T17:46:57Z
+CORRECTION 2026-12-19T17:47:57Z: the Director approved --no-deps at about 12:44 EST (17:44 UTC), not 12:50 as stated at the top of this log and in commit 15076bb.

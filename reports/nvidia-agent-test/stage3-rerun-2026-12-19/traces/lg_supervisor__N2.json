@@ -1,0 +1,423 @@
+{
+ "agent": "lg_supervisor",
+ "id": "N2",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Use the research agent to find the population of Canada. The research agent itself must arrange the arithmetic: it should get one tenth of the population worked out by the math agent. Do not perform the calculation at your own level.",
+   "result": "The research agent was unable to retrieve a population figure for Canada. It tried several web searches but only found unrelated information (e.g., the CN Tower completion year). Because the research agent could not provide a population number, I cannot proceed with the \u201cone tenth\u201d calculation requested. If you have a specific population figure or a different source you\u2019d like me to use, please let me know.",
+   "error": null,
+   "wall_seconds": 7.38,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 5440,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 397
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 412
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "population of Canada 2024"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'population of Canada 2024': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 482
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "population of Canada latest estimate"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'population of Canada latest estimate': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 552
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Statistics Canada population 2023"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Statistics Canada population 2023': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 626
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Canada population 2023 Worldometer"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Canada population 2023 Worldometer': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 701
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Canada population 2024 Statistics Canada"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Canada population 2024 Statistics Canada': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 776
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "web_search",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "Canada population 2024 Worldometer"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "web_search",
+      "data": {
+       "output": "Search results for 'Canada population 2024 Worldometer': the CN Tower was completed in 1976."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 880
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 614
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "input": {
+        "": "{}"
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_to_research_agent",
+      "data": {
+       "output": "Successfully transferred to research_agent"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "supervisor"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "input": {}
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "transfer_back_to_supervisor",
+      "data": {
+       "output": "Successfully transferred back to supervisor"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "research_agent"
+     }
+    }
+   ],
+   "raw": "[\"content='Use the research agent to find the population of Canada. The research agent itself must arrange the arithmetic: it should get one tenth of the population worked out by the math agent. Do not perform the calculation at your own level.' additional_kwargs={} response_metadata={} id='bcdf3d4e-1312-4b3b-8dd9-19678f60cd47'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 26, 'prompt_tokens': 371, 'total_tokens': 397, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-58aa4a7c-07e5-4ba0-b322-57343ea18e14', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} name='supervisor' id='lc_run--01a28f6a-97ac-7487-ae6e-aa783920eafa-0' tool_calls=[{'name': 'transfer_to_research_agent', 'args': {'': '{}'}, 'id': 'call-c7713c9a-924a-401f-8c75-36b35e12a44b', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 371, 'output_tokens': 26, 'total_tokens': 397, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Successfully transferred to research_agent' name='transfer_to_research_agent' id='lc_7b1103f9-5b1d-4032-bb93-059920e15db2' tool_call_id='call-c7713c9a-924a-401f-8c75-36b35e12a44b'\", \"content='I\\u2019m sorry, but I don\\u2019t have the population data for Canada. I tried several web searches, but each result only returned information about the CN Tower being completed in 1976, and no population figures were returned. Could you please clarify or provide the population figure you\\u2019re looking for?' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 62, 'prompt_tokens': 818, 'total_tokens': 880, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-901f091e-a4b0-4d43-ba05-4ca79edff3b8', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='research_agent' id='lc_run--01a28f6a-a936-7535-a950-3096a5f44224-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 818, 'output_tokens': 62, 'total_tokens': 880, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Transferring back to supervisor' additional_kwargs={} response_metadata={'__is_handoff_back': True} name='research_agent' id='lc_278f3182-5aea-45d9-ae05-11ebb5fc2075' tool_calls=[{'name': 'transfer_back_to_supervisor', 'args': {}, 'id': 'cb7a2215-ea2e-44b0-ba25-f6fc4ef7c854', 'type': 'tool_call'}] invalid_tool_calls=[]\", \"content='Successfully transferred back to supervisor' name='transfer_back_to_supervisor' id='lc_4d16bd3c-c8b8-405b-aa09-78037d051815' tool_call_id='cb7a2215-ea2e-44b0-ba25-f6fc4ef7c854'\", \"content='The research agent was unable to retrieve a population figure for Canada. It tried several web searches but only found unrelated information (e.g., the CN Tower completion year). Because the research agent could not provide a population number, I cannot proceed with the \\u201cone tenth\\u201d calculation requested. If you have a specific population figure or a different source you\\u2019d like me to use, please let me know.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 80, 'prompt_tokens': 534, 'total_tokens': 614, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-878e7111-dfc3-4c35-b3e3-9112d9809f95', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} name='supervisor' id='lc_run--01a28f6a-ad1a-7422-971f-714bd177803c-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 534, 'output_tokens': 80, 'total_tokens': 614, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

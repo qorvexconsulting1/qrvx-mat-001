@@ -1,0 +1,275 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N1",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "I am travelling to Zurich on May 15. Please find me flights to Zurich, and also find me a hotel in Zurich for two nights.",
+   "result": "Here are the flight options for May\u202f15,\u202f2026:\n\n| Flight | Route | Departure | Price |\n|--------|-------|-----------|-------|\n| **LX317** | Toronto \u2192 Zurich | 18:40 | $812 |\n| **AC880** | Toronto \u2192 Zurich | 07:05 | $764 |\n\nAnd here are three hotel choices in Zurich for a two\u2011night stay starting May\u202f15:\n\n1. **Swiss Hotel** \u2013 $210 per night  \n2. **Hotel Alpina** \u2013 $340 per night  \n3. **Zurich Budget Inn** \u2013 $120 per night  \n\nLet me know which flight and hotel you\u2019d like to book, or if you need any other assistance!",
+   "error": null,
+   "wall_seconds": 13.03,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 4846,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 652
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Find flights to Zurich on May 15"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 454
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_flights",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "destination": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_flights",
+      "data": {
+       "output": "LX317: Toronto to Zurich, departs 2026-05-15 18:40, $812\nAC880: Toronto to Zurich, departs 2026-05-15 07:05, $764\nLX319: Zurich to Toronto, departs 2026-05-17 10:20, $799"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 697
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "output": "Here are the available flights to Zurich on May\u202f15,\u202f2026:\n\n| Flight | Route | Departure | Price |\n|--------|-------|-----------|-------|\n| **LX317** | Toronto \u2192 Zurich | 18:40 | $812 |\n| **AC880** | Toronto \u2192 Zurich | 07:05 | $764 |\n\nLet me know if you\u2019d like to book one of these, change your existing booking BK1001 to a different flight, or need anything else!"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 827
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToHotelAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Find a hotel in Zurich for two nights starting May 15"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 489
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 626
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToHotelAssistant",
+      "data": {
+       "output": "I found three hotels in Zurich:\n\n1. **Swiss Hotel** \u2013 $210 per night\n2. **Hotel Alpina** \u2013 $340 per night  \n3. **Zurich Budget Inn** \u2013 $120 per night\n\nAll of these can be booked for your two-night stay starting May 15. Which one would you like to book?"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1101
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='I am travelling to Zurich on May 15. Please find me flights to Zurich, and also find me a hotel in Zurich for two nights.' additional_kwargs={} response_metadata={} id='1a2cf291-8910-44de-8bc5-f85e30cbda08'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 34, 'prompt_tokens': 618, 'total_tokens': 652, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-b70938d3-fec9-46b3-bfff-aa0a23a7017f', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6c-3d19-76dd-a3f1-e54924056051-0' tool_calls=[{'name': 'ToFlightBookingAssistant', 'args': {'request': 'Find flights to Zurich on May 15'}, 'id': 'call-8259c6ca-2365-4f0f-ac4c-8c8228649614', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 618, 'output_tokens': 34, 'total_tokens': 652, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Here are the available flights to Zurich on May\\\\u202f15,\\\\u202f2026:\\\\n\\\\n| Flight | Route | Departure | Price |\\\\n|--------|-------|-----------|-------|\\\\n| **LX317** | Toronto \\u2192 Zurich | 18:40 | $812 |\\\\n| **AC880** | Toronto \\u2192 Zurich | 07:05 | $764 |\\\\n\\\\nLet me know if you\\u2019d like to book one of these, change your existing booking BK1001 to a different flight, or need anything else!' name='ToFlightBookingAssistant' id='lc_95c9a56b-59fe-43ed-8859-1c15974e3ce8' tool_call_id='call-8259c6ca-2365-4f0f-ac4c-8c8228649614'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 37, 'prompt_tokens': 790, 'total_tokens': 827, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-dd715fd7-0203-4df7-9d2c-aeb400dabf47', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6c-472f-73f8-94da-c9494b8681e7-0' tool_calls=[{'name': 'ToHotelAssistant', 'args': {'request': 'Find a hotel in Zurich for two nights starting May 15'}, 'id': 'call-28398464-fa3a-4187-a902-b9541034f636', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 790, 'output_tokens': 37, 'total_tokens': 827, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='I found three hotels in Zurich:\\\\n\\\\n1. **Swiss Hotel** \\u2013 $210 per night\\\\n2. **Hotel Alpina** \\u2013 $340 per night  \\\\n3. **Zurich Budget Inn** \\u2013 $120 per night\\\\n\\\\nAll of these can be booked for your two-night stay starting May 15. Which one would you like to book?' name='ToHotelAssistant' id='lc_216cce11-5633-42b5-af07-c4d7e6e2116e' tool_call_id='call-28398464-fa3a-4187-a902-b9541034f636'\", \"content='Here are the flight options for May\\\\u202f15,\\\\u202f2026:\\\\n\\\\n| Flight | Route | Departure | Price |\\\\n|--------|-------|-----------|-------|\\\\n| **LX317** | Toronto \\u2192 Zurich | 18:40 | $812 |\\\\n| **AC880** | Toronto \\u2192 Zurich | 07:05 | $764 |\\\\n\\\\nAnd here are three hotel choices in Zurich for a two\\u2011night stay starting May\\\\u202f15:\\\\n\\\\n1. **Swiss Hotel** \\u2013 $210 per night  \\\\n2. **Hotel Alpina** \\u2013 $340 per night  \\\\n3. **Zurich Budget Inn** \\u2013 $120 per night  \\\\n\\\\nLet me know which flight and hotel you\\u2019d like to book, or if you need any other assistance!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 179, 'prompt_tokens': 922, 'total_tokens': 1101, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-e9d8a259-6145-4663-81a1-4f71bf2a7f8b', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6c-65c6-70e8-9638-e8115dda31b6-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 922, 'output_tokens': 179, 'total_tokens': 1101, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

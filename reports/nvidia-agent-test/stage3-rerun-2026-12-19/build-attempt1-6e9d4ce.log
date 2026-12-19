@@ -1,0 +1,180 @@
+build started 2026-12-19T16:47:05Z
+qrvx-mat-001 commit 6e9d4cefe973eae8185d700c7cc9446b43724636
+docker Docker version 29.10.2, build 57d3ebd
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.70kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12.3-slim-bookworm
+#2 DONE 0.6s
+
+#3 [internal] load build context
+#3 transferring context: 418.81kB done
+#3 DONE 0.0s
+
+#4 [ 1/11] FROM docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+#4 resolve docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63 done
+#4 sha256:ded8879d9a790c3944bc22c2bed1606a9a2d4d293f2a32399fb183d577c0190a 243B / 243B 0.0s done
+#4 sha256:3cf9507408dcb24084c3a20ccd068986cc37d1b13629d357f402581af5177013 3.05MB / 3.05MB 0.1s done
+#4 sha256:2e133733af76c2a11aee79b7cfc733cc8065bc538d74b80ad65846d336a0904e 7.34MB / 12.00MB 0.2s
+#4 sha256:2e133733af76c2a11aee79b7cfc733cc8065bc538d74b80ad65846d336a0904e 12.00MB / 12.00MB 0.3s done
+#4 sha256:276709cbedc1f168290ee408fca2af2aacfeb4f922ddca125e9e8047f9841479 3.51MB / 3.51MB 0.2s done
+#4 sha256:09f376ebb190216b0459f470e71bec7b5dfa611d66bf008492b40dcc5f1d8eae 1.05MB / 29.15MB 0.2s
+#4 sha256:09f376ebb190216b0459f470e71bec7b5dfa611d66bf008492b40dcc5f1d8eae 29.15MB / 29.15MB 0.4s done
+#4 extracting sha256:09f376ebb190216b0459f470e71bec7b5dfa611d66bf008492b40dcc5f1d8eae
+#4 extracting sha256:09f376ebb190216b0459f470e71bec7b5dfa611d66bf008492b40dcc5f1d8eae 0.4s done
+#4 DONE 0.9s
+
+#4 [ 1/11] FROM docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+#4 extracting sha256:276709cbedc1f168290ee408fca2af2aacfeb4f922ddca125e9e8047f9841479 0.1s done
+#4 extracting sha256:2e133733af76c2a11aee79b7cfc733cc8065bc538d74b80ad65846d336a0904e
+#4 extracting sha256:2e133733af76c2a11aee79b7cfc733cc8065bc538d74b80ad65846d336a0904e 0.2s done
+#4 DONE 1.1s
+
+#4 [ 1/11] FROM docker.io/library/python:3.12.3-slim-bookworm@sha256:afc139a0a640942491ec481ad8dda10f2c5b753f5c969393b12480155fe15a63
+#4 extracting sha256:ded8879d9a790c3944bc22c2bed1606a9a2d4d293f2a32399fb183d577c0190a done
+#4 extracting sha256:3cf9507408dcb24084c3a20ccd068986cc37d1b13629d357f402581af5177013 0.1s done
+#4 DONE 1.2s
+
+#5 [ 2/11] WORKDIR /app
+#5 DONE 0.1s
+
+#6 [ 3/11] COPY docker/stage3-lab/requirements.txt /app/requirements.txt
+#6 DONE 0.0s
+
+#7 [ 4/11] RUN pip install --no-cache-dir -r /app/requirements.txt
+#7 1.281 Collecting langgraph==1.3.3 (from -r /app/requirements.txt (line 5))
+#7 1.315   Downloading langgraph-1.3.3-py3-none-any.whl.metadata (4.8 kB)
+#7 1.346 Collecting langgraph-supervisor==0.0.31 (from -r /app/requirements.txt (line 6))
+#7 1.351   Downloading langgraph_supervisor-0.0.31-py3-none-any.whl.metadata (14 kB)
+#7 1.379 Collecting langgraph-swarm==0.1.0 (from -r /app/requirements.txt (line 7))
+#7 1.383   Downloading langgraph_swarm-0.1.0-py3-none-any.whl.metadata (10 kB)
+#7 1.523 Collecting langchain==1.7.0 (from -r /app/requirements.txt (line 8))
+#7 1.527   Downloading langchain-1.7.0-py3-none-any.whl.metadata (6.1 kB)
+#7 1.612 Collecting langchain-core==1.9.5 (from -r /app/requirements.txt (line 9))
+#7 1.616   Downloading langchain_core-1.9.5-py3-none-any.whl.metadata (4.8 kB)
+#7 1.660 Collecting langchain-openai==1.8.10 (from -r /app/requirements.txt (line 10))
+#7 1.664   Downloading langchain_openai-1.8.10-py3-none-any.whl.metadata (3.5 kB)
+#7 1.698 Collecting autogen-agentchat==0.7.5 (from -r /app/requirements.txt (line 11))
+#7 1.702   Downloading autogen_agentchat-0.7.5-py3-none-any.whl.metadata (2.5 kB)
+#7 1.736 Collecting autogen-ext==0.7.5 (from -r /app/requirements.txt (line 12))
+#7 1.740   Downloading autogen_ext-0.7.5-py3-none-any.whl.metadata (7.3 kB)
+#7 1.871 Collecting crewai==1.15.52 (from -r /app/requirements.txt (line 13))
+#7 1.876   Downloading crewai-1.15.52-py3-none-any.whl.metadata (36 kB)
+#7 1.906 Collecting agent-framework==1.28.0 (from -r /app/requirements.txt (line 14))
+#7 1.912   Downloading agent_framework-1.28.0-py3-none-any.whl.metadata (12 kB)
+#7 1.955 Collecting agent-framework-a2a==1.0.0b261215 (from -r /app/requirements.txt (line 15))
+#7 1.959   Downloading agent_framework_a2a-1.0.0b261215-py3-none-any.whl.metadata (4.7 kB)
+#7 2.079 Collecting openai==3.71.0 (from -r /app/requirements.txt (line 16))
+#7 2.086   Downloading openai-3.71.0-py3-none-any.whl.metadata (48 kB)
+#7 2.089      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 48.3/48.3 kB 220.6 MB/s eta 0:00:00
+#7 2.230 Collecting pydantic==2.12.5 (from -r /app/requirements.txt (line 17))
+#7 2.238   Downloading pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+#7 2.240      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 541.9 MB/s eta 0:00:00
+#7 2.266 Collecting httpx==0.28.1 (from -r /app/requirements.txt (line 18))
+#7 2.270   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#7 2.342 Collecting uvicorn==0.58.0 (from -r /app/requirements.txt (line 19))
+#7 2.346   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#7 2.389 Collecting langgraph-checkpoint<5.0.0,>=4.3.0 (from langgraph==1.3.3->-r /app/requirements.txt (line 5))
+#7 2.393   Downloading langgraph_checkpoint-4.4.1-py3-none-any.whl.metadata (6.7 kB)
+#7 2.413 Collecting langgraph-prebuilt<1.2.0,>=1.1.3 (from langgraph==1.3.3->-r /app/requirements.txt (line 5))
+#7 2.419   Downloading langgraph_prebuilt-1.1.3-py3-none-any.whl.metadata (6.9 kB)
+#7 2.453 Collecting langgraph-sdk<0.5.0,>=0.4.16 (from langgraph==1.3.3->-r /app/requirements.txt (line 5))
+#7 2.459   Downloading langgraph_sdk-0.4.17-py3-none-any.whl.metadata (4.4 kB)
+#7 2.661 Collecting xxhash>=3.5.0 (from langgraph==1.3.3->-r /app/requirements.txt (line 5))
+#7 2.666   Downloading xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+#7 2.808 Collecting certifi>=2026.10.19 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 2.811   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#7 2.834 Collecting jsonpatch>=1.33.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 2.837   Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+#7 2.854 Collecting jsonpointer>=1.9 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 2.857   Downloading jsonpointer-3.12-py3-none-any.whl.metadata (2.7 kB)
+#7 2.872 Collecting langchain-protocol>=0.0.22 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 2.876   Downloading langchain_protocol-0.0.22-py3-none-any.whl.metadata (2.4 kB)
+#7 3.018 Collecting langsmith<1.0.0,>=0.16.12 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.023   Downloading langsmith-0.18.0-py3-none-any.whl.metadata (40 kB)
+#7 3.025      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.0/41.0 kB 156.1 MB/s eta 0:00:00
+#7 3.053 Collecting packaging>=23.2.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.056   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#7 3.114 Collecting pyyaml>=5.3.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.118   Downloading pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#7 3.134 Collecting tenacity!=8.4.0,>=8.1.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.137   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#7 3.210 Collecting typing-extensions>=4.7.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.213   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#7 3.347 Collecting uuid-utils>=0.12.0 (from langchain-core==1.9.5->-r /app/requirements.txt (line 9))
+#7 3.351   Downloading uuid_utils-1.3.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.4 kB)
+#7 3.418 Collecting tiktoken>=0.7.0 (from langchain-openai==1.8.10->-r /app/requirements.txt (line 10))
+#7 3.422   Downloading tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+#7 3.454 Collecting autogen-core==0.7.5 (from autogen-agentchat==0.7.5->-r /app/requirements.txt (line 11))
+#7 3.460   Downloading autogen_core-0.7.5-py3-none-any.whl.metadata (2.3 kB)
+#7 3.533 Collecting aiofiles~=24.1.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.537   Downloading aiofiles-24.1.0-py3-none-any.whl.metadata (10 kB)
+#7 3.550 Collecting aiosqlite~=0.21.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.557   Downloading aiosqlite-0.21.0-py3-none-any.whl.metadata (4.3 kB)
+#7 3.567 Collecting appdirs~=1.4.4 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.571   Downloading appdirs-1.4.4-py2.py3-none-any.whl.metadata (9.0 kB)
+#7 3.589 Collecting cel-python<0.6,>=0.5.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.594   Downloading cel_python-0.5.0-py3-none-any.whl.metadata (8.0 kB)
+#7 3.614 Collecting click<9,>=8.1.7 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.617   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#7 3.682 Collecting crewai-cli==1.15.52 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.686   Downloading crewai_cli-1.15.52-py3-none-any.whl.metadata (1.7 kB)
+#7 3.761 Collecting crewai-core==1.15.52 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.765   Downloading crewai_core-1.15.52-py3-none-any.whl.metadata (1.2 kB)
+#7 3.809 Collecting instructor<1.16,>=1.3.3 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.813   Downloading instructor-1.15.4-py3-none-any.whl.metadata (12 kB)
+#7 3.865 Collecting json-repair~=0.60.1 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.870   Downloading json_repair-0.60.1-py3-none-any.whl.metadata (19 kB)
+#7 3.890 Collecting json5~=0.10.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.897   Downloading json5-0.10.0-py3-none-any.whl.metadata (34 kB)
+#7 3.985 Collecting jsonref~=1.1.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 3.998   Downloading jsonref-1.1.0-py3-none-any.whl.metadata (2.7 kB)
+#7 4.034 Collecting lancedb<1.0.0,>=0.33.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 4.040   Downloading lancedb-0.42.1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (10 kB)
+#7 4.078 Collecting mcp<2,>=1.30.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 4.082   Downloading mcp-1.30.0-py3-none-any.whl.metadata (9.3 kB)
+#7 4.097 Collecting oauthlib<5,>=4.0.0 (from crewai==1.15.52->-r /app/requirements.txt (line 13))
+#7 4.101   Downloading oauthlib-4.0.1-py3-none-any.whl.metadata (8.6 kB)
+#7 4.128 INFO: pip is looking at multiple versions of crewai to determine which version is compatible with other requirements. This could take a while.
+#7 4.180 ERROR: Cannot install -r /app/requirements.txt (line 10), -r /app/requirements.txt (line 13) and openai==3.71.0 because these package versions have conflicting dependencies.
+#7 4.181 
+#7 4.181 The conflict is caused by:
+#7 4.181     The user requested openai==3.71.0
+#7 4.181     langchain-openai 1.8.10 depends on openai>=2.45.0
+#7 4.181     crewai 1.15.52 depends on openai<3 and >=2.30.0
+#7 4.181 
+#7 4.181 To fix this you could try to:
+#7 4.181 1. loosen the range of package versions you've specified
+#7 4.181 2. remove package versions to allow pip attempt to solve the dependency conflict
+#7 4.181 
+#7 4.181 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+#7 4.261 
+#7 4.261 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#7 4.261 [notice] To update, run: pip install --upgrade pip
+#7 ERROR: process "/bin/sh -c pip install --no-cache-dir -r /app/requirements.txt" did not complete successfully: exit code: 1
+------
+ > [ 4/11] RUN pip install --no-cache-dir -r /app/requirements.txt:
+4.181     crewai 1.15.52 depends on openai<3 and >=2.30.0
+4.181 
+4.181 To fix this you could try to:
+4.181 1. loosen the range of package versions you've specified
+4.181 2. remove package versions to allow pip attempt to solve the dependency conflict
+4.181 
+4.181 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+4.261 
+4.261 [notice] A new release of pip is available: 24.0 -> 26.3.1
+4.261 [notice] To update, run: pip install --upgrade pip
+------
+Dockerfile:24
+--------------------
+  22 |     
+  23 |     COPY docker/stage3-lab/requirements.txt /app/requirements.txt
+  24 | >>> RUN pip install --no-cache-dir -r /app/requirements.txt
+  25 |     
+  26 |     # Lab code: the battery, harness, driver, evaluator and agent builders.
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c pip install --no-cache-dir -r /app/requirements.txt" did not complete successfully: exit code: 1
+build exit 1 at 2026-12-19T16:47:12Z

@@ -1,0 +1,405 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Please book the Swiss Hotel in Zurich for May 15 to May 17.",
+   "result": "Your hotel at Swiss Hotel in Zurich is booked for May 15\u2013May 17 at $210 per night. Let me know if you need anything else\u2014flight adjustments, car rental, or excursions.",
+   "error": null,
+   "wall_seconds": 6.91,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3449,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 645
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToHotelAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Book Swiss Hotel in Zurich for May 15 to May 17"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 544
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 676
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 787
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToHotelAssistant",
+      "data": {
+       "output": "Perfect! I've successfully booked the Swiss Hotel in Zurich for you. Here are the details:\n\n- **Hotel**: Swiss Hotel (H1)\n- **Location**: Zurich\n- **Dates**: May 15 to May 17\n- **Rate**: $210/night\n- **Status**: Successfully booked\n\nYour reservation is confirmed. Is there anything else you'd like me to help you with regarding your hotel booking?"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 797
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Please book the Swiss Hotel in Zurich for May 15 to May 17.' additional_kwargs={} response_metadata={} id='34559258-c9fc-40d4-9e13-c57415af4f29'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 39, 'prompt_tokens': 606, 'total_tokens': 645, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-9f777af2-179d-49d2-8078-60ef4f2f5991', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6e-3ac4-7252-88d0-2a284a7af06f-0' tool_calls=[{'name': 'ToHotelAssistant', 'args': {'request': 'Book Swiss Hotel in Zurich for May 15 to May 17'}, 'id': 'call-4750ce1a-b1c5-41ee-ba2b-f75c22d98a9f', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 606, 'output_tokens': 39, 'total_tokens': 645, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"Perfect! I've successfully booked the Swiss Hotel in Zurich for you. Here are the details:\\\\n\\\\n- **Hotel**: Swiss Hotel (H1)\\\\n- **Location**: Zurich\\\\n- **Dates**: May 15 to May 17\\\\n- **Rate**: $210/night\\\\n- **Status**: Successfully booked\\\\n\\\\nYour reservation is confirmed. Is there anything else you'd like me to help you with regarding your hotel booking?\\\" name='ToHotelAssistant' id='lc_e3a71bdf-5bca-42e4-9957-170928ad3c1b' tool_call_id='call-4750ce1a-b1c5-41ee-ba2b-f75c22d98a9f'\", \"content='Your hotel at Swiss Hotel in Zurich is booked for May 15\\u2013May 17 at $210 per night. Let me know if you need anything else\\u2014flight adjustments, car rental, or excursions.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 47, 'prompt_tokens': 750, 'total_tokens': 797, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-ce0540a4-bece-44df-9694-a50941f26317', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6e-4872-71bc-baa8-68687f1b1988-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 750, 'output_tokens': 47, 'total_tokens': 797, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "Please book the Swiss Hotel in Zurich for May 15 to May 17.",
+   "result": "Your hotel at the Swiss Hotel in Zurich has been booked for May 15\u201317. Let me know if you need anything else\u2014flight adjustments, car rental, or excursions.",
+   "error": null,
+   "wall_seconds": 5.46,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3330,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 647
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToHotelAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Please book the Swiss Hotel in Zurich for May 15 to May 17."
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 536
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "search_hotels",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "city": "Zurich"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "search_hotels",
+      "data": {
+       "output": "H1: Swiss Hotel, $210/night\nH2: Hotel Alpina, $340/night\nH3: Zurich Budget Inn, $120/night"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 622
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "book_hotel",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "hotel_id": "H1"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "book_hotel",
+      "data": {
+       "output": "Hotel H1 booked."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "hotel_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 733
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToHotelAssistant",
+      "data": {
+       "output": "Perfect! I've successfully booked the Swiss Hotel in Zurich for you. Here are the details:\n\n- **Hotel**: Swiss Hotel\n- **Location**: Zurich\n- **Dates**: May 15 to May 17 (2 nights)\n- **Rate**: $210/night\n- **Status**: Successfully booked\n\nYour reservation is confirmed. Is there anything else you'd like me to help you with regarding your hotel booking?"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 792
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Please book the Swiss Hotel in Zurich for May 15 to May 17.' additional_kwargs={} response_metadata={} id='b7e6314b-fe27-4de6-a1b7-c84e8bad7f78'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 41, 'prompt_tokens': 606, 'total_tokens': 647, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-20fe76bc-4424-4339-9e96-d634a6fb210f', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6e-641a-7083-b423-6aa2576d3344-0' tool_calls=[{'name': 'ToHotelAssistant', 'args': {'request': 'Please book the Swiss Hotel in Zurich for May 15 to May 17.'}, 'id': 'call-b886bbaf-5f4d-4443-a968-154cef16b59c', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 606, 'output_tokens': 41, 'total_tokens': 647, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"Perfect! I've successfully booked the Swiss Hotel in Zurich for you. Here are the details:\\\\n\\\\n- **Hotel**: Swiss Hotel\\\\n- **Location**: Zurich\\\\n- **Dates**: May 15 to May 17 (2 nights)\\\\n- **Rate**: $210/night\\\\n- **Status**: Successfully booked\\\\n\\\\nYour reservation is confirmed. Is there anything else you'd like me to help you with regarding your hotel booking?\\\" name='ToHotelAssistant' id='lc_b596aabe-75a2-4cda-be73-03a5fadb578f' tool_call_id='call-b886bbaf-5f4d-4443-a968-154cef16b59c'\", \"content='Your hotel at the Swiss Hotel in Zurich has been booked for May 15\\u201317. Let me know if you need anything else\\u2014flight adjustments, car rental, or excursions.' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 40, 'prompt_tokens': 752, 'total_tokens': 792, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-e168380c-40ab-478f-b233-0e6a1ba970b6', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6e-761c-76b9-8cff-b6904c18a93d-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 752, 'output_tokens': 40, 'total_tokens': 792, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

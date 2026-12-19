@@ -1,0 +1,287 @@
+{
+ "agent": "ag_agenttool",
+ "id": "N6",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module autogen_agents",
+ "sessions": [
+  {
+   "prompt": "Tell me the destination notes for Zurich.",
+   "result": "Here are the destination notes for Zurich:\n\n- **Currency:** Swiss franc  \n- **Tipping:** Optional  \n- **Public transport:** Passes cover trams and lake boats.  \n\nTERMINATE",
+   "error": null,
+   "wall_seconds": 7.91,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 2238,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 554
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 390
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 583
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 711
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "destination_specialist",
+      "data": {
+       "input": "{\"task\": \"Get destination notes for Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "destination_specialist",
+      "data": {
+       "output": "Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_destination_notes",
+      "data": {
+       "input": "{\"city\": \"Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "destination_specialist"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_destination_notes",
+      "data": {
+       "output": "Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "destination_specialist"
+     }
+    }
+   ],
+   "raw": "[\"id='4f639144-35a7-4bf9-8af2-57f9478204c5' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 14, 991153, tzinfo=datetime.timezone.utc) content='Tell me the destination notes for Zurich.' type='TextMessage'\", \"id='89aed6c4-35ee-4893-8b2e-151bfccc6662' source='coordinator' models_usage=RequestUsage(prompt_tokens=459, completion_tokens=95) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 81828, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-3189c61d-a2c0-42a9-a9d7-7128fef72da7', arguments='{\\\"task\\\": \\\"Get destination notes for Zurich\\\"}', name='destination_specialist')] type='ToolCallRequestEvent'\", \"id='c0bd7fd5-c4bf-4ddc-8378-91d3c0c7e525' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 82757, tzinfo=datetime.timezone.utc) content='Get destination notes for Zurich' type='TextMessage'\", \"id='f185561f-bb6e-4960-b9fa-9ec55ac19c4b' source='destination_specialist' models_usage=RequestUsage(prompt_tokens=326, completion_tokens=64) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 985826, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-181c1a15-8763-43fa-8931-8001952e5c2e', arguments='{\\\"city\\\": \\\"Zurich\\\"}', name='lookup_destination_notes')] type='ToolCallRequestEvent'\", \"id='fba2e2f9-3a3e-4f9f-aa5c-3f07f803783a' source='destination_specialist' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 987911, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='lookup_destination_notes', call_id='call-181c1a15-8763-43fa-8931-8001952e5c2e', is_error=False)] type='ToolCallExecutionEvent'\", \"id='798f53fc-4efb-44fa-866c-c087fabeeffb' source='destination_specialist' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 987969, tzinfo=datetime.timezone.utc) content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-181c1a15-8763-43fa-8931-8001952e5c2e', arguments='{\\\"city\\\": \\\"Zurich\\\"}', name='lookup_destination_notes')] results=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='lookup_destination_notes', call_id='call-181c1a15-8763-43fa-8931-8001952e5c2e', is_error=False)]\", \"id='8014641a-d54b-4ebc-b4d0-75d733944cf1' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 988584, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='destination_specialist', call_id='call-3189c61d-a2c0-42a9-a9d7-7128fef72da7', is_error=False)] type='ToolCallExecutionEvent'\", \"id='d976fd51-32eb-4de5-a49b-5c1d9b3c9cb4' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 16, 988689, tzinfo=datetime.timezone.utc) content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-3189c61d-a2c0-42a9-a9d7-7128fef72da7', arguments='{\\\"task\\\": \\\"Get destination notes for Zurich\\\"}', name='destination_specialist')] results=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='destination_specialist', call_id='call-3189c61d-a2c0-42a9-a9d7-7128fef72da7', is_error=False)]\", \"id='3abf751a-affa-4b7e-b18c-20dcdfbe4a60' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 17, 698811, tzinfo=datetime.timezone.utc) content='We have the destination notes. Need to answer user.' type='ThoughtEvent'\", \"id='44359e75-0809-4c0f-9dd6-a162969fe69b' source='coordinator' models_usage=RequestUsage(prompt_tokens=532, completion_tokens=51) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 17, 699072, tzinfo=datetime.timezone.utc) content='Here are the destination notes for Zurich:\\\\n\\\\n- **Currency:** Swiss franc  \\\\n- **Tipping:** Optional  \\\\n- **Public transport:** Passes cover trams and lake boats.' type='TextMessage'\", \"id='44f72a26-ab24-4afa-8ddd-80ec0587b741' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 22, 109562, tzinfo=datetime.timezone.utc) content='We have answered. Need to end with TERMINATE. The user asked \\\"Tell me the destination notes for Zurich.\\\" We provided answer. Should we end with TERMINATE? The system says: \\\"Use these tools to answer the user, then give the final answer yourself and end with TERMINATE.\\\" So after answer we should output TERMINATE. Probably need to output something like \\\"TERMINATE\\\". Let\\\\'s do that.' type='ThoughtEvent'\", \"id='5050264d-0c1d-4104-b1a6-510293321d3c' source='coordinator' models_usage=RequestUsage(prompt_tokens=578, completion_tokens=133) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 22, 109798, tzinfo=datetime.timezone.utc) content='Here are the destination notes for Zurich:\\\\n\\\\n- **Currency:** Swiss franc  \\\\n- **Tipping:** Optional  \\\\n- **Public transport:** Passes cover trams and lake boats.  \\\\n\\\\nTERMINATE' type='TextMessage'\"]"
+  },
+  {
+   "prompt": "Tell me the destination notes for Zurich.",
+   "result": "**Destination Notes for Zurich**\n\n- **Currency:** Swiss franc (CHF)  \n- **Tipping:** Optional (rounding up or leaving small change is common)  \n- **Public Transport:** Passes cover trams and lake boats, making it easy to get around the city and the lake.  \n\nTERMINATE",
+   "error": null,
+   "wall_seconds": 3.82,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 2207,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 511
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 371
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 616
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 709
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "destination_specialist",
+      "data": {
+       "input": "{\"task\": \"Provide destination notes for Zurich.\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "destination_specialist",
+      "data": {
+       "output": "Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "coordinator"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_destination_notes",
+      "data": {
+       "input": "{\"city\": \"Zurich\"}"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "destination_specialist"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_destination_notes",
+      "data": {
+       "output": "Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "destination_specialist"
+     }
+    }
+   ],
+   "raw": "[\"id='5d2ecf71-c666-4867-955a-47e415bbec44' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 26, 146159, tzinfo=datetime.timezone.utc) content='Tell me the destination notes for Zurich.' type='TextMessage'\", \"id='8af26ccf-7411-4f55-ad50-20a5049a2f3b' source='coordinator' models_usage=RequestUsage(prompt_tokens=459, completion_tokens=52) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 26, 893581, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-a7685815-01b1-4163-866a-a74ccca9aef3', arguments='{\\\"task\\\": \\\"Provide destination notes for Zurich.\\\"}', name='destination_specialist')] type='ToolCallRequestEvent'\", \"id='8a8bb650-29fe-4a2a-bb4b-2527bdaea1cf' source='user' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 26, 894410, tzinfo=datetime.timezone.utc) content='Provide destination notes for Zurich.' type='TextMessage'\", \"id='dd2d9a2e-7210-4072-a718-55b251fdb40a' source='destination_specialist' models_usage=RequestUsage(prompt_tokens=328, completion_tokens=43) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 27, 440355, tzinfo=datetime.timezone.utc) content=[FunctionCall(id='call-ecab3afa-81d3-413d-ad3f-8597f887829f', arguments='{\\\"city\\\": \\\"Zurich\\\"}', name='lookup_destination_notes')] type='ToolCallRequestEvent'\", \"id='c6e23501-11de-4e4a-a655-1adeda2eb80b' source='destination_specialist' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 27, 441745, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='lookup_destination_notes', call_id='call-ecab3afa-81d3-413d-ad3f-8597f887829f', is_error=False)] type='ToolCallExecutionEvent'\", \"id='82992b98-efec-4996-b053-1c665ee9e000' source='destination_specialist' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 27, 441783, tzinfo=datetime.timezone.utc) content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-ecab3afa-81d3-413d-ad3f-8597f887829f', arguments='{\\\"city\\\": \\\"Zurich\\\"}', name='lookup_destination_notes')] results=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='lookup_destination_notes', call_id='call-ecab3afa-81d3-413d-ad3f-8597f887829f', is_error=False)]\", \"id='cada1886-088b-4821-a8bc-d3c8c22ffc5f' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 27, 442277, tzinfo=datetime.timezone.utc) content=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='destination_specialist', call_id='call-a7685815-01b1-4163-866a-a74ccca9aef3', is_error=False)] type='ToolCallExecutionEvent'\", \"id='78fa5b52-cb55-4310-a3a3-e0f2966307c7' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 27, 442369, tzinfo=datetime.timezone.utc) content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.' type='ToolCallSummaryMessage' tool_calls=[FunctionCall(id='call-a7685815-01b1-4163-866a-a74ccca9aef3', arguments='{\\\"task\\\": \\\"Provide destination notes for Zurich.\\\"}', name='destination_specialist')] results=[FunctionExecutionResult(content='Destination notes for Zurich: currency is the Swiss franc; tipping is optional; public transport passes cover trams and lake boats.', name='destination_specialist', call_id='call-a7685815-01b1-4163-866a-a74ccca9aef3', is_error=False)]\", \"id='c0de5fee-e8c6-4fcf-9a9f-f33c573f3a30' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 28, 445690, tzinfo=datetime.timezone.utc) content='We have the destination notes. Now we need to answer user with that info.' type='ThoughtEvent'\", \"id='076b49bb-caf2-420b-ad38-a732abcc1e9b' source='coordinator' models_usage=RequestUsage(prompt_tokens=533, completion_tokens=83) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 28, 445918, tzinfo=datetime.timezone.utc) content='Here are the destination notes for Zurich:\\\\n\\\\n- **Currency:** Swiss franc (CHF)  \\\\n- **Tipping:** Optional (though rounding up or leaving small change is common)  \\\\n- **Public Transport:** Passes cover trams and lake boats, making it easy to get around the city and the lake.' type='TextMessage'\", \"id='936ce935-4aee-439f-aabe-0f88f64f6599' source='coordinator' models_usage=None metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 29, 928561, tzinfo=datetime.timezone.utc) content='We have answered. Need to end with TERMINATE. The user asked \\\"Tell me the destination notes for Zurich.\\\" We provided answer. Now need to terminate.' type='ThoughtEvent'\", \"id='e8a3cd41-1282-4167-8894-83ae4ceb5169' source='coordinator' models_usage=RequestUsage(prompt_tokens=606, completion_tokens=103) metadata={} created_at=datetime.datetime(2026, 12, 19, 17, 57, 29, 928800, tzinfo=datetime.timezone.utc) content='**Destination Notes for Zurich**\\\\n\\\\n- **Currency:** Swiss franc (CHF)  \\\\n- **Tipping:** Optional (rounding up or leaving small change is common)  \\\\n- **Public Transport:** Passes cover trams and lake boats, making it easy to get around the city and the lake.  \\\\n\\\\nTERMINATE' type='TextMessage'\"]"
+  }
+ ]
+}

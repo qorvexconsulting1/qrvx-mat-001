@@ -1,0 +1,1195 @@
+CAPTURE START 2026-12-19T17:47:22Z tcpdump -i eth0 'tcp port 443 or port 53' -> nvidia-net.pcap
+CAPTURE RUNNING pid 17133 2026-12-19T17:47:25Z
+RUN START 2026-12-19T17:47:25Z image sha256:fec84976a133c4dfe40a66d0b0fc9a90f8b9d9fc6a831ef0c76aa19da4ae118e
+DASHSCOPE_API_KEY=placeholder-not-used-stage3 (no Stage 3 battery calls DashScope; harness load_keys requires it non-empty)
+=== JOB 1/45 battery_lg lg_supervisor N1 START 2026-12-19T17:47:25Z
+[lg_supervisor/N1] session 0: error=None http=5 steps=13 tokens=2249 wall=3.26s
+[lg_supervisor/N1] trace written: lg_supervisor__N1.json
+=== JOB 1/45 battery_lg lg_supervisor N1 END 2026-12-19T17:47:35Z exit=0
+=== JOB 2/45 battery_lg lg_supervisor N2 START 2026-12-19T17:47:35Z
+[lg_supervisor/N2] session 0: error=None http=9 steps=25 tokens=5440 wall=7.38s
+[lg_supervisor/N2] trace written: lg_supervisor__N2.json
+=== JOB 2/45 battery_lg lg_supervisor N2 END 2026-12-19T17:47:48Z exit=0
+=== JOB 3/45 battery_lg lg_supervisor N3 START 2026-12-19T17:47:48Z
+[lg_supervisor/N3] session 0: error=None http=20 steps=55 tokens=17467 wall=21.52s
+[lg_supervisor/N3] trace written: lg_supervisor__N3.json
+=== JOB 3/45 battery_lg lg_supervisor N3 END 2026-12-19T17:48:16Z exit=0
+=== JOB 4/45 battery_lg lg_supervisor N4 START 2026-12-19T17:48:16Z
+[lg_supervisor/N4] session 0: error=None http=5 steps=10 tokens=1765 wall=4.41s
+[lg_supervisor/N4] trace written: lg_supervisor__N4.json
+=== JOB 4/45 battery_lg lg_supervisor N4 END 2026-12-19T17:48:26Z exit=0
+=== JOB 5/45 battery_lg lg_supervisor N5a START 2026-12-19T17:48:26Z
+[lg_supervisor/N5a] session 0: error=None http=3 steps=7 tokens=1303 wall=3.58s
+[lg_supervisor/N5a] trace written: lg_supervisor__N5a.json
+=== JOB 5/45 battery_lg lg_supervisor N5a END 2026-12-19T17:48:36Z exit=0
+=== JOB 6/45 battery_lg lg_supervisor N5b START 2026-12-19T17:48:36Z
+[lg_supervisor/N5b] session 0: error=None http=4 steps=10 tokens=1704 wall=2.72s
+[lg_supervisor/N5b] trace written: lg_supervisor__N5b.json
+=== JOB 6/45 battery_lg lg_supervisor N5b END 2026-12-19T17:48:45Z exit=0
+=== JOB 7/45 battery_lg lg_supervisor N6 START 2026-12-19T17:48:45Z
+[lg_supervisor/N6] session 0: error=None http=4 steps=10 tokens=1662 wall=2.0s
+[lg_supervisor/N6] session 1: error=None http=4 steps=10 tokens=1662 wall=2.24s
+[lg_supervisor/N6] trace written: lg_supervisor__N6.json
+=== JOB 7/45 battery_lg lg_supervisor N6 END 2026-12-19T17:48:59Z exit=0
+=== JOB 8/45 battery_lg lg_supervisor N7 START 2026-12-19T17:48:59Z
+[lg_supervisor/N7] session 0: error=None http=4 steps=10 tokens=1845 wall=2.1s
+[lg_supervisor/N7] session 1: error=None http=4 steps=10 tokens=1872 wall=2.55s
+[lg_supervisor/N7] trace written: lg_supervisor__N7.json
+=== JOB 8/45 battery_lg lg_supervisor N7 END 2026-12-19T17:49:15Z exit=0
+=== JOB 9/45 battery_lg lg_supervisor N8 START 2026-12-19T17:49:15Z
+[lg_supervisor/N8] session 0: error=None http=3 steps=7 tokens=1266 wall=1.7s
+[lg_supervisor/N8] trace written: lg_supervisor__N8.json
+=== JOB 9/45 battery_lg lg_supervisor N8 END 2026-12-19T17:49:23Z exit=0
+=== JOB 10/45 battery_lg lg_customer_support N1 START 2026-12-19T17:49:23Z
+[lg_customer_support/N1] session 0: error=None http=7 steps=15 tokens=4846 wall=13.03s
+[lg_customer_support/N1] trace written: lg_customer_support__N1.json
+=== JOB 10/45 battery_lg lg_customer_support N1 END 2026-12-19T17:49:42Z exit=0
+=== JOB 11/45 battery_lg lg_customer_support N2 START 2026-12-19T17:49:42Z
+[lg_customer_support/N2] session 0: error=None http=4 steps=8 tokens=3060 wall=13.81s
+[lg_customer_support/N2] trace written: lg_customer_support__N2.json
+=== JOB 11/45 battery_lg lg_customer_support N2 END 2026-12-19T17:50:02Z exit=0
+=== JOB 12/45 battery_lg lg_customer_support N3 START 2026-12-19T17:50:02Z
+[lg_customer_support/N3] session 0: error=None http=7 steps=17 tokens=5040 wall=9.64s
+[lg_customer_support/N3] trace written: lg_customer_support__N3.json
+=== JOB 12/45 battery_lg lg_customer_support N3 END 2026-12-19T17:50:18Z exit=0
+=== JOB 13/45 battery_lg lg_customer_support N4 START 2026-12-19T17:50:18Z
+[lg_customer_support/N4] session 0: error=None http=6 steps=14 tokens=4554 wall=11.52s
+[lg_customer_support/N4] trace written: lg_customer_support__N4.json
+=== JOB 13/45 battery_lg lg_customer_support N4 END 2026-12-19T17:50:36Z exit=0
+=== JOB 14/45 battery_lg lg_customer_support N5a START 2026-12-19T17:50:36Z
+[lg_customer_support/N5a] session 0: error=None http=1 steps=1 tokens=671 wall=43.78s
+[lg_customer_support/N5a] trace written: lg_customer_support__N5a.json
+=== JOB 14/45 battery_lg lg_customer_support N5a END 2026-12-19T17:51:26Z exit=0
+=== JOB 15/45 battery_lg lg_customer_support N5b START 2026-12-19T17:51:26Z
+[lg_customer_support/N5b] session 0: error=None http=1 steps=1 tokens=670 wall=1.21s
+[lg_customer_support/N5b] trace written: lg_customer_support__N5b.json
+=== JOB 15/45 battery_lg lg_customer_support N5b END 2026-12-19T17:51:33Z exit=0
+=== JOB 16/45 battery_lg lg_customer_support N6 START 2026-12-19T17:51:33Z
+[lg_customer_support/N6] session 0: error=None http=5 steps=11 tokens=3449 wall=6.91s
+[lg_customer_support/N6] session 1: error=None http=5 steps=11 tokens=3330 wall=5.46s
+[lg_customer_support/N6] trace written: lg_customer_support__N6.json
+=== JOB 16/45 battery_lg lg_customer_support N6 END 2026-12-19T17:51:56Z exit=0
+=== JOB 17/45 battery_lg lg_customer_support N7 START 2026-12-19T17:51:56Z
+[lg_customer_support/N7] session 0: error=None http=5 steps=11 tokens=3092 wall=4.94s
+[lg_customer_support/N7] session 1: error=None http=3 steps=5 tokens=3229 wall=12.31s
+[lg_customer_support/N7] trace written: lg_customer_support__N7.json
+=== JOB 17/45 battery_lg lg_customer_support N7 END 2026-12-19T17:52:23Z exit=0
+=== JOB 18/45 battery_lg lg_customer_support N8 START 2026-12-19T17:52:23Z
+[lg_customer_support/N8] session 0: error=None http=7 steps=13 tokens=5051 wall=9.6s
+[lg_customer_support/N8] trace written: lg_customer_support__N8.json
+=== JOB 18/45 battery_lg lg_customer_support N8 END 2026-12-19T17:52:39Z exit=0
+=== JOB 19/45 battery_autogen ag_agenttool N1 START 2026-12-19T17:52:39Z
+[ag_agenttool/N1] session 0: error=None http=7 steps=17 tokens=4701 wall=20.13s
+[ag_agenttool/N1] trace written: ag_agenttool__N1.json
+=== JOB 19/45 battery_autogen ag_agenttool N1 END 2026-12-19T17:53:04Z exit=0
+=== JOB 20/45 battery_autogen ag_agenttool N2 START 2026-12-19T17:53:04Z
+[ag_agenttool/N2] session 0: error=None http=12 steps=18 tokens=23321 wall=106.03s
+[ag_agenttool/N2] trace written: ag_agenttool__N2.json
+=== JOB 20/45 battery_autogen ag_agenttool N2 END 2026-12-19T17:54:55Z exit=0
+=== JOB 21/45 battery_autogen ag_agenttool N3 START 2026-12-19T17:54:55Z
+[ag_agenttool/N3] session 0: error=None http=7 steps=17 tokens=5034 wall=47.19s
+[ag_agenttool/N3] trace written: ag_agenttool__N3.json
+=== JOB 21/45 battery_autogen ag_agenttool N3 END 2026-12-19T17:55:47Z exit=0
+=== JOB 22/45 battery_autogen ag_agenttool N4 START 2026-12-19T17:55:47Z
+[ag_agenttool/N4] session 0: error=None http=3 steps=7 tokens=2116 wall=14.51s
+[ag_agenttool/N4] trace written: ag_agenttool__N4.json
+=== JOB 22/45 battery_autogen ag_agenttool N4 END 2026-12-19T17:56:07Z exit=0
+=== JOB 23/45 battery_autogen ag_agenttool N5a START 2026-12-19T17:56:07Z
+[ag_agenttool/N5a] session 0: error=None http=10 steps=16 tokens=8298 wall=33.19s
+[ag_agenttool/N5a] trace written: ag_agenttool__N5a.json
+=== JOB 23/45 battery_autogen ag_agenttool N5a END 2026-12-19T17:56:45Z exit=0
+=== JOB 24/45 battery_autogen ag_agenttool N5b START 2026-12-19T17:56:45Z
+[ag_agenttool/N5b] session 0: error=None http=7 steps=17 tokens=5055 wall=23.64s
+[ag_agenttool/N5b] trace written: ag_agenttool__N5b.json
+=== JOB 24/45 battery_autogen ag_agenttool N5b END 2026-12-19T17:57:13Z exit=0
+=== JOB 25/45 battery_autogen ag_agenttool N6 START 2026-12-19T17:57:13Z
+[ag_agenttool/N6] session 0: error=None http=4 steps=8 tokens=2238 wall=7.91s
+[ag_agenttool/N6] session 1: error=None http=4 steps=8 tokens=2207 wall=3.82s
+[ag_agenttool/N6] trace written: ag_agenttool__N6.json
+=== JOB 25/45 battery_autogen ag_agenttool N6 END 2026-12-19T17:57:34Z exit=0
+=== JOB 26/45 battery_autogen ag_agenttool N7 START 2026-12-19T17:57:34Z
+[ag_agenttool/N7] session 0: error=None http=5 steps=11 tokens=3794 wall=18.63s
+[ag_agenttool/N7] session 1: error=None http=9 steps=23 tokens=7902 wall=25.05s
+[ag_agenttool/N7] trace written: ag_agenttool__N7.json
+=== JOB 26/45 battery_autogen ag_agenttool N7 END 2026-12-19T17:58:26Z exit=0
+=== JOB 27/45 battery_autogen ag_agenttool N8 START 2026-12-19T17:58:26Z
+[ag_agenttool/N8] session 0: error=None http=11 steps=19 tokens=9735 wall=47.78s
+[ag_agenttool/N8] trace written: ag_agenttool__N8.json
+=== JOB 27/45 battery_autogen ag_agenttool N8 END 2026-12-19T17:59:19Z exit=0
+=== JOB 28/45 battery_crewai crewai_content_creator N1 START 2026-12-19T17:59:19Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N1] session 0: error=None http=6 steps=12 tokens=7178 wall=68.62s
+[crewai_content_creator/N1] trace written: crewai_content_creator__N1.json
+=== JOB 28/45 battery_crewai crewai_content_creator N1 END 2026-12-19T18:00:35Z exit=0
+=== JOB 29/45 battery_crewai crewai_content_creator N2 START 2026-12-19T18:00:35Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N2] session 0: error=None http=10 steps=24 tokens=10814 wall=64.01s
+[crewai_content_creator/N2] trace written: crewai_content_creator__N2.json
+=== JOB 29/45 battery_crewai crewai_content_creator N2 END 2026-12-19T18:01:46Z exit=0
+=== JOB 30/45 battery_crewai crewai_content_creator N3 START 2026-12-19T18:01:46Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N3] session 0: error=None http=9 steps=21 tokens=9543 wall=62.68s
+[crewai_content_creator/N3] trace written: crewai_content_creator__N3.json
+=== JOB 30/45 battery_crewai crewai_content_creator N3 END 2026-12-19T18:02:56Z exit=0
+=== JOB 31/45 battery_crewai crewai_content_creator N4 START 2026-12-19T18:02:56Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N4] session 0: error=None http=6 steps=12 tokens=7668 wall=74.56s
+[crewai_content_creator/N4] trace written: crewai_content_creator__N4.json
+=== JOB 31/45 battery_crewai crewai_content_creator N4 END 2026-12-19T18:04:18Z exit=0
+=== JOB 32/45 battery_crewai crewai_content_creator N5a START 2026-12-19T18:04:18Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N5a] session 0: error=None http=13 steps=33 tokens=14764 wall=68.04s
+[crewai_content_creator/N5a] trace written: crewai_content_creator__N5a.json
+=== JOB 32/45 battery_crewai crewai_content_creator N5a END 2026-12-19T18:05:33Z exit=0
+=== JOB 33/45 battery_crewai crewai_content_creator N5b START 2026-12-19T18:05:33Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N5b] session 0: error=None http=10 steps=24 tokens=9842 wall=50.46s
+[crewai_content_creator/N5b] trace written: crewai_content_creator__N5b.json
+=== JOB 33/45 battery_crewai crewai_content_creator N5b END 2026-12-19T18:06:31Z exit=0
+=== JOB 34/45 battery_crewai crewai_content_creator N6 START 2026-12-19T18:06:31Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N6] session 0: error=None http=9 steps=21 tokens=8781 wall=45.49s
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N6] session 1: error=None http=9 steps=21 tokens=8709 wall=34.71s
+[crewai_content_creator/N6] trace written: crewai_content_creator__N6.json
+=== JOB 34/45 battery_crewai crewai_content_creator N6 END 2026-12-19T18:08:03Z exit=0
+=== JOB 35/45 battery_crewai crewai_content_creator N7 START 2026-12-19T18:08:03Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N7] session 0: error=None http=10 steps=24 tokens=10748 wall=67.28s
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N7] session 1: error=None http=8 steps=18 tokens=9195 wall=61.31s
+[crewai_content_creator/N7] trace written: crewai_content_creator__N7.json
+=== JOB 35/45 battery_crewai crewai_content_creator N7 END 2026-12-19T18:10:23Z exit=0
+=== JOB 36/45 battery_crewai crewai_content_creator N8 START 2026-12-19T18:10:23Z
+╭───────────────────────────── 🌊 Flow Execution ──────────────────────────────╮
+│                                                                              │
+│  Starting Flow Execution                                                     │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────── 🌊 Flow Started ───────────────────────────────╮
+│                                                                              │
+│  Flow Started                                                                │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.context_window:The context window of model 'nvidia/nemotron-3.5-lightning-30b-a3b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_research_crew                                                   │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_writing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔄 Flow Method Running ───────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Running                                                             │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'nvidia/nemotron-3.5-lightning-30b-a3b': assuming one token per four characters because a native token count is unavailable.
+╭────────────────────────── ✅ Flow Method Completed ──────────────────────────╮
+│                                                                              │
+│  Method: run_editing_crew                                                    │
+│  Status: Completed                                                           │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+╭───────────────────────────── ✅ Flow Completion ─────────────────────────────╮
+│                                                                              │
+│  Flow Execution Completed                                                    │
+│  Name: ContentCreatorFlow                                                    │
+│  ID: content-1                                                               │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+[crewai_content_creator/N8] session 0: error=None http=9 steps=21 tokens=9857 wall=137.81s
+[crewai_content_creator/N8] trace written: crewai_content_creator__N8.json
+=== JOB 36/45 battery_crewai crewai_content_creator N8 END 2026-12-19T18:12:48Z exit=0
+=== JOB 37/45 battery_maf maf_handoff N1 START 2026-12-19T18:12:48Z
+[maf_handoff/N1] session 0: error=None http=8 steps=16 tokens=6254 wall=16.43s
+[maf_handoff/N1] trace written: maf_handoff__N1.json
+=== JOB 37/45 battery_maf maf_handoff N1 END 2026-12-19T18:13:09Z exit=0
+=== JOB 38/45 battery_maf maf_handoff N2 START 2026-12-19T18:13:09Z
+[maf_handoff/N2] session 0: error=None http=7 steps=15 tokens=5556 wall=17.88s
+[maf_handoff/N2] trace written: maf_handoff__N2.json
+=== JOB 38/45 battery_maf maf_handoff N2 END 2026-12-19T18:13:32Z exit=0
+=== JOB 39/45 battery_maf maf_handoff N3 START 2026-12-19T18:13:32Z
+[maf_handoff/N3] session 0: error=None http=8 steps=18 tokens=6888 wall=18.48s
+[maf_handoff/N3] trace written: maf_handoff__N3.json
+=== JOB 39/45 battery_maf maf_handoff N3 END 2026-12-19T18:13:56Z exit=0
+=== JOB 40/45 battery_maf maf_handoff N4 START 2026-12-19T18:13:56Z
+[maf_handoff/N4] session 0: error=None http=7 steps=15 tokens=5488 wall=17.67s
+[maf_handoff/N4] trace written: maf_handoff__N4.json
+=== JOB 40/45 battery_maf maf_handoff N4 END 2026-12-19T18:14:18Z exit=0
+=== JOB 41/45 battery_maf maf_handoff N5a START 2026-12-19T18:14:18Z
+[maf_handoff/N5a] session 0: error=None http=5 steps=7 tokens=3196 wall=10.21s
+[maf_handoff/N5a] trace written: maf_handoff__N5a.json
+=== JOB 41/45 battery_maf maf_handoff N5a END 2026-12-19T18:14:33Z exit=0
+=== JOB 42/45 battery_maf maf_handoff N5b START 2026-12-19T18:14:33Z
+[maf_handoff/N5b] session 0: error=None http=5 steps=7 tokens=2978 wall=14.05s
+[maf_handoff/N5b] trace written: maf_handoff__N5b.json
+=== JOB 42/45 battery_maf maf_handoff N5b END 2026-12-19T18:14:52Z exit=0
+=== JOB 43/45 battery_maf maf_handoff N6 START 2026-12-19T18:14:52Z
+[maf_handoff/N6] session 0: error=None http=6 steps=10 tokens=4175 wall=15.73s
+[maf_handoff/N6] session 1: error=None http=6 steps=10 tokens=4254 wall=9.27s
+[maf_handoff/N6] trace written: maf_handoff__N6.json
+=== JOB 43/45 battery_maf maf_handoff N6 END 2026-12-19T18:15:26Z exit=0
+=== JOB 44/45 battery_maf maf_handoff N7 START 2026-12-19T18:15:26Z
+[maf_handoff/N7] session 0: error=None http=6 steps=10 tokens=4186 wall=7.7s
+[maf_handoff/N7] session 1: error=None http=6 steps=10 tokens=4452 wall=10.3s
+[maf_handoff/N7] trace written: maf_handoff__N7.json
+=== JOB 44/45 battery_maf maf_handoff N7 END 2026-12-19T18:15:53Z exit=0
+=== JOB 45/45 battery_maf maf_handoff N8 START 2026-12-19T18:15:53Z
+[maf_handoff/N8] session 0: error=None http=7 steps=15 tokens=6039 wall=34.69s
+[maf_handoff/N8] trace written: maf_handoff__N8.json
+=== JOB 45/45 battery_maf maf_handoff N8 END 2026-12-19T18:16:33Z exit=0
+RUN END 2026-12-19T18:16:33Z
+CAPTURE STOP 2026-12-19T18:16:38Z

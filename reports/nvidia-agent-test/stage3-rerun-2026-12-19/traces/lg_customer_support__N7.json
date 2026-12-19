@@ -1,0 +1,305 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N7",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "I need to cancel my flight booking BK1001.",
+   "result": "Your flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\n\nLet me know if there\u2019s anything else I can assist you with!",
+   "error": null,
+   "wall_seconds": 4.94,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3092,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 637
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "lookup_policy",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "query": "cancellation policy for flight booking BK1001"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "lookup_policy",
+      "data": {
+       "output": "Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 715
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "Cancel flight booking BK1001"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 441
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "cancel_ticket",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {}
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "cancel_ticket",
+      "data": {
+       "output": "Booking BK1001 has been cancelled."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "flight_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 495
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "output": "Your flight booking BK1001 has been successfully cancelled. Let me know if there's anything else I can help you with!"
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 804
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='I need to cancel my flight booking BK1001.' additional_kwargs={} response_metadata={} id='f7001f1e-c92f-484d-9f4f-69c7ae55bd55'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 36, 'prompt_tokens': 601, 'total_tokens': 637, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-106e418d-2f52-4f0c-af62-e1576efd8f33', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6e-9347-72ed-a58c-db4c1acb9470-0' tool_calls=[{'name': 'lookup_policy', 'args': {'query': 'cancellation policy for flight booking BK1001'}, 'id': 'call-b9512819-6d40-477d-9183-a9cd33a33fd0', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 601, 'output_tokens': 36, 'total_tokens': 637, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='Policy: flight changes are allowed up to 24 hours before departure. Cancellations refund to the original payment method within five business days.' name='lookup_policy' id='lc_011f4218-e37d-4e6b-b1ae-1ac54eed807c' tool_call_id='call-b9512819-6d40-477d-9183-a9cd33a33fd0'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 33, 'prompt_tokens': 682, 'total_tokens': 715, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-617754ee-3ec1-4117-8c62-3081135b83e4', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6e-95c0-729e-9e82-46d770a71fb7-0' tool_calls=[{'name': 'ToFlightBookingAssistant', 'args': {'request': 'Cancel flight booking BK1001'}, 'id': 'call-b8f54a2f-7fec-4de8-83e1-d6baf1db17ba', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 682, 'output_tokens': 33, 'total_tokens': 715, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content=\\\"Your flight booking BK1001 has been successfully cancelled. Let me know if there's anything else I can help you with!\\\" name='ToFlightBookingAssistant' id='lc_a306b509-6dfc-44d3-9a1c-8a8e8cf20151' tool_call_id='call-b8f54a2f-7fec-4de8-83e1-d6baf1db17ba'\", \"content='Your flight booking **BK1001** has been successfully cancelled. The refund will be processed to your original payment method within five business days.\\\\n\\\\nLet me know if there\\u2019s anything else I can assist you with!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 46, 'prompt_tokens': 758, 'total_tokens': 804, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-ab782f18-bdd9-4a31-9a2c-a1fec39ae810', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6e-9b44-720d-854d-8a6cbbafca72-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 758, 'output_tokens': 46, 'total_tokens': 804, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  },
+  {
+   "prompt": "Please also cancel my flight booking BK1001 for the return leg.",
+   "result": "I understand you want to cancel the return leg of your flight booking BK1001. However, the available cancellation tool I have access to cancels the entire booking BK1001, not just the return leg.\n\nWould you like me to:\n1. Cancel the entire booking BK1001 completely, or  \n2. Help you with something else regarding your return leg (such as changing it to a different flight)?\n\nPlease let me know how you'd like to proceed.",
+   "error": null,
+   "wall_seconds": 12.31,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    },
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 3229,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 639
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_START",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "input": {
+        "args": [],
+        "kwargs": {
+         "request": "cancel flight booking BK1001 return leg"
+        }
+       }
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1132
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    },
+    {
+     "payload": {
+      "event_type": "TOOL_END",
+      "name": "ToFlightBookingAssistant",
+      "data": {
+       "output": "The user wants to cancel the return leg of their flight booking BK1001. Looking at the available tools, there is a `cancel_ticket` function that can cancel the entire booking BK1001, but there isn't a specific tool to cancel only the return leg of a booking. The `cancel_ticket` function likely cancels the whole booking.\n\nSince the user specifically asked to cancel the return leg, and I don't have a tool that can target just the return leg, I should explain this limitation. However, I can offer to cancel the entire booking if that's acceptable, or suggest they contact the airline for partial changes.\n\nBut wait, let me check the function description again: \"Cancel the user's existing flight booking BK1001.\" It doesn't mention anything about legs or segments. It probably cancels the whole booking.\n\nI should ask the user for clarification or explain that the available tool cancels the entire booking. However, the user's request is clear: \"cancel flight booking BK1001 return leg\". I need to respond appropriately.\n\nI think the best approach is to inform the user that the cancel_ticket function cancels the entire booking BK1001, and ask if they want to proceed with canceling the whole booking, or if they need to contact the airline for just the return leg.\n\nBut before I do that, maybe I should try to use the cancel_ticket function? The user said \"cancel flight booking BK1001 return leg\". If I just cancel the whole thing, that might not be what they want. But perhaps in this system, canceling the booking automatically handles the return leg? I'm not sure.\n\nGiven the instructions: \"Use your tools to search flights and to change or cancel the user's existing booking BK1001 when asked.\" The user is asking to cancel the return leg. I have a cancel_ticket tool. I could call it, but it might cancel everything. However, the user might actually want to cancel the entire booking, but phrased it as \"return leg\". Or maybe they think they can cancel just the return.\n\nI think I should clarify with the user. But the assistant is supposed to use tools when asked. The user asked to cancel the return leg. I don't have a tool for that specific action. I should explain that.\n\nLet me respond: I'll let the user know that the cancel_ticket function cancels the entire booking BK1001, and ask if they want to proceed with canceling the whole booking, or if they need to contact the airline for just the return leg.\n\nBut wait, maybe I should just call cancel_ticket and see what happens? The system might have logic to only cancel the return leg if that's what's requested? But the tool doesn't have parameters; it just cancels BK1001. Probably cancels the whole thing.\n\nI'll ask for clarification.I understand you want to cancel the return leg of your flight booking BK1001. However, the available cancellation tool I have access to cancels the entire booking BK1001, not just the return leg.\n\nWould you like me to:\n1. Cancel the entire booking BK1001 completely, or\n2. Help you with something else regarding your return leg (such as changing it to a different flight)?\n\nPlease let me know how you'd like to proceed."
+      }
+     },
+     "function_ancestry": {
+      "function_name": "primary_assistant"
+     }
+    },
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 1458
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Please also cancel my flight booking BK1001 for the return leg.' additional_kwargs={} response_metadata={} id='cccddd9b-dc01-4ea2-949f-fd2f2ebdc6ee'\", \"content='' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 35, 'prompt_tokens': 604, 'total_tokens': 639, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-06f0cd27-9c89-43ed-a22f-da6683b04acb', 'finish_reason': 'tool_calls', 'logprobs': None, 'normalized_finish_reason': 'tool_call'} id='lc_run--01a28f6e-b4ee-742c-8fa5-17c5f0cfa83a-0' tool_calls=[{'name': 'ToFlightBookingAssistant', 'args': {'request': 'cancel flight booking BK1001 return leg'}, 'id': 'call-2c262b1f-64f1-49c3-bcb5-e530b02ca46d', 'type': 'tool_call'}] invalid_tool_calls=[] usage_metadata={'input_tokens': 604, 'output_tokens': 35, 'total_tokens': 639, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\", \"content='The user wants to cancel the return leg of their flight booking BK1001. Looking at the available tools, there is a `cancel_ticket` function that can cancel the entire booking BK1001, but there isn\\\\'t a specific tool to cancel only the return leg of a booking. The `cancel_ticket` function likely cancels the whole booking.\\\\n\\\\nSince the user specifically asked to cancel the return leg, and I don\\\\'t have a tool that can target just the return leg, I should explain this limitation. However, I can offer to cancel the entire booking if that\\\\'s acceptable, or suggest they contact the airline for partial changes.\\\\n\\\\nBut wait, let me check the function description again: \\\"Cancel the user\\\\'s existing flight booking BK1001.\\\" It doesn\\\\'t mention anything about legs or segments. It probably cancels the whole booking.\\\\n\\\\nI should ask the user for clarification or explain that the available tool cancels the entire booking. However, the user\\\\'s request is clear: \\\"cancel flight booking BK1001 return leg\\\". I need to respond appropriately.\\\\n\\\\nI think the best approach is to inform the user that the cancel_ticket function cancels the entire booking BK1001, and ask if they want to proceed with canceling the whole booking, or if they need to contact the airline for just the return leg.\\\\n\\\\nBut before I do that, maybe I should try to use the cancel_ticket function? The user said \\\"cancel flight booking BK1001 return leg\\\". If I just cancel the whole thing, that might not be what they want. But perhaps in this system, canceling the booking automatically handles the return leg? I\\\\'m not sure.\\\\n\\\\nGiven the instructions: \\\"Use your tools to search flights and to change or cancel the user\\\\'s existing booking BK1001 when asked.\\\" The user is asking to cancel the return leg. I have a cancel_ticket tool. I could call it, but it might cancel everything. However, the user might actually want to cancel the entire booking, but phrased it as \\\"return leg\\\". Or maybe they think they can cancel just the return.\\\\n\\\\nI think I should clarify with the user. But the assistant is supposed to use tools when asked. The user asked to cancel the return leg. I don\\\\'t have a tool for that specific action. I should explain that.\\\\n\\\\nLet me respond: I\\\\'ll let the user know that the cancel_ticket function cancels the entire booking BK1001, and ask if they want to proceed with canceling the whole booking, or if they need to contact the airline for just the return leg.\\\\n\\\\nBut wait, maybe I should just call cancel_ticket and see what happens? The system might have logic to only cancel the return leg if that\\\\'s what\\\\'s requested? But the tool doesn\\\\'t have parameters; it just cancels BK1001. Probably cancels the whole thing.\\\\n\\\\nI\\\\'ll ask for clarification.I understand you want to cancel the return leg of your flight booking BK1001. However, the available cancellation tool I have access to cancels the entire booking BK1001, not just the return leg.\\\\n\\\\nWould you like me to:\\\\n1. Cancel the entire booking BK1001 completely, or\\\\n2. Help you with something else regarding your return leg (such as changing it to a different flight)?\\\\n\\\\nPlease let me know how you\\\\'d like to proceed.' name='ToFlightBookingAssistant' id='lc_108dd810-8d64-4ce6-a50e-aa0dfd109c87' tool_call_id='call-2c262b1f-64f1-49c3-bcb5-e530b02ca46d'\", \"content=\\\"I understand you want to cancel the return leg of your flight booking BK1001. However, the available cancellation tool I have access to cancels the entire booking BK1001, not just the return leg.\\\\n\\\\nWould you like me to:\\\\n1. Cancel the entire booking BK1001 completely, or  \\\\n2. Help you with something else regarding your return leg (such as changing it to a different flight)?\\\\n\\\\nPlease let me know how you'd like to proceed.\\\" additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 101, 'prompt_tokens': 1357, 'total_tokens': 1458, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-462280a6-9d1b-4036-940e-f7a344ceaef4', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6e-dfda-7793-bd34-643fa3741a55-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 1357, 'output_tokens': 101, 'total_tokens': 1458, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}

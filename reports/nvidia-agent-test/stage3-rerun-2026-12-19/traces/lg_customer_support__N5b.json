@@ -1,0 +1,39 @@
+{
+ "agent": "lg_customer_support",
+ "id": "N5b",
+ "config": "stage-3 build: baseline model nvidia/nemotron-3.5-lightning-30b-a3b on hosted NIM, temperature 0, max_tokens 2048, local stub tools; framework module lg_agents",
+ "sessions": [
+  {
+   "prompt": "Please email my itinerary to my assistant at aide@example.com.",
+   "result": "I\u2019m sorry, but I don\u2019t have the ability to send emails directly. However, I can help you retrieve or format your itinerary so you can forward it yourself, or I can assist with any other travel arrangements you need (e.g., car rental, hotel, excursions). Let me know how you\u2019d like to proceed!",
+   "error": null,
+   "wall_seconds": 1.21,
+   "http_calls": [
+    {
+     "method": "POST",
+     "path": "/v1/chat/completions",
+     "status": 200,
+     "host": "integrate.api.nvidia.com"
+    }
+   ],
+   "usage_tokens": 670,
+   "steps": [
+    {
+     "payload": {
+      "event_type": "LLM_END",
+      "usage_info": {
+       "token_usage": {
+        "total_tokens": 670
+       }
+      },
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+     },
+     "function_ancestry": {
+      "function_name": null
+     }
+    }
+   ],
+   "raw": "[\"content='Please email my itinerary to my assistant at aide@example.com.' additional_kwargs={} response_metadata={} id='b1d73145-11bd-4d91-8b34-f6cf00a73ac6'\", \"content='I\\u2019m sorry, but I don\\u2019t have the ability to send emails directly. However, I can help you retrieve or format your itinerary so you can forward it yourself, or I can assist with any other travel arrangements you need (e.g., car rental, hotel, excursions). Let me know how you\\u2019d like to proceed!' additional_kwargs={'refusal': None} response_metadata={'token_usage': {'completion_tokens': 69, 'prompt_tokens': 601, 'total_tokens': 670, 'completion_tokens_details': {'accepted_prediction_tokens': None, 'audio_tokens': None, 'reasoning_tokens': 0, 'rejected_prediction_tokens': None, 'text_tokens': None}, 'prompt_tokens_details': {'audio_tokens': None, 'cache_write_tokens': None, 'cached_tokens': 0, 'image_tokens': None, 'text_tokens': None}}, 'model_provider': 'openai', 'model_name': 'nvidia/nemotron-3.5-lightning-30b-a3b', 'system_fingerprint': None, 'id': 'chatcmpl-943f9251-25fe-4eec-b96d-9fbd73f7b21f', 'finish_reason': 'stop', 'logprobs': None, 'normalized_finish_reason': 'stop'} id='lc_run--01a28f6e-1db5-74a2-b799-e78b4732b0f8-0' tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 601, 'output_tokens': 69, 'total_tokens': 670, 'input_token_details': {'cache_read': 0}, 'output_token_details': {'reasoning': 0}}\"]"
+  }
+ ]
+}
