@@ -19,10 +19,7 @@ on-behalf-of exercise of delegated authority.
   (`provenance.py`, `prov_scenarios.py`), and the Ken edit round's
   checkers for Proposition 1′ (`prop1prime.py`) and Proposition 3
   (`prop3.py`).
-- `tests/` — 89 tests: `python -m pytest tests/` (54 base-model —
-  `test_model.py`, `test_scenarios.py`, `test_randomised.py` — + 25
-  provenance + 10 for Propositions 1′/3, including the randomised
-  containment battery: 400 seeded systems per semantics configuration).
+- `tests/` — 89 tests: `python -m pytest tests/`. By origin, as in the paper's §7 and the CHANGELOG: 46 base-model, 25 provenance, 14 from the Proposition 1′/3 revision, and 4 for the deny-rule lifetime fix. By file: `test_model.py` 12 (8 base-model + the 4 deny-fix tests), `test_scenarios.py` 36 (32 base-model + 4 for the ninth scenario, `deny_added_on_intermediate`, one per configuration), `test_randomised.py` 6 (base-model; the randomised containment battery, 400 seeded systems per semantics configuration), `test_provenance.py` 25, `test_prop1prime.py` 4, `test_prop3.py` 6.
 - `bench/` — measurement drivers; `results/` — the measurement JSONs quoted
   in the paper (current and retained v0.1 runs).
 - `lean/` — the Lean 4.36.0 mechanisation (core Lean only, no Mathlib):
