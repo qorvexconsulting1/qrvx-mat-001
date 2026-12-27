@@ -9,9 +9,9 @@
 [![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://python.org)
 [![Dependencies](https://img.shields.io/badge/model%20dependencies-none-brightgreen.svg)](qrvx/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/paper-LaTeX%20source-c9a227.svg)](latex/paper.tex)
+[![Paper](https://img.shields.io/badge/paper-PDF-c9a227.svg)](latex/paper.pdf)
 
-[Paper](#the-paper) • [Quick start](#quick-start) • [Results](#results) • [Architecture](#architecture) • [Proofs](#what-is-proved) • [Limits](#limits) • [Cite](#citation)
+[Paper](latex/paper.pdf) • [Quick start](#quick-start) • [Results](#results) • [Architecture](#architecture) • [Proofs](#what-is-proved) • [Limits](#limits) • [Cite](#citation)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/results-dark.png">
@@ -208,7 +208,7 @@ qrvx-mat-001/
 ├── reports/                # Real-agent tests, stages 0 to 3
 ├── docker/stage3-lab/      # Lab image definition
 ├── review/                 # Review evidence and validation
-├── latex/                  # Current paper source (paper.tex)
+├── latex/                  # Paper PDF, LaTeX source and figures
 └── docs/figures/           # Diagrams on this page
 ```
 
@@ -231,11 +231,11 @@ qrvx-mat-001/
 
 ## The paper
 
-The current text is the arXiv version in [`latex/paper.tex`](latex/paper.tex), revised 26 December 2026.
+**[Read the paper (PDF, 23 pages)](latex/paper.pdf)** • [LaTeX source](latex/paper.tex) • Revised 26 December 2026
 
 **Authors:** Hammad Atta, Ken Huang, Prabh Nair, Yasir Mehmood, Zeeshan Baig, Manish Bhatt, Vineeth Sai Narajala, Vishal Mishra, M. Aziz Ul Haq, Muhammad Aatif, Mohsin Raza Naseem, Nadeem Shahzad, Kamal Noor, Hazem Ali, Jamel Abed and Jerry Huang.
 
-[`PAPER-1-FINAL.md`](PAPER-1-FINAL.md) and [`latex/paper.pdf`](latex/paper.pdf) are earlier drafts, kept for the record.
+[`PAPER-1-FINAL.md`](PAPER-1-FINAL.md) is an earlier draft, kept for the record.
 
 ---
 
