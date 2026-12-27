@@ -12,6 +12,8 @@ other labels unchanged.
 """
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42
+matplotlib.rcParams["font.family"] = "DejaVu Sans"
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.lines import Line2D
@@ -37,7 +39,7 @@ fig.text(0.5, 0.983,
 for x, t in [(0.0302, "A. Two design choices decide containment"),
              (0.4000, "B. Escapes by kind (n=106)"),
              (0.7091, "C. Outside authority by framework")]:
-    fig.text(x, 0.8361, t, ha="left", va="top", fontsize=11,
+    fig.text(x, 0.868, t, ha="left", va="top", fontsize=11,
              fontweight="bold", color=NAVY)
 
 BOT, HGT = 0.1172, 0.7035
@@ -131,5 +133,6 @@ if __name__ == "__main__":
     import sys
     out = sys.argv[1] if len(sys.argv) > 1 else "/tmp/fig-new"
     fig.savefig(out + ".pdf")
-    fig.savefig(out + ".png", dpi=300)
-    print("wrote", out + ".pdf", out + ".png")
+    if len(sys.argv) > 2 and sys.argv[2] == "--png":
+        fig.savefig(out + ".png", dpi=300)
+    print("wrote", out + ".pdf")

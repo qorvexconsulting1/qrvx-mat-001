@@ -1,5 +1,19 @@
 # Changelog — QRVX-MAT-001 Paper 1
 
+## arXiv preparation (2026-12-26)
+
+No claim and no reported result changed.
+
+- Conference, DOI and ISBN lines removed from `latex/paper.tex` and the
+  template in `latex/build_tex.py`. The class now runs in `nonacm` mode.
+- LangGraph version corrected from 1.3.2 to 1.3.3 in section 7.7 and
+  Figure 2, matching the recorded environment freeze and the lab README.
+  `STAGE3-METHODS-NOTE.md` still records 1.3.2 and is left as written.
+- Both figure PDFs the paper includes are now in `latex/`. The figure
+  scripts write there directly and embed TrueType fonts.
+- `\Bbbk` clash with amssymb fixed, so the paper compiles with
+  `-halt-on-error`. `latex/paper.pdf` rebuilt (18 pages).
+
 ## Deny-rule lifetime fix (2026-12-08)
 
 Code-only fix, found in independent review, not mentioned in the paper

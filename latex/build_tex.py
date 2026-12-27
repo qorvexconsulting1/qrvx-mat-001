@@ -177,21 +177,16 @@ def main() -> None:
     bib_lines.append(r"\end{thebibliography}")
     bib_tex = "\n\n".join(bib_lines)
 
-    tex = r"""%% Paper 1 -- ACM acmart (sigconf) submission project.
+    tex = r"""%% Paper 1 -- arXiv preprint, set in acmart (sigconf layout, nonacm mode,
+%% so no conference, DOI or rights lines are printed).
 %% Generated from PAPER-1-FINAL.md by latex/build_tex.py; the Markdown is
-%% the canonical full text.  Before submission: add \email, the
-%% \acmConference / \acmDOI / rights-management fields for the target
-%% venue, and convert the literal [n] citations to \cite if desired.
-\documentclass[sigconf]{acmart}
+%% the canonical full text.
+\documentclass[sigconf,nonacm]{acmart}
 %% \blacksquare (used for the QED marks) is provided by acmart's newtx math fonts.
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 
 \setcopyright{none}
 \settopmatter{printacmref=false}
-%% Venue family only; fill in the year/location for the actual SACMAT edition at submission time.
-\acmConference[SACMAT]{ACM Symposium on Access Control Models and Technologies}{July 19--21, 2027}{Durham, United Kingdom}
-\acmDOI{}
-\acmISBN{}
 
 \title{When Does Delegation Escalate? A Two-Axis Characterisation of Authority Containment for Autonomous Agent Systems}
 

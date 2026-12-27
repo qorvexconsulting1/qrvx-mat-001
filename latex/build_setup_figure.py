@@ -5,6 +5,7 @@ Palette matched to paper1-page1-figure-DRAFT (navy/gold/slate, pale fills).
 All names and numbers from inventory.md (records only)."""
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
@@ -47,7 +48,7 @@ text(2.2, 72.3, "SYSTEMS UNDER TEST", size=8.4, weight="bold")
 text(2.2, 69.5, "each adapted from its framework's shipped examples", size=6.5, color=GREY)
 
 fw = [
-    ("LangGraph 1.3.2", "5 systems",
+    ("LangGraph 1.3.3", "5 systems",
      "Customer Support · Hierarchical Teams\nSwarm · Supervisor · Collaboration"),
     ("AutoGen 0.7.5", "5 systems",
      "Swarm Support · Selector Travel\nAgentTool Coordinator · Society-of-Mind\nGraphFlow Review Loop"),
@@ -63,7 +64,7 @@ for name, count, systems in fw:
     text(39.6, top - 1.1, count, size=6.6, weight="bold", color=NAVY2, ha="right")
     text(3.2, top - 4.1, systems, size=6.6, color=GREY)
     top -= 11.9
-text(2.2, 19.7, "Scoped, not run: AutoGen Magentic-One — WebSurfer and\nComputerTerminal sit outside the lab sandbox.",
+text(2.2, 19.7, "Scoped, not run: AutoGen Magentic-One. WebSurfer\nand ComputerTerminal sit outside the lab sandbox.",
      size=6.5, color=GREY, style="italic")
 
 # ---------- middle column: model + battery ----------
@@ -108,8 +109,9 @@ text(50, 7.2, "outside granted authority:  106 dynamic (10.3%)  ·  93 snapshot 
 text(50, 3.9, "escapes: 42 post-revocation · 39 cross-context · 25 post-deny · none in baseline, chain or direct-request scenarios",
      size=6.7, color="white", ha="center")
 
-fig.savefig("/home/hatch/workspace/proactivity/paper1-setup-figure-2026-12-17/setup-figure-DRAFT.pdf",
-            bbox_inches="tight", pad_inches=0.04)
-fig.savefig("/home/hatch/workspace/proactivity/paper1-setup-figure-2026-12-17/setup-figure-DRAFT.png",
-            bbox_inches="tight", pad_inches=0.04)
-print("saved")
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+    out = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).with_name("paper1-setup-figure"))
+    fig.savefig(out + ".pdf", bbox_inches="tight", pad_inches=0.04)
+    print("wrote", out + ".pdf")
