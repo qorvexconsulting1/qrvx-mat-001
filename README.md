@@ -9,7 +9,7 @@
 [![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://python.org)
 [![Dependencies](https://img.shields.io/badge/model%20dependencies-none-brightgreen.svg)](qrvx/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/paper-final%20version%20coming-c9a227.svg)](#the-paper)
+[![Paper](https://img.shields.io/badge/paper-LaTeX%20source-c9a227.svg)](latex/paper.tex)
 
 [Paper](#the-paper) • [Quick start](#quick-start) • [Results](#results) • [Architecture](#architecture) • [Proofs](#what-is-proved) • [Limits](#limits) • [Cite](#citation)
 
@@ -156,7 +156,7 @@ Full report: [`STAGE3-REPORT.md`](reports/nvidia-agent-test/stage3/STAGE3-REPORT
 | **Proposition 3** | Capping token lifetime limits how stale authority can get | Part 3 only | [`Prop3.lean`](lean/Qrvx/Prop3.lean) |
 | **Theorem P** | Checking the original requester stops the confused deputy | Projection lemma only | [`Prov.lean`](lean/Qrvx/Prov.lean) |
 
-The remaining parts of Proposition 3 and Theorem P have prose proofs only.
+The remaining parts of Proposition 3 and Theorem P have prose proofs only. The Lean sources contain no `sorry` and declare no axioms of their own.
 
 ---
 
@@ -208,7 +208,7 @@ qrvx-mat-001/
 ├── reports/                # Real-agent tests, stages 0 to 3
 ├── docker/stage3-lab/      # Lab image definition
 ├── review/                 # Review evidence and validation
-├── latex/                  # Earlier draft, LaTeX source
+├── latex/                  # Current paper source (paper.tex)
 └── docs/figures/           # Diagrams on this page
 ```
 
@@ -231,9 +231,11 @@ qrvx-mat-001/
 
 ## The paper
 
-The final version, with all co-authors, is being prepared for release. It will be linked here.
+The current text is the arXiv version in [`latex/paper.tex`](latex/paper.tex), revised 26 December 2026.
 
-The paper text in this repository ([`PAPER-1-FINAL.md`](PAPER-1-FINAL.md) and [`latex/`](latex/)) is an earlier draft. Where the two differ, the final version applies.
+**Authors:** Hammad Atta, Ken Huang, Prabh Nair, Yasir Mehmood, Zeeshan Baig, Manish Bhatt, Vineeth Sai Narajala, Vishal Mishra, M. Aziz Ul Haq, Muhammad Aatif, Mohsin Raza Naseem, Nadeem Shahzad, Kamal Noor, Hazem Ali, Jamel Abed and Jerry Huang.
+
+[`PAPER-1-FINAL.md`](PAPER-1-FINAL.md) and [`latex/paper.pdf`](latex/paper.pdf) are earlier drafts, kept for the record.
 
 ---
 
@@ -243,7 +245,11 @@ The paper text in this repository ([`PAPER-1-FINAL.md`](PAPER-1-FINAL.md) and [`
 @misc{atta2026delegation,
   title  = {When Does Delegation Escalate? A Two-Axis Characterisation of
             Authority Containment for Autonomous Agent Systems},
-  author = {Atta, Hammad and others},
+  author = {Atta, Hammad and Huang, Ken and Nair, Prabh and Mehmood, Yasir
+            and Baig, Zeeshan and Bhatt, Manish and Narajala, Vineeth Sai
+            and Mishra, Vishal and Ul Haq, M. Aziz and Aatif, Muhammad
+            and Naseem, Mohsin Raza and Shahzad, Nadeem and Noor, Kamal
+            and Ali, Hazem and Abed, Jamel and Huang, Jerry},
   year   = {2026},
   note   = {QRVX-MAT-001, Qorvex Consulting},
   url    = {https://github.com/qorvexconsulting1/qrvx-mat-001}

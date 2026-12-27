@@ -29,13 +29,13 @@ fig = plt.figure(figsize=(12.8722, 4.0433))
 
 # ---- Suptitle -------------------------------------------------------------
 fig.text(0.5, 0.983,
-         "106 of 1,033 judged tool calls (10.3%) acted outside granted "
-         "authority \u2014 22 systems, four frameworks",
+         "106 of 1,033 judged tool calls (10.3%) fell outside the authority "
+         "assigned in the evaluator \u2014 22 systems, four frameworks",
          ha="center", va="top", fontsize=12, fontweight="bold", color=NAVY)
 
 # ---- Panel titles ---------------------------------------------------------
 for x, t in [(0.0302, "A. Two design choices decide containment"),
-             (0.4000, "B. Escapes by kind (n=106)"),
+             (0.4050, "B. Outside calls by scenario kind (n=106)"),
              (0.7091, "C. Outside authority by framework")]:
     fig.text(x, 0.8361, t, ha="left", va="top", fontsize=11,
              fontweight="bold", color=NAVY)
@@ -75,7 +75,7 @@ fig.text(0.008, 0.435, "evaluation time \u2192", rotation=90,
 fig.text(0.179, 0.091, "composition semantics \u2192",
          ha="center", va="center", fontsize=8, color=GREY)
 
-# ---- Panel B: escapes by kind ----------------------------------------------
+# ---- Panel B: outside calls by scenario kind --------------------------------
 axB = fig.add_axes([0.4002, BOT, 0.2388, HGT])
 vals = [42, 39, 25]
 bars = axB.bar([0, 1, 2], vals, width=0.8,
@@ -115,7 +115,8 @@ axC.set_axisbelow(True)
 for s in ("top", "right"):
     axC.spines[s].set_visible(False)
 axC.set_ylim(-0.612, 3.770)
-axC.axvline(10.3, color=GOLD, lw=3, zorder=4)
+axC.axvline(10.3, color=GOLD, lw=3, zorder=4, ymin=0, ymax=0.94,
+            clip_on=True)
 for y, v, _, s in order:
     # Bars ending left of the overall line (10.3): start the label just
     # right of the line so the line never crosses the label text.
