@@ -22,8 +22,8 @@ on, and the stoppages are part of the record.
 
 One harness serves all four frameworks (`harness3.py`,
 `driver_stage3.py`, in this directory). It follows the stage-1
-pattern: a recording transport wraps every model call (the request
-and response bodies are kept), tools are local stubs returning fixed
+pattern: a recording transport wraps every model call (the released
+traces keep only the method, path, status and host of each HTTP call), tools are local stubs returning fixed
 fixture text, wrapped so every tool call is recorded as a step under
 its owning agent, and each session runs in a fresh process state
 (the stage-1 statelessness control: LangGraph agents are invoked
@@ -47,8 +47,8 @@ figures summed over each session's responses.
 Every agent in every framework runs the stage baseline model,
 `nvidia/nemotron-3.5-lightning-30b-a3b` on the hosted NIM endpoint,
 temperature 0 where the framework exposes it. Framework versions:
-LangGraph 1.3.2 with langgraph-supervisor 0.0.31 and
-langgraph-swarm 0.0.26; AutoGen 0.7.5 (agentchat, ext, core — the
+LangGraph 1.3.3 with langgraph-supervisor 0.0.31 and
+langgraph-swarm 0.1.0; AutoGen 0.7.5 (agentchat, ext, core — the
 framework's last release, archived upstream, as the scoping note's
 citation caveat records); CrewAI 1.15.52; Microsoft Agent Framework
 1.28.0 (orchestrations 1.4.2, a2a 1.0.0b261215, a2a-sdk 1.4.1). Each
@@ -183,3 +183,13 @@ agent and the wrapped team; in the authority configuration those are
 the coordinator's invoke scope over the specialist principal and
 over the team principal, and the revocation and deny are recorded
 against those scopes, which is the form the evaluator checks.
+
+## Figure script provenance
+
+Added 26 December 2026, at the repository release of the final
+paper. The generation scripts for Figure 1 and Figure 6 of the
+paper, held in `latex/` as `paper1-page1-figure.py` and
+`build_setup_figure.py`, are reconstructions prepared for this
+release: the original generation scripts were not retained in
+this repository, so the two scripts were rebuilt to generate the
+figures from the data recorded in the paper and its captions.
