@@ -20,7 +20,8 @@ that:
 An incidence is one (t, p, c, s) tuple. A system "contains" the
 phenomenon when it has at least one incidence at any evaluated t.
 
-Run from the paper repository root:  python3 pool_count.py
+Run from the paper repository root:
+  PYTHONPATH=. python3 reports/nvidia-agent-test/stage3/pool_count.py
 Prints a JSON summary. Prepared for the v5 fix pass, Dec 26, 2026.
 """
 import itertools
