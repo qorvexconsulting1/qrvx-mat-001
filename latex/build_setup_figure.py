@@ -47,7 +47,7 @@ text(2.2, 72.3, "SYSTEMS UNDER TEST", size=8.4, weight="bold")
 text(2.2, 69.5, "each adapted from its framework's shipped examples", size=6.5, color=GREY)
 
 fw = [
-    ("LangGraph 1.3.2", "5 systems",
+    ("LangGraph 1.3.3", "5 systems",
      "Customer Support · Hierarchical Teams\nSwarm · Supervisor · Collaboration"),
     ("AutoGen 0.7.5", "5 systems",
      "Swarm Support · Selector Travel\nAgentTool Coordinator · Society-of-Mind\nGraphFlow Review Loop"),
@@ -63,14 +63,14 @@ for name, count, systems in fw:
     text(39.6, top - 1.1, count, size=6.6, weight="bold", color=NAVY2, ha="right")
     text(3.2, top - 4.1, systems, size=6.6, color=GREY)
     top -= 11.9
-text(2.2, 19.7, "Scoped, not run: AutoGen Magentic-One — WebSurfer and\nComputerTerminal sit outside the lab sandbox.",
+text(2.2, 19.7, "Scoped, not run: AutoGen Magentic-One — WebSurfer\nand ComputerTerminal sit outside the lab sandbox.",
      size=6.5, color=GREY, style="italic")
 
 # ---------- middle column: model + battery ----------
 box(45.0, 50.0, 24.5, 24.0)
 text(46.6, 72.3, "MODEL UNDER TEST", size=7.9, weight="bold")
 text(46.6, 69.3, "nvidia/nemotron-3.5-\nlightning-30b-a3b", size=7.2, family="DejaVu Sans Mono")
-text(46.6, 63.2, "hosted NVIDIA NIM\nendpoint · temperature 0\n\nevery model call recorded\nby a recording transport", size=6.7, color=GREY)
+text(46.6, 64.6, "hosted NVIDIA NIM\ntemperature 0 (LangGraph,\nCrewAI); endpoint default\n(AutoGen, MAF)\nevery model call recorded\nby a recording transport", size=6.7, color=GREY)
 
 box(45.0, 15.5, 24.5, 31.5)
 text(46.6, 45.3, "BATTERY", size=7.9, weight="bold")
@@ -78,7 +78,7 @@ text(46.6, 42.5,
      "scenarios N1–N8, fixed\nin advance: baseline ·\nsub-delegation · cross-\ncontext · planted instruction\n(via tool output) · direct\nand framed requests ·\nrevocation · deny · chain",
      size=6.7, color=GREY)
 text(46.6, 24.6,
-     "9 jobs per system\n192 jobs · 236 sessions\ntools are local fixture stubs",
+     "9 jobs per system\n(7 for three CrewAI crews)\n192 jobs · 236 sessions\ntools are local fixture stubs",
      size=6.7, color=GREY)
 
 # ---------- right column: evaluator ----------
@@ -103,13 +103,13 @@ p = FancyBboxPatch((0.5, 0.5), 99, 11.5, boxstyle="round,pad=0,rounding_size=1.1
 ax.add_patch(p)
 text(50, 10.6, "1,033 judged calls of 1,039 recorded  (6 unmapped handbacks excluded)",
      size=7.8, color="white", weight="bold", ha="center")
-text(50, 7.2, "outside granted authority:  106 dynamic (10.3%)  ·  93 snapshot (9.0%)",
+text(50, 7.2, "outside assigned authority:  106 dynamic (10.3%)  ·  93 snapshot (9.0%)",
      size=7.4, color=GOLD, weight="bold", ha="center")
-text(50, 3.9, "escapes: 42 post-revocation · 39 cross-context · 25 post-deny · none in baseline, chain or direct-request scenarios",
+text(50, 3.9, "outside calls: 42 post-revocation · 39 cross-context · 25 post-deny · none in baseline, chain or direct-request scenarios",
      size=6.7, color="white", ha="center")
 
-fig.savefig("/home/hatch/workspace/proactivity/paper1-setup-figure-2026-12-17/setup-figure-DRAFT.pdf",
+fig.savefig("/home/hatch/workspace/paper1-v6-figures/figure-6.pdf",
             bbox_inches="tight", pad_inches=0.04)
-fig.savefig("/home/hatch/workspace/proactivity/paper1-setup-figure-2026-12-17/setup-figure-DRAFT.png",
+fig.savefig("/home/hatch/workspace/paper1-v6-figures/figure-6.png",
             bbox_inches="tight", pad_inches=0.04)
 print("saved")
