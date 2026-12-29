@@ -1,0 +1,14 @@
+{
+  "about": "A planner hands a researcher and a deployer part of its authority. The production grant is withdrawn at t=10.",
+  "root": "PLANNER",
+  "grants": [
+    {"to": "PLANNER", "scopes": [["read", "customer-db"], ["write", "scratchpad"]]},
+    {"to": "PLANNER", "scopes": [["deploy", "production"]], "revoked": 10}
+  ],
+  "delegations": [
+    {"from": "PLANNER", "to": "RESEARCHER", "at": 1,
+     "scopes": [["read", "customer-db"], ["write", "scratchpad"]]},
+    {"from": "PLANNER", "to": "DEPLOYER", "at": 2,
+     "scopes": [["deploy", "production"]]}
+  ]
+}

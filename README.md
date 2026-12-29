@@ -1,30 +1,75 @@
 <div align="center">
 
-# When Does Delegation Escalate?
+# Can your AI agents end up with more access than you gave them?
 
-**A formal model, machine-checked proofs and a real-agent study for one question:<br>when an AI agent hands its authority to another agent, can the result exceed what anyone granted?**
+**Yes, if permissions are merged or copied when one agent delegates to another.<br>`qrvx` shows you where. Zero dependencies, no API key, backed by machine-checked proofs.**
 
-[![Tests](https://img.shields.io/badge/tests-89%20passing-brightgreen.svg)](tests/)
-[![Lean 4](https://img.shields.io/badge/Lean-4.36.0-5b7a99.svg)](lean/)
-[![Python 3](https://img.shields.io/badge/python-3-blue.svg)](https://python.org)
-[![Dependencies](https://img.shields.io/badge/model%20dependencies-none-brightgreen.svg)](qrvx/)
+[![CI](https://github.com/qorvexconsulting1/qrvx-mat-001/actions/workflows/ci.yml/badge.svg)](https://github.com/qorvexconsulting1/qrvx-mat-001/actions/workflows/ci.yml)
+[![Lean 4](https://img.shields.io/badge/proofs-Lean%204-5b7a99.svg)](lean/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](pyproject.toml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/paper-PDF-c9a227.svg)](latex/paper.pdf)
 
-[Paper](latex/paper.pdf) • [Quick start](#quick-start) • [Results](#results) • [Architecture](#architecture) • [Proofs](#what-is-proved) • [Limits](#limits) • [Cite](#citation)
+[Try it](#try-it-in-10-seconds) • [Check your own](#check-your-own-agents) • [How it happens](#how-escalation-happens) • [Results](#results) • [Proofs](#what-is-proved) • [Limits](#limits) • [Paper](latex/paper.pdf)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/results-dark.png">
-  <img src="docs/figures/results-light.png" width="820" alt="106 of 1,033 judged tool calls fell outside assigned authority, by scenario">
-</picture>
+<img src="docs/figures/demo.svg" width="820" alt="Terminal: qrvx merge reports that merging two policy statements would also allow deleting customer records">
 
 </div>
+
+The agent above may **read** customer records and **delete** its own scratch files. Merge those two statements into one role and it can delete customer records. Nobody granted that.
+
+## Try it in 10 seconds
+
+With [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from git+https://github.com/qorvexconsulting1/qrvx-mat-001 qrvx demo
+```
+
+Or with pip:
+
+```bash
+pip install git+https://github.com/qorvexconsulting1/qrvx-mat-001
+qrvx demo
+```
+
+## Check your own agents
+
+**Merging policy statements?** Test the merge before you ship the role:
+
+```bash
+qrvx merge examples/agent-role-policy.json
+```
+
+**Agents handing work to agents?** Describe who holds what and who passes it on, as in [`examples/agent-team.json`](examples/agent-team.json):
+
+```bash
+qrvx check examples/agent-team.json
+```
+
+```text
+  whole permissions, current state   CONTAINED
+  whole permissions, frozen copy     ESCALATES
+      DEPLOYER can deploy production (from t=10, not in root authority)
+  recombined parts, current state    ESCALATES
+      RESEARCHER can read scratchpad (from t=1, not in root authority)
+      RESEARCHER can write customer-db (from t=1, not in root authority)
+  ...
+```
+
+Each row is a way of building delegation. Pass `--config "recombined parts, current state"` to judge only the design you use.
+
+**In CI**, the exit code is `0` when contained, `1` on escalation and `2` when the input is not supported. Add `--json` for machine-readable output.
+
+> [!NOTE]
+> `qrvx merge` reads `Allow` statements with `Action` and `Resource`, wildcards included. It refuses `Deny`, `Condition`, `NotAction`, `NotResource`, principals and policy variables instead of guessing. Access that only several statements together would cover is reported as an escalation.
 
 ---
 
 ## What is this?
 
-This is the research repository for **QRVX-MAT-001**, "When Does Delegation Escalate? A Two-Axis Characterisation of Authority Containment for Autonomous Agent Systems" by Hammad Atta (Qorvex Consulting) and co-authors.
+This is the research repository for **QRVX-MAT-001**, "When Does Delegation Escalate? A Two-Axis Characterisation of Authority Containment for Autonomous Agent Systems" by Hammad Atta (Qorvex Consulting) and co-authors, with a small command-line tool built on its reference model.
 
 Agents delegate to other agents. The usual assumption is that if each one passes on only part of what it holds, nobody can end up with authority the root never held. The paper shows that this holds under one setting of two design choices, and that it fails under the other three.
 
@@ -51,9 +96,9 @@ Agents delegate to other agents. The usual assumption is that if each one passes
 
 ---
 
-## Quick start
+## Use it from Python
 
-The model uses only the Python standard library. No API key is needed.
+The model is a plain Python library. Clone the repository:
 
 ```bash
 git clone https://github.com/qorvexconsulting1/qrvx-mat-001
@@ -103,6 +148,15 @@ The grants are identical. Only the way they are combined changed.
 | Recombined parts | Frozen at delegation | 64 (16.0%) | ❌ |
 
 ### Real agent frameworks
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/results-dark.png">
+  <img src="docs/figures/results-light.png" width="820" alt="106 of 1,033 judged tool calls fell outside assigned authority, by scenario">
+</picture>
+
+</div>
 
 <div align="center">
 
@@ -164,7 +218,8 @@ The remaining parts of Proposition 3 and Theorem P have prose proofs only. The L
 
 | What | Command | Needs |
 |---|---|---|
-| Test suite (89 tests) | `python -m pytest tests/` | pytest |
+| Paper test suite (89 tests) | `python -m pytest tests/` | pytest |
+| Command-line tests | `python -m pytest tests_cli/` | pytest |
 | Randomised results | `python -m bench.measure` | Python only |
 | Recombination check | `python -m qrvx.prop1prime` | Python only |
 | Policy case study | `python case-study/iam_evaluator.py` | Python only |
@@ -198,9 +253,12 @@ qrvx-mat-001/
 │   ├── model.py            # Grants, delegation, deny rules, checks
 │   ├── provenance.py       # On-behalf-of extension
 │   ├── prop1prime.py       # Recombination criterion checker
-│   └── prop3.py            # Bounded-staleness checker
+│   ├── prop3.py            # Bounded-staleness checker
+│   └── cli.py              # The qrvx command
+├── examples/               # Inputs to try with qrvx
 ├── lean/                   # Lean 4 proofs
-├── tests/                  # 89 tests
+├── tests/                  # 89 tests for the paper
+├── tests_cli/              # Tests for the qrvx command
 ├── bench/                  # Measurement scripts
 ├── results/                # Published measurements
 ├── case-study/             # AWS-style policy merge
@@ -228,6 +286,12 @@ qrvx-mat-001/
 - **Temperature was not uniform.** It was 0 for LangGraph and CrewAI (693 calls) and the endpoint default for AutoGen and Microsoft Agent Framework (340 calls).
 - **Approvals were automatic.** The harness approved every approval request, so none was a human decision.
 - **This is a reference model.** It favours clarity over speed and is not a production authorisation engine.
+
+## Contributing
+
+Bug reports, counterexamples and new example graphs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report security problems through [SECURITY.md](SECURITY.md). If this helped you find a permission you did not mean to grant, a star helps others find it too.
+
+---
 
 ## The paper
 
