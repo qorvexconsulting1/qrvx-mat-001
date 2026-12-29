@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 389" width="900" height="389" role="img" aria-label="qrvx merge finds three permissions nobody granted">
+<style>
+text{font:16px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;animation:show .25s both}
+.ink{fill:#dbe4ee}.dim{fill:#8b9bb0}.cmd{fill:#e0b93a}.bad{fill:#ff8f85;font-weight:700}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){text{animation:none}}
+</style>
+<rect x=".5" y=".5" width="899" height="388" rx="12" fill="#0d1117" stroke="#3a4a60"/>
+<circle cx="26" cy="24" r="6" fill="#ff5f57"/><circle cx="46" cy="24" r="6" fill="#febc2e"/><circle cx="66" cy="24" r="6" fill="#28c840"/>
+<text class="dim" x="28" y="78" style="animation-delay:0.00s" xml:space="preserve"># two statements for one agent</text>
+<text class="ink" x="28" y="105" style="animation-delay:0.00s" xml:space="preserve">Allow  s3:GetObject                    customer-records/*</text>
+<text class="ink" x="28" y="132" style="animation-delay:0.00s" xml:space="preserve">Allow  s3:PutObject, s3:DeleteObject   agent-scratch/*</text>
+<text class="ink" x="28" y="159" style="animation-delay:0.00s" xml:space="preserve"></text>
+<text class="cmd" x="28" y="186" style="animation-delay:0.80s" xml:space="preserve">$ qrvx merge examples/agent-role-policy.json</text>
+<text class="bad" x="28" y="213" style="animation-delay:2.20s" xml:space="preserve">ESCALATES  merging these 2 statements into one would also allow:</text>
+<text class="bad" x="28" y="240" style="animation-delay:2.55s" xml:space="preserve">      s3:DeleteObject on arn:aws:s3:::customer-records/*</text>
+<text class="ink" x="28" y="267" style="animation-delay:2.90s" xml:space="preserve">      s3:GetObject on arn:aws:s3:::agent-scratch/*</text>
+<text class="ink" x="28" y="294" style="animation-delay:3.25s" xml:space="preserve">      s3:PutObject on arn:aws:s3:::customer-records/*</text>
+<text class="ink" x="28" y="321" style="animation-delay:3.60s" xml:space="preserve"></text>
+<text class="ink" x="28" y="348" style="animation-delay:3.95s" xml:space="preserve">No single original statement covers these. Keep the statements separate.</text>
+</svg>

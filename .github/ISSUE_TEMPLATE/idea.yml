@@ -1,0 +1,8 @@
+name: Idea or question
+description: A new policy format, a framework, or a question about the paper
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What are you trying to do?
+    validations: { required: true }

@@ -8,3 +8,10 @@ latex/*.fdb_latexmk
 
 # Lean build cache
 lean/.lake/
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

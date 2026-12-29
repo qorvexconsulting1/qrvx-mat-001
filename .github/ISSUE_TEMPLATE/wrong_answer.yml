@@ -1,0 +1,16 @@
+name: Wrong answer or bug
+description: qrvx gave an unexpected result or crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest JSON that shows it. Remove real names, account numbers and credentials.
+      render: json
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what you expected
+    validations: { required: true }

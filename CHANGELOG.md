@@ -1,5 +1,14 @@
 # Changelog — QRVX-MAT-001 Paper 1
 
+## Command-line tool and packaging (2026-12-28)
+
+- `qrvx/cli.py` and `qrvx/__main__.py`: `qrvx demo`, `qrvx check` and
+  `qrvx merge`, wrapping the existing reference model.
+- `pyproject.toml`, `examples/`, `tests_cli/`, continuous integration,
+  `CITATION.cff`, contributing and security guides, README rewrite.
+- No change to the model, proofs, measurements, traces or paper. The
+  paper's 89 tests are untouched and pass.
+
 ## Deny-rule lifetime fix (2026-12-08)
 
 Code-only fix, found in independent review, not mentioned in the paper
