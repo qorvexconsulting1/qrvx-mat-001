@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/qorvexconsulting1/qrvx-mat-001/actions/workflows/ci.yml/badge.svg)](https://github.com/qorvexconsulting1/qrvx-mat-001/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/proofs-Lean%204-5b7a99.svg)](lean/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](pyproject.toml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Paper](https://img.shields.io/badge/paper-PDF-c9a227.svg)](latex/paper.pdf)

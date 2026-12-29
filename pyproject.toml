@@ -7,7 +7,7 @@ name = "qrvx"
 version = "1.0.0"
 description = "Check whether authority delegated between AI agents can exceed what anyone granted"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Hammad Atta and co-authors, Qorvex Consulting" }]
 keywords = ["ai-agents", "agent-security", "authorization", "delegation", "iam", "lean4"]
